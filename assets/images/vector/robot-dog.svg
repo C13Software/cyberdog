@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="34 278 700 700" role="img" aria-labelledby="title desc"><title id="title">Robotic dog logo</title><desc id="desc">Editable vector recreation of a left-facing ivory robotic dog with charcoal armor and cyan circuit details.</desc>
+<defs>
+  <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4dc"/><stop offset="1" stop-color="#e8dcc3"/></linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#414e60"/><stop offset="1" stop-color="#2b3749"/></linearGradient>
+  <linearGradient id="rearIvory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2dac7"/><stop offset="1" stop-color="#afa99d"/></linearGradient>
+</defs>
+<g id="robot-dog">
+  <!-- Rear ear -->
+  <path fill="url(#rearIvory)" d="M277 443 293 319 346 340 423 399 367 403 326 422 324 392 302 351 290 434Z"/>
+  <path fill="#3b4858" d="m293 319 9 34-12 81-13 9Z"/>
+  <path fill="none" stroke="#0a1c2c" stroke-width="5" d="m349 342 0 39 18 18 1 5"/>
+  <!-- Neck armor and ivory front -->
+  <path fill="url(#steel)" d="m548 620 76-56 22 72v76l22 40-206 206H309l34-92-13-52-17-32 88-28 75-63Z"/>
+  <path fill="url(#rearIvory)" d="m366 782 108-12 16-48 12-1 2-11 24-21v-40l36-52v100l-91 89v43l28 26v22l-39 38v43H309l34-92-13-52Z"/>
+  <path fill="#fbefd4" d="m330 814 60 56 1 88h-82l34-92Z"/>
+  <path fill="#06172b" d="m314 800 54-13 46 42v41l-22 21-2-21-60-56Z"/>
+  <path fill="none" stroke="#071a2c" stroke-width="5" stroke-linejoin="round" d="m391 958 1-88m98-105v-43m-18 108v-45l92-88V597m5 251v-73l38-37v-80"/>
+  <!-- Main face -->
+  <path fill="url(#ivory)" d="m226 516 50-61 59-40 35-12 55-5 30 0 51-59 129-47 27 59-4 41-11 52-12 78-72 74 1 101-75 73-16 16-104 1-140 29q-28-2-53-13l-29-17-9-25-19-27-14-31q-12-26 11-43l110-75 0-30 0-25Z"/>
+  <!-- Face plate facets -->
+  <path fill="#e5d8bd" d="m226 516 21 12v43l-21 13Z"/>
+  <path fill="#d6cbb6" d="m303 527 22-23h49l16-17 15 1 5 8 18-1 14-11 77 77v35l-37 36v22h-33l-28 31h-23l-43-36 32-1 37-36h19l17-17v-37l-22-22-43-29-58-8-22 21-8 3Z" opacity=".4"/>
+  <path fill="#fff5df" d="m286 575 33-43 39-18 23 0 54 48v34l-57 33h-41l-31-22Z"/>
+  <path fill="#e3d6bc" d="m353 651 51 65v35l-27 28 96-6 0-26 16-26-30 27-27 7-30 33-35 0-139 28q-27-2-50-11l-20-14 0-19 73 16 68-17 43-26 13-27-34-38Z" opacity=".65"/>
+  <!-- Small far-side cyan plate -->
+  <path fill="#15bed9" d="m222 582 3-28 4-10 5 1-1 30Z"/>
+  <path fill="#253446" d="m226 532 10 12 6 13v13l-9 6 1-31-6-1Z"/>
+  <!-- Eye socket -->
+  <path fill="#777b7b" d="m314 560-11 27q-8 23 10 26h22Z"/>
+  <path fill="#031226" d="m314 563 19-20h34l36 35-37 35h-31q-21-1-21-26Z"/>
+  <ellipse cx="340.5" cy="581" rx="11.5" ry="12" fill="#12bfdc"/>
+  <!-- Foreground ear -->
+  <path fill="#fcf0d5" d="m437 420 69-81 129-47 4 9-120 53-51 76v78l-25-23v-23l-6-8Z"/>
+  <path fill="url(#steel)" d="m468 430 51-76 120-53 23 50-4 41-11 52-30 43v21l-56 53h-42l-51-52Z"/>
+  <path fill="#05152a" d="m506 430 32-51 99-46q5 6-1 10l-90 45-31 47v71l9 9 19-22V433l63-57v93l-63 62h-18l-19-19Z"/>
+  <path fill="#12bfdc" d="m515 435 31-47 80-39v5l-83 79v60l-19 22-9-9Z"/>
+  <path fill="#f3e6ca" d="m519 562 42-1 56-53v-21l30-43-12 78-72 74h-44Z"/>
+  <path fill="none" stroke="#091b2c" stroke-width="5" stroke-linejoin="miter" d="m454 398-17 22v34l8 8v23l74 77v35h44m-44-35h42"/>
+  <!-- Muzzle nose -->
+  <path fill="#303a48" d="m116 659 50 1q8 0 15 10l-31 16-51-4q2-13 17-23Z"/>
+  <path fill="#111d2c" d="m150 686 31-16q6 7-1 22l-12 22Z"/>
+  <path fill="#030f1e" d="m99 682 51 4 18 28q-12 18-25 20l-15-3-18-19q-10-17-11-30Z"/>
+  <path fill="#fff2d5" d="m106 705 17 21 14 8 11 40q-20-19-42-69Z"/>
+  <path fill="#061629" d="m140 731 13 28q28 13 75 24 82-15 105-37l11-12q7 0 12 6-22 33-126 53-42-8-72-21l-5 3-7-22-11-21Z"/>
+  <!-- Circuit traces -->
+  <g fill="none" stroke="#0a1e30" stroke-width="4.8" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="m179 666 48-36h60l24-22"/>
+    <path d="m227 630 48-37v-61l9-8v-28l42-40h42l13-14m11-12 35-32"/>
+    <path d="m303 538v-13l21-21h50l17-17h12l5 8h21l14-13"/>
+    <path d="m249 706h22l59-57h57l37-36h19l16-17v-26"/>
+    <path d="m358 685h63l29-31h29l4-5v-17l36-35"/>
+    <path d="m442 749h16l32-31 5 5h9v-11l23-22v-31"/>
+    <path d="m368 788h35l23-24"/>
+    <path d="M362 905v53"/>
+  </g>
+  <g fill="none" stroke="#14bad6" stroke-width="5" stroke-linejoin="miter">
+    <path d="M442 849v27l-27 26v56"/>
+    <path d="m472 825 29 29v23l-39 38v43"/>
+    <path d="M531 814v71"/>
+  </g>
+  <!-- Circuit nodes -->
+  <g stroke="#0b2134" stroke-width="6">
+    <circle cx="385" cy="438" r="9.5" fill="#889ba6"/>
+    <circle cx="458.5" cy="560.5" r="10" fill="#13bfdc"/>
+    <circle cx="239" cy="706" r="9.5" fill="#c4c7c2"/>
+    <circle cx="396" cy="686" r="9" fill="#13bfdc"/>
+    <circle cx="527" cy="649" r="9.5" fill="#8a9eab"/>
+    <circle cx="432" cy="754" r="9.5" fill="#13bfdc"/>
+    <circle cx="607" cy="657" r="9.5" fill="#13b9d6"/>
+    <circle cx="442" cy="840" r="8.5" fill="#13bfdc"/>
+    <circle cx="362" cy="896" r="8.5" fill="#13bfdc"/>
+  </g>
+  <circle cx="531" cy="804" r="10" fill="#354356" stroke="#14bfdc" stroke-width="6"/>
+</g>
+</svg>

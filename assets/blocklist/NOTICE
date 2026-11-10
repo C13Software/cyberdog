@@ -1,0 +1,7 @@
+The file domains.txt.gz is a compressed list of hostnames derived from
+StevenBlack/hosts (https://github.com/StevenBlack/hosts), fetched
+8 November 2026. That project merges several public hosts lists and is
+published under the MIT License. Copyright (c) Steven Black and contributors.
+
+Local comments, allowlist overrides, and the surrounding loader are part of
+CyberDog.

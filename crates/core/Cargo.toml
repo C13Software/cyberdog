@@ -1,0 +1,10 @@
+[package]
+name = "cyberdog-core"
+description = "CyberDog browser core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fixscript = { path = "../fixscript" }
+cyberdog-blocklist = { path = "../blocklist" }

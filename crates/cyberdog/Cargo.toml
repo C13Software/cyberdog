@@ -1,0 +1,14 @@
+[package]
+name = "cyberdog"
+description = "CyberDog desktop browser and agent host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cyberdog"
+path = "src/main.rs"
+
+[dependencies]
+cyberdog-api = { path = "../api" }
+cyberdog-core = { path = "../core" }

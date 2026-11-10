@@ -1,0 +1,9 @@
+[package]
+name = "fixscript"
+description = "FixScript interpreter for CyberDog fix scripts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+indexmap = "2"
