@@ -12,3 +12,18 @@ path = "src/main.rs"
 [dependencies]
 cyberdog-api = { path = "../api" }
 cyberdog-core = { path = "../core" }
+clap = { version = "4", features = ["derive"] }
+egui = "0.34.3"
+egui-winit = { version = "0.34.3", default-features = false }
+egui_glow = { version = "0.34.3", features = ["winit"] }
+euclid = "0.22"
+glow = "0.17.0"
+http = "1"
+muda = "0.17"
+raw-window-handle = "0.6"
+rustls = { version = "0.23", default-features = false, features = ["std", "aws_lc_rs", "tls12"] }
+# Pinned so the embed API matches the window code. `bundled` ships Servo's
+# resources. Multiprocess is left off: a content process would re-exec this binary.
+servo = { git = "https://github.com/servo/servo", rev = "5f401f869756b5f73b91201ca6d765c88e2ef3be", default-features = false, features = ["bundled"] }
+url = { workspace = true }
+winit = "0.30.13"

@@ -1,0 +1,76 @@
+// @domain *
+// @priority 5
+// Strip common campaign parameters from links.
+use "classes";
+
+function adjust_document() {
+    var links = query_all("a[href]");
+    var i = 0;
+    while (i < links.length) {
+        var href = get_attr(links[i], "href");
+        var cleaned = strip_trackers(href);
+        if (cleaned != href) {
+            set_attr(links[i], "href", cleaned);
+        }
+        i = i + 1;
+    }
+}
+
+function strip_trackers(href) {
+    var query_at = href.search_char('?');
+    if (query_at < 0) {
+        return href;
+    }
+    var hash_at = href.search_char('#');
+    if (hash_at >= 0 && hash_at < query_at) {
+        return href;
+    }
+    var base = href.substring(0, query_at);
+    var frag = "";
+    var query = "";
+    if (hash_at > query_at) {
+        query = href.substring(query_at + 1, hash_at);
+        frag = href.substring(hash_at);
+    } else {
+        query = href.substring(query_at + 1);
+    }
+    var parts = query.split('&');
+    var kept = "";
+    var j = 0;
+    while (j < parts.length) {
+        var part = parts[j];
+        if (part != "" && is_tracker(part) == 0) {
+            if (kept != "") {
+                kept += "&";
+            }
+            kept += part;
+        }
+        j = j + 1;
+    }
+    if (kept == "") {
+        return base + frag;
+    }
+    return base + "?" + kept + frag;
+}
+
+function is_tracker(part) {
+    var name = part;
+    var eq = part.search_char('=');
+    if (eq >= 0) {
+        name = part.substring(0, eq);
+    }
+    name = name.to_lower_case();
+    if (name.starts_with("utm_")) {
+        return 1;
+    }
+    if (name == "fbclid" || name == "gclid" || name == "gclsrc" || name == "dclid") {
+        return 1;
+    }
+    if (name == "gad_source" || name == "msclkid" || name == "mc_cid" || name == "mc_eid") {
+        return 1;
+    }
+    if (name == "igshid" || name == "twclid" || name == "yclid" || name == "srsltid") {
+        return 1;
+    }
+    return 0;
+}

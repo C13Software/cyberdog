@@ -43,7 +43,8 @@ impl Parser {
     }
 
     fn eat(&mut self, expected: &Tok) -> bool {
-        if std::mem::discriminant(self.peek()) == std::mem::discriminant(expected) && self.peek() == expected
+        if std::mem::discriminant(self.peek()) == std::mem::discriminant(expected)
+            && self.peek() == expected
         {
             self.bump();
             true
@@ -129,11 +130,11 @@ impl Parser {
         }
         let body = self.block()?;
         Ok(Function {
+            exported: !name.starts_with('@'),
             name,
             params,
             body,
             line,
-            exported: true,
         })
     }
 
@@ -250,7 +251,13 @@ impl Parser {
             self.expect(&Tok::Eq, "'='")?;
             let init = self.expression(0)?;
             self.expect(&Tok::Semi, "';'")?;
-            Ok(Stmt::new(line, StmtKind::Var { names, init: Some(init) }))
+            Ok(Stmt::new(
+                line,
+                StmtKind::Var {
+                    names,
+                    init: Some(init),
+                },
+            ))
         } else {
             names.push(self.expect_ident()?);
             if self.eat(&Tok::Colon) {
@@ -333,7 +340,12 @@ impl Parser {
         let body = Box::new(self.statement()?);
         Ok(Stmt::new(
             line,
-            StmtKind::For { init, cond, step, body },
+            StmtKind::For {
+                init,
+                cond,
+                step,
+                body,
+            },
         ))
     }
 
@@ -351,7 +363,10 @@ impl Parser {
         };
         Ok(Stmt::new(
             line,
-            StmtKind::Var { names: vec![name], init },
+            StmtKind::Var {
+                names: vec![name],
+                init,
+            },
         ))
     }
 
@@ -378,7 +393,10 @@ impl Parser {
         if self.eat(&Tok::Semi) {
             return Ok(Stmt::new(
                 line,
-                StmtKind::Return { value: None, extra: None },
+                StmtKind::Return {
+                    value: None,
+                    extra: None,
+                },
             ));
         }
         let value = self.expression(0)?;
@@ -388,7 +406,13 @@ impl Parser {
             None
         };
         self.expect(&Tok::Semi, "';'")?;
-        Ok(Stmt::new(line, StmtKind::Return { value: Some(value), extra }))
+        Ok(Stmt::new(
+            line,
+            StmtKind::Return {
+                value: Some(value),
+                extra,
+            },
+        ))
     }
 
     fn expression(&mut self, min: u8) -> Result<Expr, LangError> {
@@ -410,7 +434,9 @@ impl Parser {
                 );
                 continue;
             }
-            let Some((op, assign)) = self.peek_op() else { break };
+            let Some((op, assign)) = self.peek_op() else {
+                break;
+            };
             let prec = if assign { 10 } else { op.prec() };
             if prec < min {
                 break;
@@ -427,7 +453,11 @@ impl Parser {
                     line,
                     ExprKind::Assign {
                         target: Box::new(left),
-                        op: if matches!(tok, Tok::Eq) { None } else { Some(op) },
+                        op: if matches!(tok, Tok::Eq) {
+                            None
+                        } else {
+                            Some(op)
+                        },
                         value: Box::new(right),
                     },
                 );
@@ -489,27 +519,63 @@ impl Parser {
         let line = self.line();
         if self.eat(&Tok::PlusPlus) {
             let target = self.unary()?;
-            return Ok(Expr::new(line, ExprKind::Pre { inc: true, target: Box::new(target) }));
+            return Ok(Expr::new(
+                line,
+                ExprKind::Pre {
+                    inc: true,
+                    target: Box::new(target),
+                },
+            ));
         }
         if self.eat(&Tok::MinusMinus) {
             let target = self.unary()?;
-            return Ok(Expr::new(line, ExprKind::Pre { inc: false, target: Box::new(target) }));
+            return Ok(Expr::new(
+                line,
+                ExprKind::Pre {
+                    inc: false,
+                    target: Box::new(target),
+                },
+            ));
         }
         if self.eat(&Tok::Bang) {
             let expr = self.unary()?;
-            return Ok(Expr::new(line, ExprKind::Unary { op: UnOp::Not, expr: Box::new(expr) }));
+            return Ok(Expr::new(
+                line,
+                ExprKind::Unary {
+                    op: UnOp::Not,
+                    expr: Box::new(expr),
+                },
+            ));
         }
         if self.eat(&Tok::Tilde) {
             let expr = self.unary()?;
-            return Ok(Expr::new(line, ExprKind::Unary { op: UnOp::BitNot, expr: Box::new(expr) }));
+            return Ok(Expr::new(
+                line,
+                ExprKind::Unary {
+                    op: UnOp::BitNot,
+                    expr: Box::new(expr),
+                },
+            ));
         }
         if self.eat(&Tok::Minus) {
             let expr = self.unary()?;
-            return Ok(Expr::new(line, ExprKind::Unary { op: UnOp::Neg, expr: Box::new(expr) }));
+            return Ok(Expr::new(
+                line,
+                ExprKind::Unary {
+                    op: UnOp::Neg,
+                    expr: Box::new(expr),
+                },
+            ));
         }
         if self.eat(&Tok::Plus) {
             let expr = self.unary()?;
-            return Ok(Expr::new(line, ExprKind::Unary { op: UnOp::Plus, expr: Box::new(expr) }));
+            return Ok(Expr::new(
+                line,
+                ExprKind::Unary {
+                    op: UnOp::Plus,
+                    expr: Box::new(expr),
+                },
+            ));
         }
         self.postfix()
     }
@@ -522,13 +588,20 @@ impl Parser {
                 let args = self.arg_list()?;
                 expr = Expr::new(
                     line,
-                    ExprKind::Call { callee: Box::new(expr), args },
+                    ExprKind::Call {
+                        callee: Box::new(expr),
+                        args,
+                    },
                 );
             } else if self.eat(&Tok::LBrack) {
                 if self.eat(&Tok::RBrack) {
                     expr = Expr::new(
                         line,
-                        ExprKind::Index { base: Box::new(expr), index: None, hash: false },
+                        ExprKind::Index {
+                            base: Box::new(expr),
+                            index: None,
+                            hash: false,
+                        },
                     );
                 } else {
                     let index = self.expression(0)?;
@@ -548,18 +621,46 @@ impl Parser {
                     let args = self.arg_list()?;
                     expr = Expr::new(
                         line,
-                        ExprKind::Method { recv: Box::new(expr), name, args },
+                        ExprKind::Method {
+                            recv: Box::new(expr),
+                            name,
+                            args,
+                        },
                     );
                 } else {
-                    expr = Expr::new(line, ExprKind::Prop { base: Box::new(expr), name });
+                    expr = Expr::new(
+                        line,
+                        ExprKind::Prop {
+                            base: Box::new(expr),
+                            name,
+                        },
+                    );
                 }
             } else if self.eat(&Tok::Arrow) {
                 let name = self.expect_ident()?;
-                expr = Expr::new(line, ExprKind::Field { base: Box::new(expr), name });
+                expr = Expr::new(
+                    line,
+                    ExprKind::Field {
+                        base: Box::new(expr),
+                        name,
+                    },
+                );
             } else if self.eat(&Tok::PlusPlus) {
-                expr = Expr::new(line, ExprKind::Post { inc: true, target: Box::new(expr) });
+                expr = Expr::new(
+                    line,
+                    ExprKind::Post {
+                        inc: true,
+                        target: Box::new(expr),
+                    },
+                );
             } else if self.eat(&Tok::MinusMinus) {
-                expr = Expr::new(line, ExprKind::Post { inc: false, target: Box::new(expr) });
+                expr = Expr::new(
+                    line,
+                    ExprKind::Post {
+                        inc: false,
+                        target: Box::new(expr),
+                    },
+                );
             } else if self.is_hash_index() {
                 self.bump();
                 let key = self.expression(0)?;
@@ -697,7 +798,14 @@ impl Parser {
     fn starts_statement_expr(&self) -> bool {
         matches!(
             self.peek(),
-            Tok::Var | Tok::If | Tok::For | Tok::While | Tok::Do | Tok::Return | Tok::Foreach | Tok::Const
+            Tok::Var
+                | Tok::If
+                | Tok::For
+                | Tok::While
+                | Tok::Do
+                | Tok::Return
+                | Tok::Foreach
+                | Tok::Const
         )
     }
 
@@ -712,7 +820,13 @@ impl Parser {
                 let result = self.expression(0)?;
                 let _ = self.eat(&Tok::Semi);
                 self.expect(&Tok::RBrace, "'}'")?;
-                return Ok(Expr::new(line, ExprKind::Stmt { body, result: Box::new(result) }));
+                return Ok(Expr::new(
+                    line,
+                    ExprKind::Stmt {
+                        body,
+                        result: Box::new(result),
+                    },
+                ));
             }
             body.push(self.statement()?);
         }
@@ -871,8 +985,12 @@ fn is_lvalue(expr: &Expr) -> bool {
 fn floatify(expr: Expr) -> Expr {
     let line = expr.line;
     match expr.kind {
-        ExprKind::Binary { op, left, right, .. }
-            if matches!(op, BinOp::Add | BinOp::Sub | BinOp::Mul | BinOp::Div | BinOp::Mod) =>
+        ExprKind::Binary {
+            op, left, right, ..
+        } if matches!(
+            op,
+            BinOp::Add | BinOp::Sub | BinOp::Mul | BinOp::Div | BinOp::Mod
+        ) =>
         {
             Expr::new(
                 line,
@@ -884,11 +1002,20 @@ fn floatify(expr: Expr) -> Expr {
                 },
             )
         }
-        ExprKind::Unary { op: UnOp::Neg, expr } => Expr::new(
+        ExprKind::Unary {
+            op: UnOp::Neg,
+            expr,
+        } => Expr::new(
             line,
-            ExprKind::Unary { op: UnOp::Neg, expr: Box::new(floatify(*expr)) },
+            ExprKind::Unary {
+                op: UnOp::Neg,
+                expr: Box::new(floatify(*expr)),
+            },
         ),
-        ExprKind::Unary { op: UnOp::Plus, expr } => floatify(*expr),
+        ExprKind::Unary {
+            op: UnOp::Plus,
+            expr,
+        } => floatify(*expr),
         other => Expr::new(line, other),
     }
 }

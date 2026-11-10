@@ -1,0 +1,12 @@
+// @domain reddit.com
+// @priority 30
+// old.reddit.com is the readable site. www, apex, and new redirect there.
+// The domain pattern also matches old.reddit.com; the host check prevents a loop.
+use "classes";
+
+function handle_request() {
+    var host = request_host();
+    if (host == "www.reddit.com" || host == "reddit.com" || host == "new.reddit.com") {
+        set_redirect("https://old.reddit.com" + request_path() + request_query());
+    }
+}

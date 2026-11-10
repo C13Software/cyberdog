@@ -1,9 +1,19 @@
 [package]
 name = "cyberdog-api"
-description = "Local agent HTTP API"
+description = "Localhost agent API for CyberDog"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
 cyberdog-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync"] }
+tower = "0.5"
+http-body-util = "0.1"
+url = { workspace = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

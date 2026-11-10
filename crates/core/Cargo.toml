@@ -1,10 +1,25 @@
 [package]
 name = "cyberdog-core"
-description = "CyberDog browser core"
+description = "CyberDog browser core: network, FixScript, and the document session"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[lib]
+name = "cyberdog_core"
+crate-type = ["rlib"]
+
 [dependencies]
 fixscript = { path = "../fixscript" }
 cyberdog-blocklist = { path = "../blocklist" }
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+thiserror.workspace = true
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "gzip", "brotli", "charset", "http2", "json"] }
+scraper = { version = "0.29", default-features = false }
+html5ever = "0.40"
+ego-tree = "0.11"
+boa_engine = "0.20"
+dirs = "6"
+encoding_rs = "0.8"

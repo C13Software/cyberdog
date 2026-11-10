@@ -130,7 +130,11 @@ impl Value {
 }
 
 pub fn flush_denorm(v: f32) -> f32 {
-    if v.is_subnormal() { 0.0 } else { v }
+    if v.is_subnormal() {
+        0.0
+    } else {
+        v
+    }
 }
 
 fn display(v: &Value, seen: &mut Vec<usize>, depth: usize) -> String {

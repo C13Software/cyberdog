@@ -1,0 +1,17 @@
+// @domain *
+// @priority 20
+// Hide the WordPress admin bar on pages that say they are WordPress.
+use "classes";
+
+function adjust_document() {
+    var meta = query("meta[name='generator']");
+    if (meta == 0) {
+        return;
+    }
+    var content = get_attr(meta, "content");
+    content = content.to_lower_case();
+    if (content.contains("wordpress") == 0) {
+        return;
+    }
+    remove_all("#wpadminbar");
+}

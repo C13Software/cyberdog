@@ -1,0 +1,62 @@
+// @domain *
+// @priority 0
+// Make a page readable: keep noscript content, drop script and frames,
+// promote lazy images, and leave AMP pages via their canonical URL.
+use "classes";
+
+function adjust_document() {
+    promote_noscript();
+    remove_all("script");
+    remove_all("iframe");
+    copy_attr("[data-src]", "data-src", "src");
+    copy_attr("[data-srcset]", "data-srcset", "srcset");
+    maybe_amp();
+}
+
+function promote_noscript() {
+    var nodes = query_all("noscript");
+    if (nodes.length == 0) {
+        return;
+    }
+    var i = nodes.length - 1;
+    while (i >= 0) {
+        var markup = text(nodes[i]);
+        if (markup.search_char('<') >= 0) {
+            set_html(nodes[i], markup);
+        }
+        unwrap(nodes[i]);
+        i = i - 1;
+    }
+}
+
+function copy_attr(selector, from, to) {
+    var nodes = query_all(selector);
+    var i = 0;
+    while (i < nodes.length) {
+        var value = get_attr(nodes[i], from);
+        var current = get_attr(nodes[i], to);
+        if (value != "" && current == "") {
+            set_attr(nodes[i], to, value);
+        }
+        i = i + 1;
+    }
+}
+
+function maybe_amp() {
+    var root = query("html");
+    if (root == 0) {
+        return;
+    }
+    if (has_attr(root, "amp") == 0 && has_attr(root, "⚡") == 0) {
+        return;
+    }
+    var link = query("link[rel='canonical',href]");
+    if (link == 0) {
+        return;
+    }
+    var href = get_attr(link, "href");
+    if (href == "") {
+        return;
+    }
+    set_redirect(resolve_url(href));
+}

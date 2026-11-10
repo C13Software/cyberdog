@@ -29,13 +29,20 @@ impl BinOp {
             Self::Mul | Self::Div | Self::Mod => 80,
             Self::Add | Self::Sub => 70,
             Self::Shl | Self::Shr | Self::UShr | Self::BitAnd | Self::BitOr | Self::BitXor => 60,
-            Self::Eq | Self::Ne | Self::Same | Self::NotSame | Self::Lt | Self::Le | Self::Gt
+            Self::Eq
+            | Self::Ne
+            | Self::Same
+            | Self::NotSame
+            | Self::Lt
+            | Self::Le
+            | Self::Gt
             | Self::Ge => 50,
             Self::And => 40,
             Self::Or => 30,
         }
     }
 
+    #[allow(dead_code)]
     pub fn is_assign_base(self) -> bool {
         matches!(
             self,
@@ -214,15 +221,8 @@ pub struct Parsed {
 
 #[derive(Debug)]
 pub enum ConstDecl {
-    Value {
-        name: String,
-        expr: Expr,
-        line: u32,
-    },
-    Group {
-        items: Vec<ConstItem>,
-        line: u32,
-    },
+    Value { name: String, expr: Expr, line: u32 },
+    Group { items: Vec<ConstItem>, line: u32 },
 }
 
 #[derive(Debug)]

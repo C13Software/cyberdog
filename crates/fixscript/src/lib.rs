@@ -34,13 +34,13 @@ mod tests {
     }
 
     fn as_int(v: &Value) -> i32 {
-        v.as_int().unwrap_or_else(|| panic!("expected int, got {}", v.to_display()))
+        v.as_int()
+            .unwrap_or_else(|| panic!("expected int, got {}", v.to_display()))
     }
 
     #[test]
     fn arithmetic_precedence_and_overflow() {
-        let v = run(
-            r#"
+        let v = run(r#"
             function main() {
                 var a = 2 + 3 * 4;
                 var b = (2 + 3) * 4;
@@ -52,8 +52,7 @@ mod tests {
                 if (d != -4) { return 0, error("arith shift"); }
                 return 1;
             }
-            "#,
-        );
+            "#);
         assert_eq!(as_int(&v), 1);
         let msg = run_err(
             r#"
@@ -68,13 +67,11 @@ mod tests {
 
     fn e_unused() -> i32 {
         // Logical shift of a negative value must not equal an arithmetic shift.
-        let v = run(
-            r#"
+        let v = run(r#"
             function main() {
                 return -8 >>> 1;
             }
-            "#,
-        );
+            "#);
         as_int(&v)
     }
 
@@ -87,8 +84,7 @@ mod tests {
 
     #[test]
     fn strings_substring_index_and_append() {
-        let v = run(
-            r#"
+        let v = run(r#"
             use "classes";
             function main() {
                 var s = "CyberDog";
@@ -101,15 +97,13 @@ mod tests {
                 if (s[0] != 'C') { return 0, error("index"); }
                 return s.length;
             }
-            "#,
-        );
+            "#);
         assert_eq!(as_int(&v), 9);
     }
 
     #[test]
     fn arrays_and_ordered_hashes() {
-        let v = run(
-            r#"
+        let v = run(r#"
             use "classes";
             function main() {
                 var xs = [10, 20, 30];
@@ -128,15 +122,13 @@ mod tests {
                 if (hash_get(bag, "a") != 1) { return 0, error("get"); }
                 return total;
             }
-            "#,
-        );
+            "#);
         assert_eq!(as_int(&v), 100);
     }
 
     #[test]
     fn recursion_loops_and_const_groups() {
-        let v = run(
-            r#"
+        let v = run(r#"
             const { OBJ_A, OBJ_B, OBJ_SIZE };
             function fact(n) {
                 if (n <= 1) { return 1; }
@@ -156,16 +148,14 @@ mod tests {
                 }
                 return fact(5) + sum;
             }
-            "#,
-        );
+            "#);
         // fact(5) = 120, for sum = 0+1+2+3 = 6, foreach = 6, total 132
         assert_eq!(as_int(&v), 132);
     }
 
     #[test]
     fn classes_methods_and_short_circuit() {
-        let v = run(
-            r#"
+        let v = run(r#"
             use "classes";
             function side() {
                 return 1, error("should not run");
@@ -182,8 +172,7 @@ mod tests {
                 if (!n) { return s.length; }
                 return 0;
             }
-            "#,
-        );
+            "#);
         assert_eq!(as_int(&v), 3);
     }
 
@@ -202,8 +191,7 @@ mod tests {
         );
         assert!(msg.contains("nope"), "{msg}");
 
-        let v = run(
-            r#"
+        let v = run(r#"
             function boom() {
                 return 7, error("nope");
             }
@@ -212,15 +200,13 @@ mod tests {
                 if (a != 7) { return 0, error("value"); }
                 return 1;
             }
-            "#,
-        );
+            "#);
         assert_eq!(as_int(&v), 1);
     }
 
     #[test]
     fn float_brace_and_concat_brace() {
-        let v = run(
-            r#"
+        let v = run(r#"
             use "classes";
             function main() {
                 var level = 2;
@@ -230,8 +216,7 @@ mod tests {
                 if (s != "112") { return 0, error("concat " + s); }
                 return 1;
             }
-            "#,
-        );
+            "#);
         assert_eq!(as_int(&v), 1);
     }
 
@@ -246,7 +231,10 @@ mod tests {
                     return Ok(Some(Value::str(self.text.clone())));
                 }
                 if name == "set_text" {
-                    self.text = args.first().and_then(|v| v.borrow_str()).unwrap_or_default();
+                    self.text = args
+                        .first()
+                        .and_then(|v| v.borrow_str())
+                        .unwrap_or_default();
                     return Ok(Some(Value::Int(1)));
                 }
                 Ok(None)
@@ -268,15 +256,13 @@ mod tests {
 
     #[test]
     fn statement_expression_squares() {
-        let v = run(
-            r#"
+        let v = run(r#"
             function sq(n) { return n * n; }
             function main() {
                 var n = { var a = sq(6); = a };
                 return n;
             }
-            "#,
-        );
+            "#);
         assert_eq!(as_int(&v), 36);
     }
 }

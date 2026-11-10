@@ -138,7 +138,10 @@ impl<'a> Lexer<'a> {
         self.skip_ws_and_comments()?;
         let line = self.line;
         let Some(c) = self.peek() else {
-            return Ok(Token { tok: Tok::Eof, line });
+            return Ok(Token {
+                tok: Tok::Eof,
+                line,
+            });
         };
         let tok = match c {
             '(' => {
@@ -190,7 +193,10 @@ impl<'a> Lexer<'a> {
             '*' => self.op2("*=", Tok::StarEq, Tok::Star),
             '/' => self.op2("/=", Tok::SlashEq, Tok::Slash),
             '.' => {
-                let digit = self.rest()[1..].chars().next().is_some_and(|c| c.is_ascii_digit());
+                let digit = self.rest()[1..]
+                    .chars()
+                    .next()
+                    .is_some_and(|c| c.is_ascii_digit());
                 if digit {
                     self.number()?
                 } else {
@@ -331,7 +337,11 @@ impl<'a> Lexer<'a> {
                 self.i += 2;
                 loop {
                     if self.peek().is_none() {
-                        return Err(LangError::new(self.file, start, "unterminated block comment"));
+                        return Err(LangError::new(
+                            self.file,
+                            start,
+                            "unterminated block comment",
+                        ));
                     }
                     if self.starts("*/") {
                         self.i += 2;
@@ -524,7 +534,9 @@ impl<'a> Lexer<'a> {
             'u' => self.hex_char(4)?,
             'U' => self.hex_char(6)?,
             d if d.is_ascii_hexdigit() => {
-                let second = self.bump().ok_or_else(|| self.err("truncated hex escape"))?;
+                let second = self
+                    .bump()
+                    .ok_or_else(|| self.err("truncated hex escape"))?;
                 if !second.is_ascii_hexdigit() {
                     return Err(self.err("truncated hex escape"));
                 }

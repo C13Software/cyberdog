@@ -1,0 +1,12 @@
+// @domain *
+// @priority 15
+// Drop common consent banners so the article is what you see.
+use "classes";
+
+function adjust_document() {
+    remove_all("#onetrust-banner-sdk");
+    remove_all("#onetrust-consent-sdk");
+    remove_all(".cookie-banner");
+    remove_all("#cookie-banner");
+    remove_all("div[id*='sp_message_container']");
+}

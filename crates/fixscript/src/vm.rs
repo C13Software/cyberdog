@@ -16,7 +16,12 @@ pub trait Host {
         Ok(None)
     }
 
-    fn method(&mut self, recv: &Value, name: &str, args: &[Value]) -> Result<Option<Value>, String> {
+    fn method(
+        &mut self,
+        recv: &Value,
+        name: &str,
+        args: &[Value],
+    ) -> Result<Option<Value>, String> {
         let _ = (recv, name, args);
         Ok(None)
     }
@@ -43,11 +48,19 @@ struct Completed {
 
 impl Completed {
     fn just(value: Value) -> Self {
-        Self { value, extra: None, multi: false }
+        Self {
+            value,
+            extra: None,
+            multi: false,
+        }
     }
 
     fn pair(value: Value, extra: Value) -> Self {
-        Self { value, extra: Some(extra), multi: true }
+        Self {
+            value,
+            extra: Some(extra),
+            multi: true,
+        }
     }
 }
 
@@ -77,14 +90,22 @@ impl Program {
     }
 
     pub fn function_arity(&self, name: &str) -> Option<usize> {
-        self.functions.get(name).and_then(|fns| fns.first()).map(|f| f.params.len())
+        self.functions
+            .get(name)
+            .and_then(|fns| fns.first())
+            .map(|f| f.params.len())
     }
 
     pub fn take_logs(&self) -> Vec<String> {
         std::mem::take(&mut *self.logs.borrow_mut())
     }
 
-    pub fn call(&self, host: &mut dyn Host, name: &str, args: &[Value]) -> Result<Value, LangError> {
+    pub fn call(
+        &self,
+        host: &mut dyn Host,
+        name: &str,
+        args: &[Value],
+    ) -> Result<Value, LangError> {
         let mut vm = Vm {
             program: self,
             host,
@@ -119,7 +140,12 @@ impl Program {
 
 pub fn compile(file: &str, src: &str) -> Result<Program, LangError> {
     let mut loading = Vec::new();
-    compile_with(file, src, &mut |_| Err("import is not available".into()), &mut loading)
+    compile_with(
+        file,
+        src,
+        &mut |_| Err("import is not available".into()),
+        &mut loading,
+    )
 }
 
 pub fn compile_with(
@@ -140,7 +166,13 @@ pub fn compile_with(
         let source = load(import).map_err(|message| LangError::new(file, 1, message))?;
         let imported = compile_with(import, &source, load, loading)?;
         for (name, fns) in imported.functions {
-            functions.entry(name).or_default().extend(fns);
+            if name.starts_with('@') {
+                continue;
+            }
+            let fns: Vec<_> = fns.into_iter().filter(|func| func.exported).collect();
+            if !fns.is_empty() {
+                functions.entry(name).or_default().extend(fns);
+            }
         }
         for (name, value) in imported.consts {
             consts.entry(name).or_insert(value);
@@ -152,12 +184,19 @@ pub fn compile_with(
     }
     for func in parsed.functions {
         let bucket = functions.entry(func.name.clone()).or_default();
-        if bucket.iter().any(|existing| existing.params.len() == func.params.len()) {
+        if bucket
+            .iter()
+            .any(|existing| existing.params.len() == func.params.len())
+        {
             loading.pop();
             return Err(LangError::new(
                 file,
                 func.line,
-                format!("function {} #{} is already defined", func.name, func.params.len()),
+                format!(
+                    "function {} #{} is already defined",
+                    func.name,
+                    func.params.len()
+                ),
             ));
         }
         bucket.push(func);
@@ -187,7 +226,11 @@ fn eval_const_decl(
         ConstDecl::Value { name, expr, line } => {
             let value = eval_const(file, expr, consts, classes)?;
             if consts.insert(name.clone(), value).is_some() {
-                return Err(LangError::new(file, *line, format!("duplicate const {name}")));
+                return Err(LangError::new(
+                    file,
+                    *line,
+                    format!("duplicate const {name}"),
+                ));
             }
         }
         ConstDecl::Group { items, line } => {
@@ -200,7 +243,11 @@ fn eval_const_decl(
                     })?;
                 }
                 if consts.contains_key(&item.name) {
-                    return Err(LangError::new(file, *line, format!("duplicate const {}", item.name)));
+                    return Err(LangError::new(
+                        file,
+                        *line,
+                        format!("duplicate const {}", item.name),
+                    ));
                 }
                 consts.insert(item.name.clone(), Value::Int(next));
                 next = next.checked_add(1).ok_or_else(|| {
@@ -228,7 +275,10 @@ fn eval_const(
             .get(name)
             .cloned()
             .ok_or_else(|| bad(&format!("unknown const {name}"))),
-        ExprKind::Unary { op: UnOp::Neg, expr } => {
+        ExprKind::Unary {
+            op: UnOp::Neg,
+            expr,
+        } => {
             let value = eval_const(file, expr, consts, classes)?;
             match value.as_int() {
                 Some(n) => n
@@ -238,8 +288,16 @@ fn eval_const(
                 None => Err(bad("const expression must be an integer")),
             }
         }
-        ExprKind::Unary { op: UnOp::Plus, expr } => eval_const(file, expr, consts, classes),
-        ExprKind::Binary { op, left, right, float } => {
+        ExprKind::Unary {
+            op: UnOp::Plus,
+            expr,
+        } => eval_const(file, expr, consts, classes),
+        ExprKind::Binary {
+            op,
+            left,
+            right,
+            float,
+        } => {
             let a = eval_const(file, left, consts, classes)?;
             let b = eval_const(file, right, consts, classes)?;
             if *float {
@@ -306,7 +364,12 @@ impl<'a> Vm<'a> {
         }
     }
 
-    fn call_name(&mut self, name: &str, args: Vec<Value>, line: u32) -> Result<Completed, LangError> {
+    fn call_name(
+        &mut self,
+        name: &str,
+        args: Vec<Value>,
+        line: u32,
+    ) -> Result<Completed, LangError> {
         let func = self
             .program
             .functions
@@ -317,7 +380,10 @@ impl<'a> Vm<'a> {
             return self.call_user(&func, args);
         }
         if self.program.functions.contains_key(name) {
-            return Err(self.fail(line, format!("no overload of {name} accepts {} arguments", args.len())));
+            return Err(self.fail(
+                line,
+                format!("no overload of {name} accepts {} arguments", args.len()),
+            ));
         }
         if is_builtin(name) {
             return self.builtin(line, name, &args);
@@ -340,7 +406,10 @@ impl<'a> Vm<'a> {
             ));
         }
         self.depth += 1;
-        self.stack.push(format!("{} ({}:{})", func.name, self.program.file, func.line));
+        self.stack.push(format!(
+            "{} ({}:{})",
+            func.name, self.program.file, func.line
+        ));
         let mut frame = HashMap::new();
         for (name, value) in func.params.iter().zip(args) {
             frame.insert(name.clone(), value);
@@ -351,7 +420,9 @@ impl<'a> Vm<'a> {
         match flow {
             Flow::Return(completed) => Ok(completed),
             Flow::Next => Ok(Completed::just(Value::Null)),
-            Flow::Break | Flow::Continue => Err(self.fail(func.line, "loop control outside a loop")),
+            Flow::Break | Flow::Continue => {
+                Err(self.fail(func.line, "loop control outside a loop"))
+            }
         }
     }
 
@@ -450,7 +521,12 @@ impl<'a> Vm<'a> {
                 self.loops -= 1;
                 Ok(flow)
             }
-            StmtKind::For { init, cond, step, body } => {
+            StmtKind::For {
+                init,
+                cond,
+                step,
+                body,
+            } => {
                 if let Some(init) = init {
                     match self.exec_stmt(frame, init, local)? {
                         Flow::Next => {}
@@ -585,12 +661,20 @@ impl<'a> Vm<'a> {
         if local {
             frame.insert(name.to_string(), value);
         } else {
-            self.program.globals.borrow_mut().insert(name.to_string(), value);
+            self.program
+                .globals
+                .borrow_mut()
+                .insert(name.to_string(), value);
         }
         Ok(())
     }
 
-    fn lookup(&self, frame: &HashMap<String, Value>, name: &str, line: u32) -> Result<Value, LangError> {
+    fn lookup(
+        &self,
+        frame: &HashMap<String, Value>,
+        name: &str,
+        line: u32,
+    ) -> Result<Value, LangError> {
         if let Some(value) = frame.get(name) {
             return Ok(value.clone());
         }
@@ -686,7 +770,12 @@ impl<'a> Vm<'a> {
                 let value = self.unary(expr.line, *op, &value)?;
                 Ok(Completed::just(value))
             }
-            ExprKind::Binary { op, left, right, float } => {
+            ExprKind::Binary {
+                op,
+                left,
+                right,
+                float,
+            } => {
                 if *op == BinOp::And {
                     let left = self.eval(frame, left, false)?.value;
                     if !left.truthy() {
@@ -789,15 +878,13 @@ impl<'a> Vm<'a> {
                 self.inc(expr.line, frame, target, *inc)?;
                 Ok(Completed::just(current))
             }
-            ExprKind::Stmt { body, result } => {
-                match self.exec_block(frame, body, true)? {
-                    Flow::Next => self.eval(frame, result, capture),
-                    Flow::Return(completed) => Ok(completed),
-                    Flow::Break | Flow::Continue => {
-                        Err(self.fail(expr.line, "loop control inside a statement expression"))
-                    }
+            ExprKind::Stmt { body, result } => match self.exec_block(frame, body, true)? {
+                Flow::Next => self.eval(frame, result, capture),
+                Flow::Return(completed) => Ok(completed),
+                Flow::Break | Flow::Continue => {
+                    Err(self.fail(expr.line, "loop control inside a statement expression"))
                 }
-            }
+            },
         }
     }
 
@@ -812,14 +899,22 @@ impl<'a> Vm<'a> {
         let Some(n) = current.as_int() else {
             return Err(self.fail(line, "increment expects an integer"));
         };
-        let updated = if inc { n.checked_add(1) } else { n.checked_sub(1) }
-            .ok_or_else(|| self.fail(line, "integer overflow"))?;
+        let updated = if inc {
+            n.checked_add(1)
+        } else {
+            n.checked_sub(1)
+        }
+        .ok_or_else(|| self.fail(line, "integer overflow"))?;
         let value = Value::Int(updated);
         self.write_lvalue(frame, target, value.clone())?;
         Ok(value)
     }
 
-    fn read_lvalue(&mut self, frame: &mut HashMap<String, Value>, expr: &Expr) -> Result<Value, LangError> {
+    fn read_lvalue(
+        &mut self,
+        frame: &mut HashMap<String, Value>,
+        expr: &Expr,
+    ) -> Result<Value, LangError> {
         match &expr.kind {
             ExprKind::Name(name) => self.lookup(frame, name, expr.line),
             ExprKind::Index { base, index, hash } => {
@@ -864,7 +959,9 @@ impl<'a> Vm<'a> {
                 let recv = self.eval(frame, base, false)?.value;
                 match self.host.set_prop(&recv, name, value) {
                     Ok(true) => Ok(()),
-                    Ok(false) => Err(self.fail(expr.line, format!("cannot assign property {name}"))),
+                    Ok(false) => {
+                        Err(self.fail(expr.line, format!("cannot assign property {name}")))
+                    }
                     Err(message) => Err(self.fail(expr.line, message)),
                 }
             }
@@ -902,16 +999,23 @@ impl<'a> Vm<'a> {
             let Value::Map(map) = base else {
                 return Err(self.fail(line, "value is not a hash"));
             };
-            return Ok(map.borrow().entries.get(&key).cloned().unwrap_or(Value::Null));
+            return Ok(map
+                .borrow()
+                .entries
+                .get(&key)
+                .cloned()
+                .unwrap_or(Value::Null));
         }
         match base {
             Value::Str(text) => {
                 let Some(idx) = index.as_int() else {
                     return Err(self.fail(line, "string index must be an integer"));
                 };
-                let ch = text.borrow().chars().nth(idx as usize).ok_or_else(|| {
-                    self.fail(line, "string index out of bounds")
-                })?;
+                let ch = text
+                    .borrow()
+                    .chars()
+                    .nth(idx as usize)
+                    .ok_or_else(|| self.fail(line, "string index out of bounds"))?;
                 Ok(Value::Int(ch as i32))
             }
             Value::Arr(items) => {
@@ -946,10 +1050,8 @@ impl<'a> Vm<'a> {
                     items.borrow_mut().push(value);
                     Ok(())
                 }
-                Value::Str(text) => {
-                    push_string(&mut text.borrow_mut(), &value)
-                        .map_err(|message| self.fail(line, message))
-                }
+                Value::Str(text) => push_string(&mut text.borrow_mut(), &value)
+                    .map_err(|message| self.fail(line, message)),
                 _ => Err(self.fail(line, "only arrays and strings can be appended")),
             };
         }
@@ -1065,7 +1167,10 @@ impl<'a> Vm<'a> {
             return Ok(Value::str(format!("{}{}", a.to_display(), b.to_display())));
         }
         if self.program.classes
-            && matches!(op, BinOp::Add | BinOp::Sub | BinOp::Mul | BinOp::Div | BinOp::Mod)
+            && matches!(
+                op,
+                BinOp::Add | BinOp::Sub | BinOp::Mul | BinOp::Div | BinOp::Mod
+            )
             && (matches!(a, Value::Float(_)) || matches!(b, Value::Float(_)))
         {
             return self.float_bin(line, op, a, b);
@@ -1173,16 +1278,26 @@ impl<'a> Vm<'a> {
                     .ok_or_else(|| "float() expects a number".into())
             }),
             "is_int" => one(args).map(|v| {
-                Value::Int(if matches!(v, Value::Int(_) | Value::Null) { 1 } else { 0 })
+                Value::Int(if matches!(v, Value::Int(_) | Value::Null) {
+                    1
+                } else {
+                    0
+                })
             }),
             "is_float" => {
                 one(args).map(|v| Value::Int(if matches!(v, Value::Float(_)) { 1 } else { 0 }))
             }
             "is_string" => one(args).map(|v| Value::Int(if v.is_string() { 1 } else { 0 })),
             "is_array" => one(args).map(|v| {
-                Value::Int(if matches!(v, Value::Arr(_) | Value::Str(_)) { 1 } else { 0 })
+                Value::Int(if matches!(v, Value::Arr(_) | Value::Str(_)) {
+                    1
+                } else {
+                    0
+                })
             }),
-            "is_hash" => one(args).map(|v| Value::Int(if matches!(v, Value::Map(_)) { 1 } else { 0 })),
+            "is_hash" => {
+                one(args).map(|v| Value::Int(if matches!(v, Value::Map(_)) { 1 } else { 0 }))
+            }
             "is_handle" => {
                 one(args).map(|v| Value::Int(if matches!(v, Value::Handle(_)) { 1 } else { 0 }))
             }
@@ -1219,11 +1334,17 @@ fn hash_get(args: &[Value]) -> Result<Value, String> {
     if args.len() != 2 && args.len() != 3 {
         return Err("hash_get expects 2 or 3 arguments".into());
     }
-    let key = args[1].key().ok_or("hash keys must be integers or strings")?;
+    let key = args[1]
+        .key()
+        .ok_or("hash keys must be integers or strings")?;
     let Value::Map(map) = &args[0] else {
         return Err("hash_get expects a hash".into());
     };
-    let fallback = if args.len() == 3 { args[2].clone() } else { Value::Null };
+    let fallback = if args.len() == 3 {
+        args[2].clone()
+    } else {
+        Value::Null
+    };
     Ok(map.borrow().entries.get(&key).cloned().unwrap_or(fallback))
 }
 
@@ -1237,7 +1358,11 @@ fn hash_contains(args: &[Value]) -> Result<Value, String> {
     let Value::Map(map) = &args[0] else {
         return Err("hash_contains expects a hash".into());
     };
-    Ok(Value::Int(if map.borrow().entries.contains_key(&key) { 1 } else { 0 }))
+    Ok(Value::Int(if map.borrow().entries.contains_key(&key) {
+        1
+    } else {
+        0
+    }))
 }
 
 fn hash_keys(args: &[Value]) -> Result<Value, String> {
@@ -1470,7 +1595,10 @@ fn string_method(text: &str, name: &str, args: &[Value]) -> Result<Value, String
     let chars: Vec<char> = text.chars().collect();
     match name {
         "substring" => {
-            let start = args.first().and_then(Value::as_int).ok_or("substring expects a start")?;
+            let start = args
+                .first()
+                .and_then(Value::as_int)
+                .ok_or("substring expects a start")?;
             let end = if args.len() >= 2 {
                 args[1].as_int().ok_or("substring end must be an integer")?
             } else {
@@ -1484,32 +1612,62 @@ fn string_method(text: &str, name: &str, args: &[Value]) -> Result<Value, String
             Ok(Value::str(chars[start..end].iter().collect::<String>()))
         }
         "starts_with" => {
-            let prefix = args.first().and_then(Value::borrow_str).ok_or("starts_with expects a string")?;
+            let prefix = args
+                .first()
+                .and_then(Value::borrow_str)
+                .ok_or("starts_with expects a string")?;
             Ok(Value::Int(if text.starts_with(&prefix) { 1 } else { 0 }))
         }
         "ends_with" => {
-            let suffix = args.first().and_then(Value::borrow_str).ok_or("ends_with expects a string")?;
+            let suffix = args
+                .first()
+                .and_then(Value::borrow_str)
+                .ok_or("ends_with expects a string")?;
             Ok(Value::Int(if text.ends_with(&suffix) { 1 } else { 0 }))
         }
         "contains" => {
-            let needle = args.first().and_then(Value::borrow_str).ok_or("contains expects a string")?;
+            let needle = args
+                .first()
+                .and_then(Value::borrow_str)
+                .ok_or("contains expects a string")?;
             Ok(Value::Int(if text.contains(&needle) { 1 } else { 0 }))
         }
         "search_char" => {
-            let ch = args.first().and_then(Value::as_int).ok_or("search_char expects a character")?;
-            let from = if args.len() >= 2 { args[1].as_int().unwrap_or(0).max(0) as usize } else { 0 };
+            let ch = args
+                .first()
+                .and_then(Value::as_int)
+                .ok_or("search_char expects a character")?;
+            let from = if args.len() >= 2 {
+                args[1].as_int().unwrap_or(0).max(0) as usize
+            } else {
+                0
+            };
             let ch = char::from_u32(ch as u32).ok_or("invalid code point")?;
             Ok(Value::Int(
-                chars.iter().skip(from).position(|item| *item == ch).map(|n| (from + n) as i32).unwrap_or(-1),
+                chars
+                    .iter()
+                    .skip(from)
+                    .position(|item| *item == ch)
+                    .map(|n| (from + n) as i32)
+                    .unwrap_or(-1),
             ))
         }
         "search_string" => {
-            let needle = args.first().and_then(Value::borrow_str).ok_or("search_string expects a string")?;
-            let from = if args.len() >= 2 { args[1].as_int().unwrap_or(0).max(0) as usize } else { 0 };
+            let needle = args
+                .first()
+                .and_then(Value::borrow_str)
+                .ok_or("search_string expects a string")?;
+            let from = if args.len() >= 2 {
+                args[1].as_int().unwrap_or(0).max(0) as usize
+            } else {
+                0
+            };
             let hay: String = chars.iter().skip(from).collect();
-            Ok(Value::Int(hay.find(&needle).map(|byte| {
-                hay[..byte].chars().count() as i32 + from as i32
-            }).unwrap_or(-1)))
+            Ok(Value::Int(
+                hay.find(&needle)
+                    .map(|byte| hay[..byte].chars().count() as i32 + from as i32)
+                    .unwrap_or(-1),
+            ))
         }
         "replace_string" | "replace" => {
             if args.len() < 2 {
