@@ -50,10 +50,10 @@ def main():
         imports = subprocess.check_output(["dumpbin", "/DEPENDENTS", str(folder / executable)],
                                           text=True, errors="replace")
         system_directory = Path(os.environ["SystemRoot"]) / "System32"
-        for name in re.findall(r"^\s+([\w.-]+\.dll)\s*$", imports, re.MULTILINE | re.IGNORECASE):
-            if (not (folder / name).is_file() and not (system_directory / name).is_file()
-                    and not name.lower().startswith(("api-ms-", "ext-ms-"))):
-                raise RuntimeError(f"Non-system dependency must be bundled first: {name}")
+        for dll_name in re.findall(r"^\s+([\w.-]+\.dll)\s*$", imports, re.MULTILINE | re.IGNORECASE):
+            if (not (folder / dll_name).is_file() and not (system_directory / dll_name).is_file()
+                    and not dll_name.lower().startswith(("api-ms-", "ext-ms-"))):
+                raise RuntimeError(f"Non-system dependency must be bundled first: {dll_name}")
         (folder / "ThirdPartyNotices/Windows-imports.txt").write_text(imports, encoding="utf-8")
         (folder / "RUNNING.txt").write_text(
             "CyberDog for Windows 10/11 x64\n\nExtract the entire ZIP, then open cyberdog.exe.\n"

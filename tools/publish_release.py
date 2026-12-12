@@ -69,7 +69,9 @@ def main():
         "The `source.tar.gz` asset is the exact prepared source, including the refreshed Servo pin and Cargo.lock. "
         "GitHub's automatic source links contain the tagged repository before release preparation. "
         "Every archive has a SHA-256 file and includes license notices and the modified Servo networking source. "
-        "CyberDog's original code is MIT; Servo is MPL-2.0. Thank you to the Servo team and contributors for their awesome project!\n")
+        "CyberDog's original code is MIT; Servo is MPL-2.0. Thank you to the Servo team and contributors for their awesome project! "
+        "Thanks also to [Martin Dvorak (jezek2)](https://www.fixbrowser.org/), creator of FixBrowser, FixProxy and FixScript, "
+        "for the page-fix scripts and runtime. Their original licenses and notices are included.\n")
     existing = subprocess.run(["gh", "release", "view", tag, "--json", "isDraft,targetCommitish"],
                               text=True, capture_output=True)
     if existing.returncode == 0:

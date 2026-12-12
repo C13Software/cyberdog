@@ -10,6 +10,7 @@ from unittest.mock import patch
 import zipfile
 
 import bootstrap_windows
+import package_release
 import release_support
 from prepare_release import build_matrix, release_version
 from publish_release import verify_tag
@@ -88,6 +89,40 @@ workspace = true
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_windows_archive_has_stable_name_runtime_and_dependency_check(self):
+        for dependency in ("KERNEL32.dll", "unbundled.dll"):
+            with self.subTest(dependency=dependency), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                (root / "target/release").mkdir(parents=True)
+                (root / "target/release/cyberdog.exe").write_bytes(b"executable fixture")
+                runtime = root / "redist/x64/Microsoft.VC143.CRT"
+                runtime.mkdir(parents=True)
+                (runtime / "vcruntime140.dll").write_bytes(b"runtime fixture")
+                (root / "Windows/System32").mkdir(parents=True)
+                (root / "Windows/System32/KERNEL32.dll").touch()
+                version = "0.1.0-preview.1"
+                name = f"CyberDog-{version}-Windows-x86_64"
+                output = root / "dist"
+                with patch.object(package_release, "ROOT", root), \
+                     patch.object(package_release, "sys", SimpleNamespace(platform="win32")), \
+                     patch("sys.argv", ["package_release.py", "--version", version, "--output-dir", str(output)]), \
+                     patch.object(package_release, "cargo_metadata", return_value={"packages": []}), \
+                     patch.object(package_release.subprocess, "check_output", side_effect=[
+                         "host: x86_64-pc-windows-msvc\n", f"  vcruntime140.dll\n  {dependency}\n"]), \
+                     patch.dict(package_release.os.environ, {"VCToolsRedistDir": str(root / "redist"),
+                                                            "SystemRoot": str(root / "Windows")}):
+                    if dependency == "unbundled.dll":
+                        with self.assertRaisesRegex(RuntimeError, "must be bundled"):
+                            package_release.main()
+                        continue
+                    package_release.main()
+                archive = output / f"{name}.zip"
+                self.assertTrue(Path(str(archive) + ".sha256").is_file())
+                with zipfile.ZipFile(archive) as bundle:
+                    self.assertIn(f"{name}/cyberdog.exe", bundle.namelist())
+                    self.assertIn(f"{name}/vcruntime140.dll", bundle.namelist())
+                    self.assertIn(f"{name}/ThirdPartyNotices/FixBrowser.txt", bundle.namelist())
+
     def test_existing_tag_must_identify_the_built_source(self):
         reference = SimpleNamespace(returncode=0, stdout=json.dumps({"object": {"type": "commit", "sha": "a" * 40}}))
         with patch("publish_release.subprocess.run", return_value=reference):
