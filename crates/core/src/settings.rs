@@ -19,7 +19,7 @@ impl SearchEngine {
     }
     pub fn resolve(self, input: &str) -> Result<String, crate::Error> {
         let input = input.trim();
-        if input.starts_with('/') {
+        if std::path::Path::new(input).is_absolute() {
             return url::Url::from_file_path(input)
                 .map(|url| url.to_string())
                 .map_err(|_| crate::Error::msg("Invalid file path"));
@@ -163,11 +163,14 @@ mod tests {
             ("localhost:8731", "http://localhost:8731/"),
             ("127.0.0.1:8000", "http://127.0.0.1:8000/"),
             ("[::1]:8000", "http://[::1]:8000/"),
-            ("/tmp/a b.html", "file:///tmp/a%20b.html"),
             ("", "cyberdog:home"),
         ] {
             assert_eq!(engine.resolve(input).unwrap(), expected);
         }
+        #[cfg(unix)]
+        assert_eq!(engine.resolve("/tmp/a b.html").unwrap(), "file:///tmp/a%20b.html");
+        #[cfg(windows)]
+        assert_eq!(engine.resolve(r"C:\Temp\a b.html").unwrap(), "file:///C:/Temp/a%20b.html");
         assert!(engine.resolve("javascript:alert(1)").is_err());
         assert_eq!(
             url::Url::parse(&SearchEngine::Google.resolve("rust language").unwrap())

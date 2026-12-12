@@ -153,7 +153,14 @@ def update(root=ROOT, tag=None, skip_lock=False):
             shutil.copyfileobj(response, output)
         release["source_archive_sha256"] = hashlib.sha256(archive.read_bytes()).hexdigest()
         with tarfile.open(archive) as source_archive:
-            source_archive.extractall(temporary / "source", filter="data")
+            # Servo's web-platform tests are large. Only the networking source,
+            # workspace metadata and internal dependency manifests are needed.
+            for member in source_archive:
+                relative = member.name.partition("/")[2]
+                if (relative in ("Cargo.toml", "rust-toolchain.toml", "LICENSE")
+                        or relative.startswith("components/net/")
+                        or relative.endswith("/Cargo.toml")):
+                    source_archive.extract(member, temporary / "source", filter="data")
         source, = (temporary / "source").iterdir()
         toolchain = tomllib.loads((source / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
         if not re.fullmatch(r"\d+\.\d+\.\d+", toolchain):
