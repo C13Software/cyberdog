@@ -164,6 +164,7 @@ class ReleaseTests(unittest.TestCase):
                 runtime = root / "redist/x64/Microsoft.VC143.CRT"
                 runtime.mkdir(parents=True)
                 (runtime / "vcruntime140.dll").write_bytes(b"runtime fixture")
+                package_release.os.utime(runtime / "vcruntime140.dll", (0, 0))
                 (root / "Windows/System32").mkdir(parents=True)
                 (root / "Windows/System32/KERNEL32.dll").touch()
                 version = "0.1.0-preview.1"
@@ -187,6 +188,7 @@ class ReleaseTests(unittest.TestCase):
                 with zipfile.ZipFile(archive) as bundle:
                     self.assertIn(f"{name}/cyberdog.exe", bundle.namelist())
                     self.assertIn(f"{name}/vcruntime140.dll", bundle.namelist())
+                    self.assertEqual(bundle.getinfo(f"{name}/vcruntime140.dll").date_time[:3], (1980, 1, 1))
                     self.assertIn(f"{name}/ThirdPartyNotices/FixBrowser.txt", bundle.namelist())
 
     def test_existing_tag_must_identify_the_built_source(self):

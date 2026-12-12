@@ -35,6 +35,8 @@ the checkout, authentication, navigation, cleanup and shutdown. macOS and Linux
 also capture a rendered page; Linux uses Xvfb and Mesa software rendering.
 Windows CI checks the API host; interactive graphics and full desktop behavior
 still require testing on real Windows machines.
+Run `cargo test-portable` locally to use the same core-test features and release
+profile as CI. The desktop build and packaged smoke checks are separate steps.
 
 ## Reproduce a published build
 

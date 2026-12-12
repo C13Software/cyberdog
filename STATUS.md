@@ -17,8 +17,9 @@ The Apple Silicon release build and extracted package passed startup, API
 authentication, navigation, image loading, a rendered PNG capture, shutdown
 and temporary-profile cleanup outside the source checkout. GitHub-hosted Apple
 Silicon, Intel macOS and Linux builds also passed packaging, API and renderer
-checks. Windows passed the native page-fix runtime, portable core and MCP tests;
-its desktop build and package validation are still in progress.
+checks. Windows passed the native page-fix runtime, portable core and MCP tests,
+and the complete desktop build. Package validation is still in progress after
+fixing ZIP handling of dependency files dated before 1980.
 The new preview packages use ad-hoc macOS
 signatures and unsigned Windows executables; the signing and notarization
 records below describe earlier local bundles.

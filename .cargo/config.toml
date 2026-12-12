@@ -7,3 +7,7 @@ MACOSX_DEPLOYMENT_TARGET = "13.0"
 # stack; keep the worker count and API-only build unchanged. Reserved stack
 # address space is not the same as resident memory.
 SERVO_STYLE_THREAD_STACK_SIZE_KB = "8192"
+
+[alias]
+# Keep local and CI core checks on the same feature set and optimized profile.
+test-portable = "test --workspace --no-default-features --release --locked"

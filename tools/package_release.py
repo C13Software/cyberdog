@@ -62,7 +62,10 @@ def main():
             "Microsoft Visual C++ runtime DLLs are included under Microsoft's\n"
             "Visual Studio redistribution terms: https://visualstudio.microsoft.com/license-terms/\n")
         archive = output / (name + ".zip")
-        with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
+        # Cargo's source archives can use Unix-epoch timestamps. ZIP dates start
+        # in 1980, so clamp old license/source dates without changing their bytes.
+        with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED,
+                             strict_timestamps=False) as bundle:
             for path in sorted(folder.rglob("*")):
                 if path.is_file():
                     bundle.write(path, path.relative_to(output))
