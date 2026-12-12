@@ -78,6 +78,9 @@ and `vendor/servo-net` together after reviewing and testing them.
   Enable Git's long-path support (`git config --global core.longpaths true`)
   for Servo's test-tree filenames. Keep `CARGO_HOME` on the same drive as the
   checkout for SpiderMonkey's native build. CI uses a short cache path on that drive.
+  When using Git Bash, set `CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER` to the
+  absolute path of Visual Studio's x64 `link.exe` so Git's utility of the same
+  name cannot shadow it.
 - **Linux x64:** Ubuntu 24.04, Rustup, Python 3.12+, Clang, LLVM tools, CMake, pkg-config,
   and the fontconfig, FreeType, EGL/OpenGL, X11, xkbcommon, Wayland, GTK 3,
   libxdo, OpenSSL and udev development packages listed in the workflow.

@@ -123,6 +123,9 @@ jobs:
           $cargoCache = Join-Path ([System.IO.Path]::GetPathRoot($env:GITHUB_WORKSPACE)) 'cargo'
           "CARGO_HOME=$cargoCache" >> $env:GITHUB_ENV
           "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> $env:GITHUB_ENV
+          $msvcLinker = Join-Path $env:VCToolsInstallDir 'bin\Hostx64\x64\link.exe'
+          if (!(Test-Path $msvcLinker)) { throw "MSVC linker not found: $msvcLinker" }
+          "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=$msvcLinker" >> $env:GITHUB_ENV
           "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> $env:GITHUB_ENV
           "CC=clang-cl" >> $env:GITHUB_ENV
           "CXX=clang-cl" >> $env:GITHUB_ENV
@@ -141,10 +144,14 @@ jobs:
         run: python tools/bootstrap_windows.py
       - name: Test portable browser core
         run: |
-          cargo test --workspace --no-default-features --release --locked
-          python -m unittest discover -s tools -p 'test_cyberdog_mcp.py'
+          set -o pipefail
+          mkdir -p target/ci-logs
+          cargo test --workspace --no-default-features --release --locked 2>&1 | tee target/ci-logs/core.log
+          python -m unittest discover -s tools -p 'test_cyberdog_mcp.py' 2>&1 | tee target/ci-logs/mcp.log
       - name: Build desktop browser
-        run: cargo build --release --locked -p cyberdog
+        run: |
+          set -o pipefail
+          cargo build --release --locked -p cyberdog 2>&1 | tee target/ci-logs/desktop.log
       - name: Fetch platform license sources
         run: cargo fetch --locked --target '${{ matrix.target }}'
       - name: Package
@@ -173,6 +180,14 @@ jobs:
             cyberdog/target/dist/*.tar.gz
             cyberdog/target/dist/*.sha256
           if-no-files-found: error
+          retention-days: 7
+      - name: Preserve failed build logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ matrix.name }}
+          path: cyberdog/target/ci-logs/*.log
+          if-no-files-found: ignore
           retention-days: 7
 
   publish:
