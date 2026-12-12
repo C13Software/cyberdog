@@ -21,9 +21,10 @@ with images loaded and JavaScript enabled for the tab.*
 - **You stay in control.** See agent requests in an activity log, protect API
   access with a key, and interrupt live agent input by taking over.
 
-CyberDog is in active development. Apple Silicon macOS is the tested desktop
-platform; Windows and Linux still need platform validation. See
-[project status](STATUS.md) for checked behavior and remaining work.
+CyberDog is in active development. Apple Silicon macOS is the primary platform
+for interactive testing. Release builds also run automated checks on Intel
+macOS, Windows, and Linux. See [project status](STATUS.md) for checked behavior
+and remaining work.
 
 [Downloads](https://github.com/C13Software/cyberdog/releases) ·
 [MCP setup](docs/MCP.md) · [Agent quickstart](docs/AGENT_QUICKSTART.md) ·
