@@ -1,0 +1,51 @@
+{
+  "binary": "agent-debug",
+  "platform": "Darwin arm64",
+  "mode": "API-only; no Servo renderer",
+  "startup_to_health_ms": 197.57416704669595,
+  "cold_navigation_ms": 306.6665830556303,
+  "shutdown_ms": 9.309584042057395,
+  "workloads": {
+    "small_navigation": {
+      "count": 8,
+      "median_ms": 3.886270453222096,
+      "p95_ms": 4.7611669870093465,
+      "max_ms": 4.7611669870093465
+    },
+    "large_navigation": {
+      "count": 8,
+      "median_ms": 253.09995893621817,
+      "p95_ms": 256.81837496813387,
+      "max_ms": 256.81837496813387
+    },
+    "snapshot": {
+      "count": 8,
+      "median_ms": 23.68033298989758,
+      "p95_ms": 25.701917009428144,
+      "max_ms": 25.701917009428144
+    },
+    "form_post": {
+      "count": 8,
+      "median_ms": 3.974583523813635,
+      "p95_ms": 4.585459013469517,
+      "max_ms": 4.585459013469517
+    }
+  },
+  "sampled_peak_rss_bytes": 65552384,
+  "rss_samples": 29,
+  "retained_history": {
+    "options": {
+      "history_entries_per_tab": 24,
+      "history_budget_mib": 64
+    },
+    "renderer_available": false,
+    "history_entries": 24,
+    "retained_document_bytes": 4888536,
+    "current_documents_exceed_budget": false
+  },
+  "temporary_profile_removed": true,
+  "scope": "Local fixture; debug/release depends on binary. RSS sampled every 100 ms; not a hard maximum. No claim about arbitrary websites or GPU memory.",
+  "build": "unoptimized debug; --no-default-features",
+  "launch": "warm binary launch; fresh temporary profile",
+  "host": "Apple M4, macOS arm64, rustc 1.99.1"
+}

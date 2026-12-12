@@ -92,6 +92,13 @@ pub fn normalize_host(host: &str) -> Option<String> {
     if host.is_empty() || host.contains('/') || host.contains(' ') {
         return None;
     }
+    let address = host
+        .strip_prefix('[')
+        .and_then(|host| host.strip_suffix(']'))
+        .unwrap_or(&host);
+    if let Ok(address) = address.parse::<IpAddr>() {
+        return Some(address.to_string());
+    }
     Some(host)
 }
 
@@ -160,5 +167,14 @@ mod tests {
         assert!(list.blocked("ad.doubleclick.net", &extra, &[]));
         assert!(!list.blocked("com", &extra, &[]));
         assert!(!list.blocked("doubleclick.net", &extra, &allow(&["doubleclick.net"])));
+    }
+
+    #[test]
+    fn ipv6_url_brackets_and_expanded_addresses_match_the_same_rule() {
+        let list = BlockList::from_domains(["::1", "2001:db8::1"]);
+        assert!(list.blocked("[::1]", &HashSet::new(), &[]));
+        assert!(list.blocked("2001:0db8:0:0:0:0:0:1", &HashSet::new(), &[]));
+        assert!(!list.blocked("[::1]", &HashSet::new(), &allow(&["::1"])));
+        assert!(!list.blocked("[::2]", &HashSet::new(), &[]));
     }
 }

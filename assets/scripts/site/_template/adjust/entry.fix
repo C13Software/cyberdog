@@ -1,0 +1,7 @@
+use "classes";
+
+import "util/common";
+
+function adjust_document(request: Request, document: Element)
+{
+}

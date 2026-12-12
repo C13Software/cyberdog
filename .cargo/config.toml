@@ -1,0 +1,9 @@
+[env]
+# Keep native C dependencies and Rust on the same minimum supported macOS.
+MACOSX_DEPLOYMENT_TARGET = "13.0"
+# Stylo's Servo workers default to 512 KiB, which overflows in unoptimized
+# parallel layout of ordinary nested blocks. This is read by Stylo at COMPILE
+# time (option_env!), not when CyberDog launches. Match Servo's 8 MiB script
+# stack; keep the worker count and API-only build unchanged. Reserved stack
+# address space is not the same as resident memory.
+SERVO_STYLE_THREAD_STACK_SIZE_KB = "8192"

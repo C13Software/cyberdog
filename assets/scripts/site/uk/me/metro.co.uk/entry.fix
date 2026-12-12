@@ -1,0 +1,16 @@
+use "classes";
+
+import "util/common";
+
+function is_same_domain(src: String, dest: String): Boolean
+{
+	if (domain_ends_with(dest, "wp.com")) return true;
+	return false;
+}
+
+function adjust_document(request: Request, document: Element)
+{
+	foreach (var img in document.query_all("img[data-src]")) {
+		img.set_attr("src", img.get_attr("data-src"));
+	}
+}

@@ -1,7 +1,9 @@
 [workspace]
 resolver = "2"
+exclude = ["vendor/servo-net"]
 members = [
     "crates/fixscript",
+    "crates/upstream-runtime",
     "crates/blocklist",
     "crates/core",
     "crates/api",
@@ -19,3 +21,13 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 url = "2"
 thiserror = "2"
+
+# Shareable application builds: optimize and omit debugger symbols/checks.
+[profile.release]
+debug = false
+debug-assertions = false
+strip = "symbols"
+
+[patch."https://github.com/servo/servo"]
+# Expose the current redirect destination to the embedder's policy hook.
+servo-net = { path = "vendor/servo-net" }

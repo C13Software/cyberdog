@@ -3,9 +3,26 @@ use url::Url;
 
 use crate::render::render_document;
 
+#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LiveAction {
+    Back,
+    Forward,
+    Reload,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Event {
+    ScriptsChanged,
+    ShutdownRequested,
+    LiveAction {
+        tab_id: u64,
+        action: LiveAction,
+    },
+    TabsChanged {
+        active_id: u64,
+    },
     Navigated {
         url: String,
         title: String,
@@ -67,6 +84,44 @@ pub struct Page {
     pub errors: Vec<String>,
     pub blocks: Vec<Block>,
     pub same_domains: Vec<String>,
+    /// Prevent reloading a POST result as a GET or silently resending a mutation.
+    pub post_result: bool,
+    /// The source is a known client-rendered shell with no usable static view.
+    pub javascript_required: bool,
+}
+
+impl Page {
+    /// Retained UTF-8 payload size, not allocator/RSS accounting.
+    pub fn retained_bytes(&self) -> usize {
+        let mut bytes = self.html.len()
+            + self.source_html.len()
+            + self.url.len()
+            + self.requested_url.len()
+            + self.title.len()
+            + self.content_type.len();
+        bytes += self
+            .scripts_run
+            .iter()
+            .chain(&self.errors)
+            .chain(&self.same_domains)
+            .map(String::len)
+            .sum::<usize>();
+        for block in &self.blocks {
+            bytes += match block {
+                Block::Heading { text, .. }
+                | Block::Pre { text }
+                | Block::ListItem { text }
+                | Block::Quote { text } => text.len(),
+                Block::Paragraph { inlines } => inlines
+                    .iter()
+                    .map(|inline| inline.text.len() + inline.href.as_ref().map_or(0, String::len))
+                    .sum(),
+                Block::Image { alt, src } => alt.len() + src.len(),
+                Block::Rule => 0,
+            };
+        }
+        bytes
+    }
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -120,6 +175,8 @@ impl Page {
             errors,
             blocks,
             same_domains,
+            post_result: false,
+            javascript_required: false,
         }
     }
 

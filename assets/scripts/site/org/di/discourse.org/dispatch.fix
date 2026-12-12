@@ -1,0 +1,8 @@
+use "classes";
+
+import "util/common";
+
+function adjust_document(request: Request, document: Element)
+{
+	request.add_same_domain("discourse-cdn-sjc1.com");
+}

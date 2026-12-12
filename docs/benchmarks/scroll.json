@@ -1,0 +1,39 @@
+{
+  "rows": 2000,
+  "viewport": [
+    1000,
+    700
+  ],
+  "modes": {
+    "dom_wheel": {
+      "wheel_to_next_painted_frame": {
+        "samples": 60,
+        "median_ms": 44.24225,
+        "p95_ms": 45.7765,
+        "max_ms": 62.660166000000004
+      },
+      "paint_cpu": {
+        "samples": 60,
+        "median_ms": 0.40495800000000004,
+        "p95_ms": 0.7115,
+        "max_ms": 1.039916
+      }
+    },
+    "script_free_compositor": {
+      "wheel_to_next_painted_frame": {
+        "samples": 60,
+        "median_ms": 23.091,
+        "p95_ms": 24.367707999999997,
+        "max_ms": 24.575625
+      },
+      "paint_cpu": {
+        "samples": 60,
+        "median_ms": 0.348334,
+        "p95_ms": 0.6401659999999999,
+        "max_ms": 0.776167
+      }
+    }
+  },
+  "idle_new_frames_200ms": 0,
+  "scope": "Software offscreen renderer; 1 ms event-loop polling. Excludes desktop chrome, OS compositor and physical display latency."
+}

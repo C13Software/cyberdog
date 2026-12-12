@@ -1,0 +1,8 @@
+use "classes";
+
+import "util/common";
+
+function adjust_document(request: Request, document: Element)
+{
+	document.query("body").remove_class("ng-cloak");
+}

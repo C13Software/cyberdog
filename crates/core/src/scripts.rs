@@ -1,3 +1,5 @@
+use crate::upstream::Upstream;
+use std::cell::RefCell;
 use std::path::Path;
 
 use fixscript::{compile, Program};
@@ -28,9 +30,19 @@ const EMBEDDED: &[(&str, &str)] = &[
     ),
 ];
 
-#[derive(Clone, Debug)]
+pub(crate) fn embedded_source(name: &str) -> Option<&'static str> {
+    EMBEDDED
+        .iter()
+        .find(|(key, _)| *key == name)
+        .map(|(_, source)| *source)
+}
+
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ScriptInfo {
     pub name: String,
+    pub editable: bool,
+    pub customized: bool,
+    pub enabled: bool,
     pub priority: i32,
     pub domains: Vec<String>,
     pub error: Option<String>,
@@ -38,6 +50,8 @@ pub struct ScriptInfo {
 
 struct Script {
     name: String,
+    customized: bool,
+    enabled: bool,
     priority: i32,
     domains: Vec<String>,
     hook: Option<String>,
@@ -46,7 +60,9 @@ struct Script {
 }
 
 pub struct ScriptPack {
+    pub(crate) profile: std::path::PathBuf,
     scripts: Vec<Script>,
+    upstream: RefCell<Upstream>,
 }
 
 impl ScriptPack {
@@ -57,7 +73,9 @@ impl ScriptPack {
             .iter()
             .map(|(name, source)| ((*name).to_string(), (*source).to_string()))
             .collect();
-        Self::compile(pairs)
+        let profile =
+            std::env::temp_dir().join(format!("cyberdog-upstream-preview-{}", std::process::id()));
+        Self::compile(pairs, &profile)
     }
 
     pub fn load(profile: &Path) -> Self {
@@ -71,7 +89,7 @@ impl ScriptPack {
             files.sort_by_key(|entry| entry.file_name());
             for entry in files {
                 let name = entry.file_name().to_string_lossy().to_string();
-                if !name.ends_with(".fix") {
+                if !name.ends_with(".fix") || !entry.path().is_file() {
                     continue;
                 }
                 let Ok(text) = std::fs::read_to_string(entry.path()) else {
@@ -84,15 +102,18 @@ impl ScriptPack {
                 }
             }
         }
-        Self::compile(pairs)
+        Self::compile(pairs, profile)
     }
 
-    fn compile(pairs: Vec<(String, String)>) -> Self {
+    fn compile(pairs: Vec<(String, String)>, profile: &Path) -> Self {
         let mut scripts = Vec::new();
+        let disabled = crate::script_store::disabled(profile);
         for (name, source) in pairs {
             let meta = metadata(&source);
             let mut script = Script {
                 name: name.clone(),
+                customized: profile.join("scripts").join(&name).is_file(),
+                enabled: !disabled.contains(&name),
                 priority: meta.priority,
                 domains: meta.domains,
                 hook: meta.hook,
@@ -110,25 +131,59 @@ impl ScriptPack {
                 .cmp(&b.priority)
                 .then_with(|| a.name.cmp(&b.name))
         });
-        Self { scripts }
+        Self {
+            profile: profile.to_owned(),
+            scripts,
+            upstream: RefCell::new(Upstream::new(profile)),
+        }
     }
 
     pub fn info(&self) -> Vec<ScriptInfo> {
-        self.scripts
+        let mut info: Vec<_> = self
+            .scripts
             .iter()
             .map(|script| ScriptInfo {
                 name: script.name.clone(),
+                editable: true,
+                customized: script.customized,
+                enabled: script.enabled,
                 priority: script.priority,
                 domains: script.domains.clone(),
                 error: script.error.clone(),
             })
-            .collect()
+            .collect();
+        info.extend(
+            crate::upstream::inventory()
+                .into_iter()
+                .map(|(name, domains)| ScriptInfo {
+                    name,
+                    editable: false,
+                    customized: false,
+                    enabled: true,
+                    domains,
+                    priority: 100,
+                    error: None,
+                }),
+        );
+        info
+    }
+
+    pub fn run_redirect(&self, host: &mut DomHost, next: &Url) -> (Vec<String>, Vec<String>) {
+        self.upstream
+            .borrow_mut()
+            .run(host, Phase::Request, Some(next))
     }
 
     pub fn run(&self, host: &mut DomHost, phase: Phase) -> (Vec<String>, Vec<String>) {
-        let mut ran = Vec::new();
-        let mut errors = Vec::new();
+        let (mut ran, mut errors) = self.upstream.borrow_mut().run(host, phase, None);
+        // A handled upstream request must finish before local scripts run.
+        if host.redirect.is_some() || (phase == Phase::Request && host.replacement.is_some()) {
+            return (ran, errors);
+        }
         for script in &self.scripts {
+            if !script.enabled {
+                continue;
+            }
             let Some(program) = &script.program else {
                 continue;
             };

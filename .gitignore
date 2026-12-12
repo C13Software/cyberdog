@@ -3,3 +3,21 @@
 .DS_Store
 *.pdb
 .cyberdog-profile/
+
+# Python development tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local configuration, browser data, and signing credentials
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+/profile/
+/profiles/
+*.p12
+*.pfx

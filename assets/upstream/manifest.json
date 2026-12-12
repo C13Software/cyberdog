@@ -1,0 +1,4369 @@
+{
+  "project": "FixBrowser / FixProxy",
+  "version": "0.4",
+  "project_url": "https://www.fixbrowser.org/",
+  "provenance": "Imported from the user-supplied FixBrowser 0.4 source distribution. Original source files are unchanged.",
+  "metadata_excluded": [
+    ".DS_Store",
+    "._*"
+  ],
+  "script_license": "CC0 unless a file states otherwise; see assets/scripts/license.txt and license-cc0.txt.",
+  "support_license": "See assets/upstream/fixbrowser-0.4/LICENSE.txt and individual source notices.",
+  "counts": {
+    "script_bundle_files": 409,
+    "fixscript_files_in_bundle": 385,
+    "support_modules": 203,
+    "support_resources": 6,
+    "distribution_documents": 3,
+    "total_imported_files": 621
+  },
+  "files": [
+    {
+      "upstream_path": "scripts/classes.fix",
+      "destination": "assets/scripts/classes.fix",
+      "kind": "fix-scripts",
+      "bytes": 527305,
+      "sha256": "47259240fad3ede0d120e1b76b8c32251d749e33e7fd6b3594c99bdace40008b"
+    },
+    {
+      "upstream_path": "scripts/classes.src.fix",
+      "destination": "assets/scripts/classes.src.fix",
+      "kind": "fix-scripts",
+      "bytes": 278978,
+      "sha256": "7dbbec566c8edd097623c693972e3b0c00ab975b0eaf6805d3d1528d8a6704d9"
+    },
+    {
+      "upstream_path": "scripts/dispatch.fix",
+      "destination": "assets/scripts/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 3839,
+      "sha256": "35c2ec7f57d9e707b0b08cb1245731a59866b38167b145bea660d569181b0067"
+    },
+    {
+      "upstream_path": "scripts/dispatch/amp.fix",
+      "destination": "assets/scripts/dispatch/amp.fix",
+      "kind": "fix-scripts",
+      "bytes": 416,
+      "sha256": "a09985f35fc133935599c915d7a729fd6c24c5ebd99e36421f693ac8cb4cb9fa"
+    },
+    {
+      "upstream_path": "scripts/dispatch/angular.fix",
+      "destination": "assets/scripts/dispatch/angular.fix",
+      "kind": "fix-scripts",
+      "bytes": 155,
+      "sha256": "eae988b0d8fe1b38833430d4a9bc47d3097e08e3257ef3fd15aacb8f0a8ec7d7"
+    },
+    {
+      "upstream_path": "scripts/dispatch/anubis.fix",
+      "destination": "assets/scripts/dispatch/anubis.fix",
+      "kind": "fix-scripts",
+      "bytes": 5439,
+      "sha256": "3b0d570a4343ee0ceafe8543aba32d900da5ae403e0def7555308dccd430b2cb"
+    },
+    {
+      "upstream_path": "scripts/dispatch/cloudflare.fix",
+      "destination": "assets/scripts/dispatch/cloudflare.fix",
+      "kind": "fix-scripts",
+      "bytes": 927,
+      "sha256": "a7af6b383fa0f414929b90713db0e4dfc37e9d5933a934a3f4e3b5e7d1df1b55"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/bootstrap.min-2.3.2.css",
+      "destination": "assets/scripts/dispatch/css/bootstrap.min-2.3.2.css",
+      "kind": "fix-scripts",
+      "bytes": 126539,
+      "sha256": "2d6e935ce392c19ab7d437852f8f7b702bea02fec8d901b3c42fde1764b97300"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/bootstrap.min-3.3.7.css",
+      "destination": "assets/scripts/dispatch/css/bootstrap.min-3.3.7.css",
+      "kind": "fix-scripts",
+      "bytes": 121200,
+      "sha256": "f75e846cc83bd11432f4b1e21a45f31bc85283d11d372f7b19accd1bf6a2635c"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/bootstrap.min-3.4.1.css",
+      "destination": "assets/scripts/dispatch/css/bootstrap.min-3.4.1.css",
+      "kind": "fix-scripts",
+      "bytes": 121457,
+      "sha256": "6d92dfc1700fd38cd130ad818e23bc8aef697f815b2ea5face2b5dfad22f2e11"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/bootstrap.min-4.0.0.css",
+      "destination": "assets/scripts/dispatch/css/bootstrap.min-4.0.0.css",
+      "kind": "fix-scripts",
+      "bytes": 144877,
+      "sha256": "2c0f3dcfe93d7e380c290fe4ab838ed8cadff1596d62697f5444be460d1f876d"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/bootstrap.min-4.2.1.css",
+      "destination": "assets/scripts/dispatch/css/bootstrap.min-4.2.1.css",
+      "kind": "fix-scripts",
+      "bytes": 153182,
+      "sha256": "6b3bef53dc4a96ec07149d02a60b5fd026332bbce0b4ece79f3c55e3ddb85f5c"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/bootstrap.min-4.3.1.css",
+      "destination": "assets/scripts/dispatch/css/bootstrap.min-4.3.1.css",
+      "kind": "fix-scripts",
+      "bytes": 155758,
+      "sha256": "60b19e5da6a9234ff9220668a5ec1125c157a268513256188ee80f2d2c8d8d36"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/materialize.min-1.0.0.css",
+      "destination": "assets/scripts/dispatch/css/materialize.min-1.0.0.css",
+      "kind": "fix-scripts",
+      "bytes": 141841,
+      "sha256": "3b079a3ff21ceabb15fa5cac7f24b887e2cceac470b8eddeb9361fafa335db88"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/pure-min-0.4.2.css",
+      "destination": "assets/scripts/dispatch/css/pure-min-0.4.2.css",
+      "kind": "fix-scripts",
+      "bytes": 19754,
+      "sha256": "a0f013abfd2acea3cbd7d0dd9786f12c13bf3db67f7132d491bbc4f2040072ee"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/pure-min-0.5.0.css",
+      "destination": "assets/scripts/dispatch/css/pure-min-0.5.0.css",
+      "kind": "fix-scripts",
+      "bytes": 18943,
+      "sha256": "b8c21672861bfccb99a990212f63f95948be95cb181520706acf5329bfc17969"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/pure-min-0.6.2.css",
+      "destination": "assets/scripts/dispatch/css/pure-min-0.6.2.css",
+      "kind": "fix-scripts",
+      "bytes": 16449,
+      "sha256": "97c2c1213fe1494bfe94f079b021e67be5e8ced039832b13e2b57f90361ab3f7"
+    },
+    {
+      "upstream_path": "scripts/dispatch/css/pure-min-1.0.0.css",
+      "destination": "assets/scripts/dispatch/css/pure-min-1.0.0.css",
+      "kind": "fix-scripts",
+      "bytes": 16449,
+      "sha256": "434cc2ad4b3621f5d6631d2e30a25f1bddc2bc5ea8548236d70698b00578ffc4"
+    },
+    {
+      "upstream_path": "scripts/dispatch/docsify.fix",
+      "destination": "assets/scripts/dispatch/docsify.fix",
+      "kind": "fix-scripts",
+      "bytes": 973,
+      "sha256": "36fd6cd34f1690ba4ac685a60e86c70f6f2e3bc6e97b744bc3b114cfde610b9a"
+    },
+    {
+      "upstream_path": "scripts/dispatch/external_css.fix",
+      "destination": "assets/scripts/dispatch/external_css.fix",
+      "kind": "fix-scripts",
+      "bytes": 2523,
+      "sha256": "147f3f4f71088f1374b1191c6906ba8ae0585775f7c8981800adf44c4e039cb0"
+    },
+    {
+      "upstream_path": "scripts/dispatch/gateopener.fix",
+      "destination": "assets/scripts/dispatch/gateopener.fix",
+      "kind": "fix-scripts",
+      "bytes": 1224,
+      "sha256": "5963bf7464f3796d05154363c6f352ecb7daa9979feab63c7bf5e2504baddf1c"
+    },
+    {
+      "upstream_path": "scripts/dispatch/go-away.fix",
+      "destination": "assets/scripts/dispatch/go-away.fix",
+      "kind": "fix-scripts",
+      "bytes": 947,
+      "sha256": "e254be4ba1c52d7cd5db52ed00fcd8affc7081d6a8cb880551c94ec1882f50a5"
+    },
+    {
+      "upstream_path": "scripts/dispatch/incapsula.fix",
+      "destination": "assets/scripts/dispatch/incapsula.fix",
+      "kind": "fix-scripts",
+      "bytes": 736,
+      "sha256": "d30ec278fa2c34a5ce198e7e61c0c0ab91ab23848444e81171b6a0c991e739af"
+    },
+    {
+      "upstream_path": "scripts/dispatch/javascript-site.fix",
+      "destination": "assets/scripts/dispatch/javascript-site.fix",
+      "kind": "fix-scripts",
+      "bytes": 265,
+      "sha256": "56b54dd14a8605a5409ef6d44580a5b4862f86ebe4f5c259e4f4c432aec00c7d"
+    },
+    {
+      "upstream_path": "scripts/dispatch/peertube.fix",
+      "destination": "assets/scripts/dispatch/peertube.fix",
+      "kind": "fix-scripts",
+      "bytes": 848,
+      "sha256": "2ab8df5636a9d78cba80953402f57ab224de8cb7afde0e8bf000da8b92dac59d"
+    },
+    {
+      "upstream_path": "scripts/dispatch/peertube/videos.tpl",
+      "destination": "assets/scripts/dispatch/peertube/videos.tpl",
+      "kind": "fix-scripts",
+      "bytes": 156,
+      "sha256": "048cc3e80c14634650d044ae9387f08565f29ab98ebc4677ab165bba0867dd09"
+    },
+    {
+      "upstream_path": "scripts/dispatch/wix.fix",
+      "destination": "assets/scripts/dispatch/wix.fix",
+      "kind": "fix-scripts",
+      "bytes": 343,
+      "sha256": "e8a491719cd71f7501dd94b94b6f669df98af97219c54047b8c0c3c381db799d"
+    },
+    {
+      "upstream_path": "scripts/domain_alias.fix",
+      "destination": "assets/scripts/domain_alias.fix",
+      "kind": "fix-scripts",
+      "bytes": 2120,
+      "sha256": "26b39da1f99a253f7a069d8d55cee3cded34053ad95b8a7713f5f5cd0e27e994"
+    },
+    {
+      "upstream_path": "scripts/domain_suffix.fix",
+      "destination": "assets/scripts/domain_suffix.fix",
+      "kind": "fix-scripts",
+      "bytes": 10889,
+      "sha256": "3ba5c9f3b8da8eea07c7444878136017732a01b31583d9487638286412c69d08"
+    },
+    {
+      "upstream_path": "scripts/license-cc0.txt",
+      "destination": "assets/scripts/license-cc0.txt",
+      "kind": "fix-scripts",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "upstream_path": "scripts/license.txt",
+      "destination": "assets/scripts/license.txt",
+      "kind": "fix-scripts",
+      "bytes": 142,
+      "sha256": "016cad2af23e6b662b2bd05ecc69f66884722f56a16fa5fda0a4d290e27b8a0c"
+    },
+    {
+      "upstream_path": "scripts/macros.fix",
+      "destination": "assets/scripts/macros.fix",
+      "kind": "fix-scripts",
+      "bytes": 26101,
+      "sha256": "db40034dcc331994b77f3129ffb3e63916a5a30af7e718afa9e63d903b913012"
+    },
+    {
+      "upstream_path": "scripts/object.fix",
+      "destination": "assets/scripts/object.fix",
+      "kind": "fix-scripts",
+      "bytes": 5098,
+      "sha256": "d8eadb412395dfb9231f55c3c85a3e11cf43e431ef1d58d45d20a5dc7c521d83"
+    },
+    {
+      "upstream_path": "scripts/site/_template/adjust/entry.fix",
+      "destination": "assets/scripts/site/_template/adjust/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 105,
+      "sha256": "a34f27e2b995a3d19558a3b4cc28693d27d0305bd6319d835786ff05f98de60a"
+    },
+    {
+      "upstream_path": "scripts/site/_template/domain/entry.fix",
+      "destination": "assets/scripts/site/_template/domain/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 164,
+      "sha256": "344df3aa0bba40ffcbb78b9ef9068757385bd7e7d3f43680215c88775f9df14a"
+    },
+    {
+      "upstream_path": "scripts/site/_template/jsonly/entry.fix",
+      "destination": "assets/scripts/site/_template/jsonly/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 162,
+      "sha256": "9a0fcefb3feba1aceb2e6447473dd238bb82e682998534ea33bd92fe5ebee92b"
+    },
+    {
+      "upstream_path": "scripts/site/_template/parent/entry.fix",
+      "destination": "assets/scripts/site/_template/parent/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 25,
+      "sha256": "008fb121c1224e4eaabe2b145db8540fdcc528c2285ef516d6aec50eebe15eb3"
+    },
+    {
+      "upstream_path": "scripts/site/ac/go/google.ac/entry.fix",
+      "destination": "assets/scripts/site/ac/go/google.ac/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ad/go/google.ad/entry.fix",
+      "destination": "assets/scripts/site/ad/go/google.ad/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ae/go/google.ae/entry.fix",
+      "destination": "assets/scripts/site/ae/go/google.ae/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/af/go/google.com.af/entry.fix",
+      "destination": "assets/scripts/site/af/go/google.com.af/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ag/go/google.com.ag/entry.fix",
+      "destination": "assets/scripts/site/ag/go/google.com.ag/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ai/go/google.com.ai/entry.fix",
+      "destination": "assets/scripts/site/ai/go/google.com.ai/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/al/go/google.al/entry.fix",
+      "destination": "assets/scripts/site/al/go/google.al/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/am/go/google.am/entry.fix",
+      "destination": "assets/scripts/site/am/go/google.am/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ao/go/google.co.ao/entry.fix",
+      "destination": "assets/scripts/site/ao/go/google.co.ao/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ar/go/google.com.ar/entry.fix",
+      "destination": "assets/scripts/site/ar/go/google.com.ar/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ar/we/webnode.com.ar/entry.fix",
+      "destination": "assets/scripts/site/ar/we/webnode.com.ar/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/as/go/google.as/entry.fix",
+      "destination": "assets/scripts/site/as/go/google.as/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/at/go/google.at/entry.fix",
+      "destination": "assets/scripts/site/at/go/google.at/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/at/we/webnode.at/entry.fix",
+      "destination": "assets/scripts/site/at/we/webnode.at/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/au/go/google.com.au/entry.fix",
+      "destination": "assets/scripts/site/au/go/google.com.au/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/az/go/google.az/entry.fix",
+      "destination": "assets/scripts/site/az/go/google.az/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ba/go/google.ba/entry.fix",
+      "destination": "assets/scripts/site/ba/go/google.ba/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bd/go/google.com.bd/entry.fix",
+      "destination": "assets/scripts/site/bd/go/google.com.bd/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/be/go/google.be/entry.fix",
+      "destination": "assets/scripts/site/be/go/google.be/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/be/we/webnode.be/entry.fix",
+      "destination": "assets/scripts/site/be/we/webnode.be/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/be/yo/youtu.be/entry.fix",
+      "destination": "assets/scripts/site/be/yo/youtu.be/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 36,
+      "sha256": "6579ee66b12fe5d1319f2fcc693c8ef9c91ab5b9a4929130be73aa7aafeadd71"
+    },
+    {
+      "upstream_path": "scripts/site/be/yt/yt.be/entry.fix",
+      "destination": "assets/scripts/site/be/yt/yt.be/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 36,
+      "sha256": "6579ee66b12fe5d1319f2fcc693c8ef9c91ab5b9a4929130be73aa7aafeadd71"
+    },
+    {
+      "upstream_path": "scripts/site/bf/go/google.bf/entry.fix",
+      "destination": "assets/scripts/site/bf/go/google.bf/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bg/go/google.bg/entry.fix",
+      "destination": "assets/scripts/site/bg/go/google.bg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bh/go/google.com.bh/entry.fix",
+      "destination": "assets/scripts/site/bh/go/google.com.bh/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bi/go/google.bi/entry.fix",
+      "destination": "assets/scripts/site/bi/go/google.bi/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bj/go/google.bj/entry.fix",
+      "destination": "assets/scripts/site/bj/go/google.bj/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bn/go/google.com.bn/entry.fix",
+      "destination": "assets/scripts/site/bn/go/google.com.bn/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bo/go/google.com.bo/entry.fix",
+      "destination": "assets/scripts/site/bo/go/google.com.bo/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bo/we/webnode.bo/entry.fix",
+      "destination": "assets/scripts/site/bo/we/webnode.bo/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/br/go/google.com.br/entry.fix",
+      "destination": "assets/scripts/site/br/go/google.com.br/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/br/we/webnode.com.br/entry.fix",
+      "destination": "assets/scripts/site/br/we/webnode.com.br/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/bs/go/google.bs/entry.fix",
+      "destination": "assets/scripts/site/bs/go/google.bs/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bt/go/google.bt/entry.fix",
+      "destination": "assets/scripts/site/bt/go/google.bt/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bw/go/google.co.bw/entry.fix",
+      "destination": "assets/scripts/site/bw/go/google.co.bw/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/by/go/google.by/entry.fix",
+      "destination": "assets/scripts/site/by/go/google.by/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/bz/go/google.com.bz/entry.fix",
+      "destination": "assets/scripts/site/bz/go/google.com.bz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ca/go/google.ca/entry.fix",
+      "destination": "assets/scripts/site/ca/go/google.ca/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cat/go/google.cat/entry.fix",
+      "destination": "assets/scripts/site/cat/go/google.cat/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cc/go/google.cc/entry.fix",
+      "destination": "assets/scripts/site/cc/go/google.cc/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cd/go/google.cd/entry.fix",
+      "destination": "assets/scripts/site/cd/go/google.cd/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cf/go/google.cf/entry.fix",
+      "destination": "assets/scripts/site/cf/go/google.cf/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cg/go/google.cg/entry.fix",
+      "destination": "assets/scripts/site/cg/go/google.cg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ch/go/google.ch/entry.fix",
+      "destination": "assets/scripts/site/ch/go/google.ch/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ci/go/google.ci/entry.fix",
+      "destination": "assets/scripts/site/ci/go/google.ci/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ck/go/google.co.ck/entry.fix",
+      "destination": "assets/scripts/site/ck/go/google.co.ck/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cl/go/google.cl/entry.fix",
+      "destination": "assets/scripts/site/cl/go/google.cl/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cl/we/webnode.cl/entry.fix",
+      "destination": "assets/scripts/site/cl/we/webnode.cl/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/cloud/ge/geforcenowspecs.cloud/entry.fix",
+      "destination": "assets/scripts/site/cloud/ge/geforcenowspecs.cloud/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 2421,
+      "sha256": "2f9e0e6e2f4a64646e04225d06f6298f8547f0559661c5000c3deea00ca424d1"
+    },
+    {
+      "upstream_path": "scripts/site/cm/go/google.cm/entry.fix",
+      "destination": "assets/scripts/site/cm/go/google.cm/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cn/go/google.cn/entry.fix",
+      "destination": "assets/scripts/site/cn/go/google.cn/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/co/go/google.co/entry.fix",
+      "destination": "assets/scripts/site/co/go/google.co/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/co/go/google.com.co/entry.fix",
+      "destination": "assets/scripts/site/co/go/google.com.co/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/co/ib/ibb.co/entry.fix",
+      "destination": "assets/scripts/site/co/ib/ibb.co/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 174,
+      "sha256": "d99d32f88e4f666dd1ebe02589ec1541608a05bfc9cd41a13f57754617257d78"
+    },
+    {
+      "upstream_path": "scripts/site/co/we/webnode.com.co/entry.fix",
+      "destination": "assets/scripts/site/co/we/webnode.com.co/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/com/al/aliexpress.com/entry.fix",
+      "destination": "assets/scripts/site/com/al/aliexpress.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 174,
+      "sha256": "45c8dde18a0ba950e19b0bb66a38665ec371762cd8380906c34bfc7329dd38ed"
+    },
+    {
+      "upstream_path": "scripts/site/com/an/android.com/entry.fix",
+      "destination": "assets/scripts/site/com/an/android.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 175,
+      "sha256": "49ff9ba6650fdb6d999930448b67c13602f818b7cf53395fb755e437f571f5c0"
+    },
+    {
+      "upstream_path": "scripts/site/com/an/answers.com/entry.fix",
+      "destination": "assets/scripts/site/com/an/answers.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 198,
+      "sha256": "67d0889bca96dfcf9812d696d11db2eb8dc691c65db182f4ef12193774bb0130"
+    },
+    {
+      "upstream_path": "scripts/site/com/ap/apple.com/entry.fix",
+      "destination": "assets/scripts/site/com/ap/apple.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 176,
+      "sha256": "fe26b50787f3004b49e60a157a113a36b3d32c8fde10d7abde70885ad20fb6ba"
+    },
+    {
+      "upstream_path": "scripts/site/com/ar/arstechnica.com/entry.fix",
+      "destination": "assets/scripts/site/com/ar/arstechnica.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 322,
+      "sha256": "ebf90f40d335f8b40b2dc5fdf0e9c3736be28b6f54ef321bc73c296f7bb7cc94"
+    },
+    {
+      "upstream_path": "scripts/site/com/as/askubuntu.com/entry.fix",
+      "destination": "assets/scripts/site/com/as/askubuntu.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 42,
+      "sha256": "7d900fe9fbee5d00b645701eb0f6b0896283d19d378d342d257291307bf64864"
+    },
+    {
+      "upstream_path": "scripts/site/com/at/atlasobscura.com/entry.fix",
+      "destination": "assets/scripts/site/com/at/atlasobscura.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 700,
+      "sha256": "ad5c9a9042ec88ee8834523807c597a2fcda510bf68180b881e5fe5747decb4e"
+    },
+    {
+      "upstream_path": "scripts/site/com/bl/blogger.com/dispatch.fix",
+      "destination": "assets/scripts/site/com/bl/blogger.com/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 188,
+      "sha256": "2db51cb45c8c08681ce8648d84abd698998ce5da826e30635c726fc35b3828ed"
+    },
+    {
+      "upstream_path": "scripts/site/com/bu/bugcrowd.com/entry.fix",
+      "destination": "assets/scripts/site/com/bu/bugcrowd.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 187,
+      "sha256": "453fe0d8163bbf8203b4404ecc343ffec4e18609707d9ccd3bb7feacb17406df"
+    },
+    {
+      "upstream_path": "scripts/site/com/cn/cnet.com/entry.fix",
+      "destination": "assets/scripts/site/com/cn/cnet.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 178,
+      "sha256": "58685512aa9f489883b068d74dbc04e4d90598110b7ab9fccf4c09c52567f703"
+    },
+    {
+      "upstream_path": "scripts/site/com/co/codeproject.com/entry.fix",
+      "destination": "assets/scripts/site/com/co/codeproject.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 197,
+      "sha256": "39e3ebaf7198245ea54d30e4876157ffba76a186910b964b1241558adfaa9ff8"
+    },
+    {
+      "upstream_path": "scripts/site/com/co/codesmithdev.com/entry.fix",
+      "destination": "assets/scripts/site/com/co/codesmithdev.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 217,
+      "sha256": "34b4481a1ae66685afed75b6ca562c6caab28710944fab6190aa5889c9554a27"
+    },
+    {
+      "upstream_path": "scripts/site/com/de/deviantart.com/entry.fix",
+      "destination": "assets/scripts/site/com/de/deviantart.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 178,
+      "sha256": "2b76e7db2eb415d56443f268f568745f93da585072f1935f18a1d3851523ad48"
+    },
+    {
+      "upstream_path": "scripts/site/com/di/disqus.com/confirm_load.tpl",
+      "destination": "assets/scripts/site/com/di/disqus.com/confirm_load.tpl",
+      "kind": "fix-scripts",
+      "bytes": 572,
+      "sha256": "ffe763906ab8ad518d62d2712125c40b2dd294d86d8cb30c8e2bf92d952ea742"
+    },
+    {
+      "upstream_path": "scripts/site/com/di/disqus.com/dispatch.fix",
+      "destination": "assets/scripts/site/com/di/disqus.com/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 2329,
+      "sha256": "5955be6fa8cfa9d42ec7d6b94d56af9fadc007805af4b2e4e3a773045209fd9c"
+    },
+    {
+      "upstream_path": "scripts/site/com/di/disqus.com/entry.fix",
+      "destination": "assets/scripts/site/com/di/disqus.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 3073,
+      "sha256": "574901004161ff24aa8f06bdb4896a25398615fb5dbe2a3c280586c565f4a531"
+    },
+    {
+      "upstream_path": "scripts/site/com/di/disqus.com/posts.tpl",
+      "destination": "assets/scripts/site/com/di/disqus.com/posts.tpl",
+      "kind": "fix-scripts",
+      "bytes": 1089,
+      "sha256": "92fa60c54b2427c2a375b1b9adace42d8bff3ad849be88d82470174a4e0b2a21"
+    },
+    {
+      "upstream_path": "scripts/site/com/du/duckduckgo.com/entry.fix",
+      "destination": "assets/scripts/site/com/du/duckduckgo.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 382,
+      "sha256": "c232c4e44622aba7e7073287efd5ef9e1ad9147f1450f2193c3a1c8bd9a13ace"
+    },
+    {
+      "upstream_path": "scripts/site/com/en/endlessm.com/entry.fix",
+      "destination": "assets/scripts/site/com/en/endlessm.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 176,
+      "sha256": "321554159aead6f261a6c2bff1964e642255b1d592c944cc78bb03302c90a779"
+    },
+    {
+      "upstream_path": "scripts/site/com/ev/eventbrite.com/entry.fix",
+      "destination": "assets/scripts/site/com/ev/eventbrite.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 371,
+      "sha256": "ddc84152f4e4ce52c961c91861118f83d60d5ac43bb132fea5770d333c790a7f"
+    },
+    {
+      "upstream_path": "scripts/site/com/fa/fandom.com/entry.fix",
+      "destination": "assets/scripts/site/com/fa/fandom.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 182,
+      "sha256": "0eddd4b13cc958be384dca9981bf36272de1e1ddb8389ccb976a7926641b73a1"
+    },
+    {
+      "upstream_path": "scripts/site/com/ga/gamepedia.com/entry.fix",
+      "destination": "assets/scripts/site/com/ga/gamepedia.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 176,
+      "sha256": "bbf13716334e000d987fc3c273f02c1896cf643aee1ef16829dd339ad482781e"
+    },
+    {
+      "upstream_path": "scripts/site/com/gi/giphy.com/entry.fix",
+      "destination": "assets/scripts/site/com/gi/giphy.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 314,
+      "sha256": "5aab93c8b6ccc61caa092b9ead995abf2757295c3dcaa6e32836eb1d91df270e"
+    },
+    {
+      "upstream_path": "scripts/site/com/gi/github.com/entry.fix",
+      "destination": "assets/scripts/site/com/gi/github.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 372,
+      "sha256": "ad6d43810cce393b3c9f6a0c7f2d4f455dd475e6c2ecca3f32a4e340f45a6856"
+    },
+    {
+      "upstream_path": "scripts/site/com/gi/gitlab.com/entry.fix",
+      "destination": "assets/scripts/site/com/gi/gitlab.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 341,
+      "sha256": "e12d9c438a01ca7c365df42c376796dbfb09338a3f5f67100f09135164f02ee3"
+    },
+    {
+      "upstream_path": "scripts/site/com/go/google.com/entry.fix",
+      "destination": "assets/scripts/site/com/go/google.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 4891,
+      "sha256": "04078c8938eccb1ea6924eee24f7c2d45aa8ceb91d39aa97485ef18c9d83ffd4"
+    },
+    {
+      "upstream_path": "scripts/site/com/ha/hatenablog.com/entry.fix",
+      "destination": "assets/scripts/site/com/ha/hatenablog.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 38,
+      "sha256": "c514b30cad2a34f33da21525eb14fae9f65bcfc88b5a7069b1bd8c8cd1e33d0a"
+    },
+    {
+      "upstream_path": "scripts/site/com/im/imgur.com/album.tpl",
+      "destination": "assets/scripts/site/com/im/imgur.com/album.tpl",
+      "kind": "fix-scripts",
+      "bytes": 645,
+      "sha256": "8c559d7d03f87f000e4c9fba575c14dda8d74fa821062f6064a20246db575aed"
+    },
+    {
+      "upstream_path": "scripts/site/com/im/imgur.com/entry.fix",
+      "destination": "assets/scripts/site/com/im/imgur.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 5790,
+      "sha256": "22cd06724487e88aa36f90d4695344c92e116bffd2c8ab93949626ebd8d6fef1"
+    },
+    {
+      "upstream_path": "scripts/site/com/im/imgur.com/style.css",
+      "destination": "assets/scripts/site/com/im/imgur.com/style.css",
+      "kind": "fix-scripts",
+      "bytes": 1030,
+      "sha256": "64cc326fa10bd901819418fac7fcc537f387f411a92482ce7a0fdc9a2f40f5ff"
+    },
+    {
+      "upstream_path": "scripts/site/com/im/imgur.com/title.tpl",
+      "destination": "assets/scripts/site/com/im/imgur.com/title.tpl",
+      "kind": "fix-scripts",
+      "bytes": 800,
+      "sha256": "b52950d86f631a82655d018e4fd1555b4f025d783de6ebdb0e22ddb53b2cd899"
+    },
+    {
+      "upstream_path": "scripts/site/com/in/indiegogo.com/entry.fix",
+      "destination": "assets/scripts/site/com/in/indiegogo.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 6483,
+      "sha256": "be52e6cb5732f8e8694ad33d88c1d6ef28990c0f395d37c136f6e08de6dd5baa"
+    },
+    {
+      "upstream_path": "scripts/site/com/in/indiegogo.com/project.tpl",
+      "destination": "assets/scripts/site/com/in/indiegogo.com/project.tpl",
+      "kind": "fix-scripts",
+      "bytes": 2573,
+      "sha256": "6f11fd92ac185544769ddacbe93fa16cfc0a69090af94dc583ebac50f7068bfe"
+    },
+    {
+      "upstream_path": "scripts/site/com/ki/kite.com/entry.fix",
+      "destination": "assets/scripts/site/com/ki/kite.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 162,
+      "sha256": "9a0fcefb3feba1aceb2e6447473dd238bb82e682998534ea33bd92fe5ebee92b"
+    },
+    {
+      "upstream_path": "scripts/site/com/li/linkedin.com/entry.fix",
+      "destination": "assets/scripts/site/com/li/linkedin.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 196,
+      "sha256": "c6a654722e75679686734caf58b60e16313d15db73bd0ae1c5b1f3870d465735"
+    },
+    {
+      "upstream_path": "scripts/site/com/ma/malwarebytes.com/entry.fix",
+      "destination": "assets/scripts/site/com/ma/malwarebytes.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 359,
+      "sha256": "e45ddb96817a7da584f5b7a2ce488df99810a9370e52c6990f8a9e4810df1093"
+    },
+    {
+      "upstream_path": "scripts/site/com/me/medium.com/dispatch.fix",
+      "destination": "assets/scripts/site/com/me/medium.com/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 1488,
+      "sha256": "09415daf36cce387e26cb7f101e1af0111bbedb38ba7728ca51d5d60f4905dd0"
+    },
+    {
+      "upstream_path": "scripts/site/com/mi/microsoft.com/entry.fix",
+      "destination": "assets/scripts/site/com/mi/microsoft.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 594,
+      "sha256": "472992294326192ba471daeb2a9e1c5a074cfa44d00d0d02c7ae59a8f63c57fa"
+    },
+    {
+      "upstream_path": "scripts/site/com/mo/mobileread.com/entry.fix",
+      "destination": "assets/scripts/site/com/mo/mobileread.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 552,
+      "sha256": "aa143c265984472f885b856e54f7401cb60b01f4776712afa9a79dbe849686d1"
+    },
+    {
+      "upstream_path": "scripts/site/com/os/osnews.com/entry.fix",
+      "destination": "assets/scripts/site/com/os/osnews.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 177,
+      "sha256": "d158917b654f971d31ebd5d94f7f165b251a74b0453b0de5017a435b436258d7"
+    },
+    {
+      "upstream_path": "scripts/site/com/pa/patreon.com/entry.fix",
+      "destination": "assets/scripts/site/com/pa/patreon.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 186,
+      "sha256": "8f49902c71c111caaccdbb85e87df66e6872b15a308158d78af1247631270fbb"
+    },
+    {
+      "upstream_path": "scripts/site/com/pl/planetcustodian.com/entry.fix",
+      "destination": "assets/scripts/site/com/pl/planetcustodian.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 408,
+      "sha256": "3270644677df26ba5e9987ae4188489ea53ed036c0f4ec89de575f68a443fa1b"
+    },
+    {
+      "upstream_path": "scripts/site/com/pr/protondb.com/entry.fix",
+      "destination": "assets/scripts/site/com/pr/protondb.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 162,
+      "sha256": "9a0fcefb3feba1aceb2e6447473dd238bb82e682998534ea33bd92fe5ebee92b"
+    },
+    {
+      "upstream_path": "scripts/site/com/qu/quora.com/entry.fix",
+      "destination": "assets/scripts/site/com/qu/quora.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 176,
+      "sha256": "47fb35ea7cc9e73a0237c2d115be6c6c9588b655fea06f25f48f8d244564ad3e"
+    },
+    {
+      "upstream_path": "scripts/site/com/re/reddit.com/entry.fix",
+      "destination": "assets/scripts/site/com/re/reddit.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 9887,
+      "sha256": "604a727aba8a37963996c204d134e825aea191a4117b10e07fd937c9c2646330"
+    },
+    {
+      "upstream_path": "scripts/site/com/re/redhat.com/entry.fix",
+      "destination": "assets/scripts/site/com/re/redhat.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 159,
+      "sha256": "fa94c08b103de5d687eb89c4a598f1522cb3eb57041d1c41b5d84d842e1e5787"
+    },
+    {
+      "upstream_path": "scripts/site/com/ro/roblox.com/entry.fix",
+      "destination": "assets/scripts/site/com/ro/roblox.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 192,
+      "sha256": "479d10e13a5acdfbb6aa615f75ff8db9152f2c8a0a680b4c4b0e3c72279e5b2f"
+    },
+    {
+      "upstream_path": "scripts/site/com/ro/rockpapershotgun.com/entry.fix",
+      "destination": "assets/scripts/site/com/ro/rockpapershotgun.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 694,
+      "sha256": "b8380122942bd111c5d565e90ba1c6020e1fbc6880ca8538a2eb13d5f7305d0d"
+    },
+    {
+      "upstream_path": "scripts/site/com/se/serverfault.com/entry.fix",
+      "destination": "assets/scripts/site/com/se/serverfault.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 42,
+      "sha256": "7d900fe9fbee5d00b645701eb0f6b0896283d19d378d342d257291307bf64864"
+    },
+    {
+      "upstream_path": "scripts/site/com/sk/skyandtelescope.com/entry.fix",
+      "destination": "assets/scripts/site/com/sk/skyandtelescope.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 178,
+      "sha256": "c7a5d62a8d3f2f16f50859cc19345ab42b9bed7ee1994db589364a31dd87c43a"
+    },
+    {
+      "upstream_path": "scripts/site/com/sl/slate.com/entry.fix",
+      "destination": "assets/scripts/site/com/sl/slate.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 140,
+      "sha256": "a515ef8d68337710d1825bdbb2b231a76872baa8be8829196240cdd6b7637224"
+    },
+    {
+      "upstream_path": "scripts/site/com/sp/spectrumkingled.com/entry.fix",
+      "destination": "assets/scripts/site/com/sp/spectrumkingled.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 179,
+      "sha256": "8bdc47970bc73947e7271400688cb2eefcc3790f02935c62417ae6669476936b"
+    },
+    {
+      "upstream_path": "scripts/site/com/sp/spritesmods.com/entry.fix",
+      "destination": "assets/scripts/site/com/sp/spritesmods.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 180,
+      "sha256": "ce7a478bf222a9431868c2617fb92bb5ae841407477b7c53dbc8872a489779f3"
+    },
+    {
+      "upstream_path": "scripts/site/com/sq/squarespace.com/dispatch.fix",
+      "destination": "assets/scripts/site/com/sq/squarespace.com/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 150,
+      "sha256": "d69a00bffe22796461e6c212ba194c82352622e27f3ec852d91340f36f5d2fe1"
+    },
+    {
+      "upstream_path": "scripts/site/com/st/stackapps.com/entry.fix",
+      "destination": "assets/scripts/site/com/st/stackapps.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 42,
+      "sha256": "7d900fe9fbee5d00b645701eb0f6b0896283d19d378d342d257291307bf64864"
+    },
+    {
+      "upstream_path": "scripts/site/com/st/stackexchange.com/entry.fix",
+      "destination": "assets/scripts/site/com/st/stackexchange.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 1058,
+      "sha256": "6522c68e4a2ccf0a90c3558435d3da6dc617a930dc739c0db9c8ce9c3a23ed22"
+    },
+    {
+      "upstream_path": "scripts/site/com/st/stackoverflow.com/entry.fix",
+      "destination": "assets/scripts/site/com/st/stackoverflow.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 42,
+      "sha256": "7d900fe9fbee5d00b645701eb0f6b0896283d19d378d342d257291307bf64864"
+    },
+    {
+      "upstream_path": "scripts/site/com/st/steamcommunity.com/entry.fix",
+      "destination": "assets/scripts/site/com/st/steamcommunity.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 41,
+      "sha256": "3f5fc0b14a7ebd794372d32a1219cb604a711f050613b1ba9c12682a659ff8e5"
+    },
+    {
+      "upstream_path": "scripts/site/com/st/steampowered.com/entry.fix",
+      "destination": "assets/scripts/site/com/st/steampowered.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 176,
+      "sha256": "4f1c132908538a2dabd7fd508aa6744e65297c20385cd784c96bbcba207affbd"
+    },
+    {
+      "upstream_path": "scripts/site/com/su/superuser.com/entry.fix",
+      "destination": "assets/scripts/site/com/su/superuser.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 42,
+      "sha256": "7d900fe9fbee5d00b645701eb0f6b0896283d19d378d342d257291307bf64864"
+    },
+    {
+      "upstream_path": "scripts/site/com/te/ted.com/entry.fix",
+      "destination": "assets/scripts/site/com/te/ted.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 174,
+      "sha256": "595bf709ea5510ff34a6b0fbefa8ebfd6e036f7ea157935bb91434ea4c19ecc0"
+    },
+    {
+      "upstream_path": "scripts/site/com/th/theguardian.com/entry.fix",
+      "destination": "assets/scripts/site/com/th/theguardian.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 379,
+      "sha256": "8475150f3749b4e2e0c9611682952264d1ebd30adabe94a6e0c848217c34d489"
+    },
+    {
+      "upstream_path": "scripts/site/com/th/thenextweb.com/entry.fix",
+      "destination": "assets/scripts/site/com/th/thenextweb.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 1038,
+      "sha256": "7585d158ba63bf5003766ac4e19bbeeaf3cb6f8846e88c02b3b325b119ad6365"
+    },
+    {
+      "upstream_path": "scripts/site/com/th/theserverside.com/entry.fix",
+      "destination": "assets/scripts/site/com/th/theserverside.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 216,
+      "sha256": "3090e266ce7d29f773c61df2f91554a06941eb7bfe283c5819ad361dcb0d7260"
+    },
+    {
+      "upstream_path": "scripts/site/com/tw/twitter.com/entry.fix",
+      "destination": "assets/scripts/site/com/tw/twitter.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 2507,
+      "sha256": "fdb5e39d597b672b9a4a2fdb63fe773b43cc31a4a810fbb5df61342f46d34b84"
+    },
+    {
+      "upstream_path": "scripts/site/com/tw/twitter.com/list.tpl",
+      "destination": "assets/scripts/site/com/tw/twitter.com/list.tpl",
+      "kind": "fix-scripts",
+      "bytes": 772,
+      "sha256": "6367c7ac53bdf5377d4ba3885cef85d72171293524e14656cbbe9f4dc7df98db"
+    },
+    {
+      "upstream_path": "scripts/site/com/ty/tyler-davis.com/entry.fix",
+      "destination": "assets/scripts/site/com/ty/tyler-davis.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 404,
+      "sha256": "0e553f1b4b0182727e2ab8e4fdbb59ae0885f64e865eca8789b940aee4e39a5a"
+    },
+    {
+      "upstream_path": "scripts/site/com/ur/urbandictionary.com/entry.fix",
+      "destination": "assets/scripts/site/com/ur/urbandictionary.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 193,
+      "sha256": "3e6c1eef3a01fd5eb0f454be40fe053495613327294dbb9ba807a10914e38795"
+    },
+    {
+      "upstream_path": "scripts/site/com/vi/virustotal.com/entry.fix",
+      "destination": "assets/scripts/site/com/vi/virustotal.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 191,
+      "sha256": "ea371c2faefaff5ab3bbb2b2695c583fa88fe190864b5f568306139773b303c2"
+    },
+    {
+      "upstream_path": "scripts/site/com/we/webflow.com/dispatch.fix",
+      "destination": "assets/scripts/site/com/we/webflow.com/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 146,
+      "sha256": "2dbd92da29feb218a5632adf93ef8dbeaae44a6b2012666e72e10e5fc82f118e"
+    },
+    {
+      "upstream_path": "scripts/site/com/we/webnode.com/entry.fix",
+      "destination": "assets/scripts/site/com/we/webnode.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/com/wi/wikidot.com/entry.fix",
+      "destination": "assets/scripts/site/com/wi/wikidot.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 235,
+      "sha256": "87818bdfe98b8c0c8a0bde6707a2d57360c7ea57f7daad7067c1fc3d0e549681"
+    },
+    {
+      "upstream_path": "scripts/site/com/wi/wix.com/entry.fix",
+      "destination": "assets/scripts/site/com/wi/wix.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 177,
+      "sha256": "1a7f9848ddc2e2aa280371f11bcf4edee9bff640df1d2662ee0c6415044d0d1d"
+    },
+    {
+      "upstream_path": "scripts/site/com/wo/wordpress.com/dispatch.fix",
+      "destination": "assets/scripts/site/com/wo/wordpress.com/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 234,
+      "sha256": "a43842ec469c539e391819559f1f08dff882de8e10dd7e521f045449e8816a37"
+    },
+    {
+      "upstream_path": "scripts/site/com/wp/wpengine.com/dispatch.fix",
+      "destination": "assets/scripts/site/com/wp/wpengine.com/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 149,
+      "sha256": "2301a073606432cc571da2e225908db5a2fafae152c20e53316654f3443581ae"
+    },
+    {
+      "upstream_path": "scripts/site/com/ya/yahoo.com/dispatch.fix",
+      "destination": "assets/scripts/site/com/ya/yahoo.com/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 2242,
+      "sha256": "4038e69c53e6a143582120d506a09bec9a2494784c1a2726a4a1f1cae9d9c70c"
+    },
+    {
+      "upstream_path": "scripts/site/com/ya/yahoo.com/entry.fix",
+      "destination": "assets/scripts/site/com/ya/yahoo.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 172,
+      "sha256": "55aa5355458fbd23cd1dbab268cbc23d0580b0275e383e1eec87378eb961388c"
+    },
+    {
+      "upstream_path": "scripts/site/com/yc/ycombinator.com/entry.fix",
+      "destination": "assets/scripts/site/com/yc/ycombinator.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 3643,
+      "sha256": "e3a9e7be026ca8ea6de5c61d7872f834777013f99fb8ae366dfc0d603afa8ce0"
+    },
+    {
+      "upstream_path": "scripts/site/com/yo/youtube-nocookie.com/entry.fix",
+      "destination": "assets/scripts/site/com/yo/youtube-nocookie.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 36,
+      "sha256": "6579ee66b12fe5d1319f2fcc693c8ef9c91ab5b9a4929130be73aa7aafeadd71"
+    },
+    {
+      "upstream_path": "scripts/site/com/yo/youtube.com/entry.fix",
+      "destination": "assets/scripts/site/com/yo/youtube.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 4390,
+      "sha256": "0e085a3c74ad9fb75363ba07445642a5a2b0763ef5b2c48511b355e6977f4d0e"
+    },
+    {
+      "upstream_path": "scripts/site/com/yo/youtube.com/title.tpl",
+      "destination": "assets/scripts/site/com/yo/youtube.com/title.tpl",
+      "kind": "fix-scripts",
+      "bytes": 1118,
+      "sha256": "851364afc40d5ea5500307a49fa8232d3ed64eb7c02832f263b0d06d93291e93"
+    },
+    {
+      "upstream_path": "scripts/site/com/za/zapier.com/entry.fix",
+      "destination": "assets/scripts/site/com/za/zapier.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 183,
+      "sha256": "c1e2d79e735a5d59ba359ed98a602f02d0a88d1a09ae20f4d4b3f00e537f879a"
+    },
+    {
+      "upstream_path": "scripts/site/com/zd/zdnet.com/entry.fix",
+      "destination": "assets/scripts/site/com/zd/zdnet.com/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 730,
+      "sha256": "47c02325ba1fe4ca22e5a2532247cdd677592e73a884e3bf8c4b23a4d2a1210b"
+    },
+    {
+      "upstream_path": "scripts/site/cr/go/google.co.cr/entry.fix",
+      "destination": "assets/scripts/site/cr/go/google.co.cr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cr/we/webnode.cr/entry.fix",
+      "destination": "assets/scripts/site/cr/we/webnode.cr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/cu/go/google.com.cu/entry.fix",
+      "destination": "assets/scripts/site/cu/go/google.com.cu/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cv/go/google.cv/entry.fix",
+      "destination": "assets/scripts/site/cv/go/google.cv/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cx/go/google.cx/entry.fix",
+      "destination": "assets/scripts/site/cx/go/google.cx/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cy/go/google.com.cy/entry.fix",
+      "destination": "assets/scripts/site/cy/go/google.com.cy/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cz/ce/centrum.cz/entry.fix",
+      "destination": "assets/scripts/site/cz/ce/centrum.cz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 162,
+      "sha256": "9a0fcefb3feba1aceb2e6447473dd238bb82e682998534ea33bd92fe5ebee92b"
+    },
+    {
+      "upstream_path": "scripts/site/cz/fi/firmy.cz/entry.fix",
+      "destination": "assets/scripts/site/cz/fi/firmy.cz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 162,
+      "sha256": "9a0fcefb3feba1aceb2e6447473dd238bb82e682998534ea33bd92fe5ebee92b"
+    },
+    {
+      "upstream_path": "scripts/site/cz/go/google.cz/entry.fix",
+      "destination": "assets/scripts/site/cz/go/google.cz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/cz/id/idnes.cz/entry.fix",
+      "destination": "assets/scripts/site/cz/id/idnes.cz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 216,
+      "sha256": "13ba4803477dc54e9c270493ae1038a39c61144ceba74abe659ccdaab56be6f9"
+    },
+    {
+      "upstream_path": "scripts/site/cz/ma/mapy.cz/entry.fix",
+      "destination": "assets/scripts/site/cz/ma/mapy.cz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 162,
+      "sha256": "9a0fcefb3feba1aceb2e6447473dd238bb82e682998534ea33bd92fe5ebee92b"
+    },
+    {
+      "upstream_path": "scripts/site/cz/se/seznam.cz/entry.fix",
+      "destination": "assets/scripts/site/cz/se/seznam.cz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 469,
+      "sha256": "30594dc0e0f69693eaa2894ef2fb869204a7ceaf26e6cf2729f8be1e377ec95e"
+    },
+    {
+      "upstream_path": "scripts/site/cz/we/webnode.cz/entry.fix",
+      "destination": "assets/scripts/site/cz/we/webnode.cz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 292,
+      "sha256": "700e10517d0db27af31a36a3fd7970b7a0cc0c5da514ce43894334b9bd9df50b"
+    },
+    {
+      "upstream_path": "scripts/site/cz/zb/zbozi.cz/entry.fix",
+      "destination": "assets/scripts/site/cz/zb/zbozi.cz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 162,
+      "sha256": "9a0fcefb3feba1aceb2e6447473dd238bb82e682998534ea33bd92fe5ebee92b"
+    },
+    {
+      "upstream_path": "scripts/site/de/go/google.de/entry.fix",
+      "destination": "assets/scripts/site/de/go/google.de/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/dj/go/google.dj/entry.fix",
+      "destination": "assets/scripts/site/dj/go/google.dj/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/dk/go/google.dk/entry.fix",
+      "destination": "assets/scripts/site/dk/go/google.dk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/dk/we/webnode.dk/entry.fix",
+      "destination": "assets/scripts/site/dk/we/webnode.dk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/dm/go/google.dm/entry.fix",
+      "destination": "assets/scripts/site/dm/go/google.dm/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/do/go/google.com.do/entry.fix",
+      "destination": "assets/scripts/site/do/go/google.com.do/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/do/we/webnode.do/entry.fix",
+      "destination": "assets/scripts/site/do/we/webnode.do/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/dz/go/google.dz/entry.fix",
+      "destination": "assets/scripts/site/dz/go/google.dz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ec/go/google.com.ec/entry.fix",
+      "destination": "assets/scripts/site/ec/go/google.com.ec/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ec/we/webnode.ec/entry.fix",
+      "destination": "assets/scripts/site/ec/we/webnode.ec/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/ee/go/google.ee/entry.fix",
+      "destination": "assets/scripts/site/ee/go/google.ee/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/eg/go/google.com.eg/entry.fix",
+      "destination": "assets/scripts/site/eg/go/google.com.eg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/es/go/google.es/entry.fix",
+      "destination": "assets/scripts/site/es/go/google.es/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/es/we/webnode.es/entry.fix",
+      "destination": "assets/scripts/site/es/we/webnode.es/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/et/go/google.com.et/entry.fix",
+      "destination": "assets/scripts/site/et/go/google.com.et/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/eu/go/google.eu/entry.fix",
+      "destination": "assets/scripts/site/eu/go/google.eu/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/fi/go/google.fi/entry.fix",
+      "destination": "assets/scripts/site/fi/go/google.fi/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/fi/we/webnode.fi/entry.fix",
+      "destination": "assets/scripts/site/fi/we/webnode.fi/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/fj/go/google.com.fj/entry.fix",
+      "destination": "assets/scripts/site/fj/go/google.com.fj/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/fm/go/google.fm/entry.fix",
+      "destination": "assets/scripts/site/fm/go/google.fm/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/fr/go/google.fr/entry.fix",
+      "destination": "assets/scripts/site/fr/go/google.fr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/fr/we/webnode.fr/entry.fix",
+      "destination": "assets/scripts/site/fr/we/webnode.fr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/ga/go/google.ga/entry.fix",
+      "destination": "assets/scripts/site/ga/go/google.ga/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ge/go/google.ge/entry.fix",
+      "destination": "assets/scripts/site/ge/go/google.ge/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gf/go/google.gf/entry.fix",
+      "destination": "assets/scripts/site/gf/go/google.gf/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gg/go/google.gg/entry.fix",
+      "destination": "assets/scripts/site/gg/go/google.gg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gh/go/google.com.gh/entry.fix",
+      "destination": "assets/scripts/site/gh/go/google.com.gh/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gi/go/google.com.gi/entry.fix",
+      "destination": "assets/scripts/site/gi/go/google.com.gi/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gl/go/google.gl/entry.fix",
+      "destination": "assets/scripts/site/gl/go/google.gl/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gm/go/google.gm/entry.fix",
+      "destination": "assets/scripts/site/gm/go/google.gm/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gov/ni/nist.gov/entry.fix",
+      "destination": "assets/scripts/site/gov/ni/nist.gov/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 155,
+      "sha256": "8fef5405259a7cd3f870850676ebc0ba05876e1dd7732a8cc046288273f9b298"
+    },
+    {
+      "upstream_path": "scripts/site/gp/go/google.gp/entry.fix",
+      "destination": "assets/scripts/site/gp/go/google.gp/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gr/go/google.gr/entry.fix",
+      "destination": "assets/scripts/site/gr/go/google.gr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gr/we/webnode.gr/entry.fix",
+      "destination": "assets/scripts/site/gr/we/webnode.gr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/gt/go/google.com.gt/entry.fix",
+      "destination": "assets/scripts/site/gt/go/google.com.gt/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/gy/go/google.gy/entry.fix",
+      "destination": "assets/scripts/site/gy/go/google.gy/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/hk/go/google.com.hk/entry.fix",
+      "destination": "assets/scripts/site/hk/go/google.com.hk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/hn/go/google.hn/entry.fix",
+      "destination": "assets/scripts/site/hn/go/google.hn/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/hr/go/google.hr/entry.fix",
+      "destination": "assets/scripts/site/hr/go/google.hr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/hr/we/webnode.hr/entry.fix",
+      "destination": "assets/scripts/site/hr/we/webnode.hr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/ht/go/google.ht/entry.fix",
+      "destination": "assets/scripts/site/ht/go/google.ht/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/hu/go/google.hu/entry.fix",
+      "destination": "assets/scripts/site/hu/go/google.hu/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/hu/we/webnode.hu/entry.fix",
+      "destination": "assets/scripts/site/hu/we/webnode.hu/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/id/go/google.co.id/entry.fix",
+      "destination": "assets/scripts/site/id/go/google.co.id/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ie/go/google.ie/entry.fix",
+      "destination": "assets/scripts/site/ie/go/google.ie/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/il/go/google.co.il/entry.fix",
+      "destination": "assets/scripts/site/il/go/google.co.il/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/im/go/google.im/entry.fix",
+      "destination": "assets/scripts/site/im/go/google.im/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/in/go/google.co.in/entry.fix",
+      "destination": "assets/scripts/site/in/go/google.co.in/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/in/we/webnode.in/entry.fix",
+      "destination": "assets/scripts/site/in/we/webnode.in/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/io/go/google.io/entry.fix",
+      "destination": "assets/scripts/site/io/go/google.io/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/io/ha/hackaday.io/entry.fix",
+      "destination": "assets/scripts/site/io/ha/hackaday.io/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 559,
+      "sha256": "6bf94645279e9506880579af410d3bdf32fc220de7de02c800b6965c556501f0"
+    },
+    {
+      "upstream_path": "scripts/site/io/it/itch.io/entry.fix",
+      "destination": "assets/scripts/site/io/it/itch.io/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 173,
+      "sha256": "b213c7425f48e80e064b686681e8fa704bcaa264d6f2183954e06eee371c8fbf"
+    },
+    {
+      "upstream_path": "scripts/site/io/ma/material.io/entry.fix",
+      "destination": "assets/scripts/site/io/ma/material.io/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 186,
+      "sha256": "1b6297ce7c1178289a1164da0aa06e2be2e38dc01282bd5d3b6df988fd82696f"
+    },
+    {
+      "upstream_path": "scripts/site/io/qt/qt.io/entry.fix",
+      "destination": "assets/scripts/site/io/qt/qt.io/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 193,
+      "sha256": "50d381b8bebf93d00820555f9589af6078fb3734bb11ca9d5f9ceb4d07580b02"
+    },
+    {
+      "upstream_path": "scripts/site/iq/go/google.iq/entry.fix",
+      "destination": "assets/scripts/site/iq/go/google.iq/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/is/go/google.is/entry.fix",
+      "destination": "assets/scripts/site/is/go/google.is/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/it/go/google.it/entry.fix",
+      "destination": "assets/scripts/site/it/go/google.it/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/it/re/redd.it/entry.fix",
+      "destination": "assets/scripts/site/it/re/redd.it/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "2eca126ebb7c924ba3269cfa3014a95fad0003a9e958d8a8d473931080670745"
+    },
+    {
+      "upstream_path": "scripts/site/it/we/webnode.it/entry.fix",
+      "destination": "assets/scripts/site/it/we/webnode.it/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/je/go/google.je/entry.fix",
+      "destination": "assets/scripts/site/je/go/google.je/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/jm/go/google.com.jm/entry.fix",
+      "destination": "assets/scripts/site/jm/go/google.com.jm/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/jo/go/google.jo/entry.fix",
+      "destination": "assets/scripts/site/jo/go/google.jo/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/jp/go/google.co.jp/entry.fix",
+      "destination": "assets/scripts/site/jp/go/google.co.jp/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/jp/ha/hatenablog.jp/entry.fix",
+      "destination": "assets/scripts/site/jp/ha/hatenablog.jp/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 235,
+      "sha256": "f6e9876e84bf2b21c3f39fbb10cbd5238469cd337e629e3e8ca0ac895d3f3da2"
+    },
+    {
+      "upstream_path": "scripts/site/jp/we/webnode.jp/entry.fix",
+      "destination": "assets/scripts/site/jp/we/webnode.jp/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/ke/go/google.co.ke/entry.fix",
+      "destination": "assets/scripts/site/ke/go/google.co.ke/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/kg/go/google.kg/entry.fix",
+      "destination": "assets/scripts/site/kg/go/google.kg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/kh/go/google.com.kh/entry.fix",
+      "destination": "assets/scripts/site/kh/go/google.com.kh/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ki/go/google.ki/entry.fix",
+      "destination": "assets/scripts/site/ki/go/google.ki/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/kr/go/google.co.kr/entry.fix",
+      "destination": "assets/scripts/site/kr/go/google.co.kr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/kr/we/webnode.kr/entry.fix",
+      "destination": "assets/scripts/site/kr/we/webnode.kr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/kw/go/google.com.kw/entry.fix",
+      "destination": "assets/scripts/site/kw/go/google.com.kw/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/kz/go/google.kz/entry.fix",
+      "destination": "assets/scripts/site/kz/go/google.kz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/la/go/google.la/entry.fix",
+      "destination": "assets/scripts/site/la/go/google.la/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/lb/go/google.com.lb/entry.fix",
+      "destination": "assets/scripts/site/lb/go/google.com.lb/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/lc/go/google.com.lc/entry.fix",
+      "destination": "assets/scripts/site/lc/go/google.com.lc/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/li/go/google.li/entry.fix",
+      "destination": "assets/scripts/site/li/go/google.li/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/lk/go/google.lk/entry.fix",
+      "destination": "assets/scripts/site/lk/go/google.lk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ls/go/google.co.ls/entry.fix",
+      "destination": "assets/scripts/site/ls/go/google.co.ls/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/lt/go/google.lt/entry.fix",
+      "destination": "assets/scripts/site/lt/go/google.lt/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/lu/go/google.lu/entry.fix",
+      "destination": "assets/scripts/site/lu/go/google.lu/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/lv/go/google.lv/entry.fix",
+      "destination": "assets/scripts/site/lv/go/google.lv/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/lv/we/webnode.lv/entry.fix",
+      "destination": "assets/scripts/site/lv/we/webnode.lv/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/ly/go/google.com.ly/entry.fix",
+      "destination": "assets/scripts/site/ly/go/google.com.ly/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ma/go/google.co.ma/entry.fix",
+      "destination": "assets/scripts/site/ma/go/google.co.ma/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/md/go/google.md/entry.fix",
+      "destination": "assets/scripts/site/md/go/google.md/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/me/go/google.me/entry.fix",
+      "destination": "assets/scripts/site/me/go/google.me/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mg/go/google.mg/entry.fix",
+      "destination": "assets/scripts/site/mg/go/google.mg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mk/go/google.mk/entry.fix",
+      "destination": "assets/scripts/site/mk/go/google.mk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ml/go/google.ml/entry.fix",
+      "destination": "assets/scripts/site/ml/go/google.ml/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mm/go/google.com.mm/entry.fix",
+      "destination": "assets/scripts/site/mm/go/google.com.mm/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mn/go/google.mn/entry.fix",
+      "destination": "assets/scripts/site/mn/go/google.mn/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ms/go/google.ms/entry.fix",
+      "destination": "assets/scripts/site/ms/go/google.ms/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mt/go/google.com.mt/entry.fix",
+      "destination": "assets/scripts/site/mt/go/google.com.mt/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mu/go/google.mu/entry.fix",
+      "destination": "assets/scripts/site/mu/go/google.mu/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mv/go/google.mv/entry.fix",
+      "destination": "assets/scripts/site/mv/go/google.mv/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mw/go/google.mw/entry.fix",
+      "destination": "assets/scripts/site/mw/go/google.mw/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mx/go/google.com.mx/entry.fix",
+      "destination": "assets/scripts/site/mx/go/google.com.mx/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mx/we/webnode.mx/entry.fix",
+      "destination": "assets/scripts/site/mx/we/webnode.mx/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/my/go/google.com.my/entry.fix",
+      "destination": "assets/scripts/site/my/go/google.com.my/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/mz/go/google.co.mz/entry.fix",
+      "destination": "assets/scripts/site/mz/go/google.co.mz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/na/go/google.com.na/entry.fix",
+      "destination": "assets/scripts/site/na/go/google.com.na/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ne/go/google.ne/entry.fix",
+      "destination": "assets/scripts/site/ne/go/google.ne/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/net/ma/mathoverflow.net/entry.fix",
+      "destination": "assets/scripts/site/net/ma/mathoverflow.net/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 42,
+      "sha256": "7d900fe9fbee5d00b645701eb0f6b0896283d19d378d342d257291307bf64864"
+    },
+    {
+      "upstream_path": "scripts/site/net/ne/neowin.net/entry.fix",
+      "destination": "assets/scripts/site/net/ne/neowin.net/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 244,
+      "sha256": "11a3e768156f516f72605cfe2c74826d2efca308927744b8a7b9eede933070fd"
+    },
+    {
+      "upstream_path": "scripts/site/net/so/sourceforge.net/entry.fix",
+      "destination": "assets/scripts/site/net/so/sourceforge.net/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 172,
+      "sha256": "570363013023204032a54a5de9b3c0d980ff8c7223e86e75c889d0ca1f1d4e3a"
+    },
+    {
+      "upstream_path": "scripts/site/nf/go/google.nf/entry.fix",
+      "destination": "assets/scripts/site/nf/go/google.nf/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ng/go/google.com.ng/entry.fix",
+      "destination": "assets/scripts/site/ng/go/google.com.ng/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ni/go/google.com.ni/entry.fix",
+      "destination": "assets/scripts/site/ni/go/google.com.ni/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/nl/go/google.nl/entry.fix",
+      "destination": "assets/scripts/site/nl/go/google.nl/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/nl/we/webnode.nl/entry.fix",
+      "destination": "assets/scripts/site/nl/we/webnode.nl/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/no/go/google.no/entry.fix",
+      "destination": "assets/scripts/site/no/go/google.no/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/np/go/google.com.np/entry.fix",
+      "destination": "assets/scripts/site/np/go/google.com.np/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/nr/go/google.nr/entry.fix",
+      "destination": "assets/scripts/site/nr/go/google.nr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/nu/go/google.nu/entry.fix",
+      "destination": "assets/scripts/site/nu/go/google.nu/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/nz/go/google.co.nz/entry.fix",
+      "destination": "assets/scripts/site/nz/go/google.co.nz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/om/go/google.com.om/entry.fix",
+      "destination": "assets/scripts/site/om/go/google.com.om/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/org/ar/archive.org/entry.fix",
+      "destination": "assets/scripts/site/org/ar/archive.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 3925,
+      "sha256": "a34b642d5fe08c1aa88f70a1adc70d30d0cbfd3ffba97003c4a00615da8bd174"
+    },
+    {
+      "upstream_path": "scripts/site/org/ar/archive.org/search.tpl",
+      "destination": "assets/scripts/site/org/ar/archive.org/search.tpl",
+      "kind": "fix-scripts",
+      "bytes": 1509,
+      "sha256": "9dcd1089d1de2c5f0e7266550ede0f158663878ee325b978689b81b427d2ca09"
+    },
+    {
+      "upstream_path": "scripts/site/org/ar/archive.org/timeline.tpl",
+      "destination": "assets/scripts/site/org/ar/archive.org/timeline.tpl",
+      "kind": "fix-scripts",
+      "bytes": 549,
+      "sha256": "8a8e9ec4693d06ce07459894031c49aaec3cb66fa7121e6e5d3198f4fc23e6ca"
+    },
+    {
+      "upstream_path": "scripts/site/org/ce/censoredplanet.org/entry.fix",
+      "destination": "assets/scripts/site/org/ce/censoredplanet.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 273,
+      "sha256": "368181ef6e14bfe0d05205571f5175df5786c52db0a07ae8d35a419b9ea6dbc6"
+    },
+    {
+      "upstream_path": "scripts/site/org/ch/chromium.org/entry.fix",
+      "destination": "assets/scripts/site/org/ch/chromium.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 185,
+      "sha256": "e881fbdd3fddeb3b2ecf3040863474b8730ba67e92d8c492a6a05b59838e1f27"
+    },
+    {
+      "upstream_path": "scripts/site/org/cr/creativecommons.org/entry.fix",
+      "destination": "assets/scripts/site/org/cr/creativecommons.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 178,
+      "sha256": "957fd0d4d81ca9904faf94b49a7db453be3c09e91e503ba335f2fbedbe0e034e"
+    },
+    {
+      "upstream_path": "scripts/site/org/di/discourse.org/dispatch.fix",
+      "destination": "assets/scripts/site/org/di/discourse.org/dispatch.fix",
+      "kind": "fix-scripts",
+      "bytes": 157,
+      "sha256": "3fbfce1dfb17a50e35fa36e69a2b1dd4d7887929b9b643dc1c1dd304e3ac9ba8"
+    },
+    {
+      "upstream_path": "scripts/site/org/dl/dlang.org/entry.fix",
+      "destination": "assets/scripts/site/org/dl/dlang.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 360,
+      "sha256": "3771b1ee8cb6436e43f57c8a103cf3cd1b74c9b5df645a6a2f8fcf0a6346fc0c"
+    },
+    {
+      "upstream_path": "scripts/site/org/el/elm-lang.org/entry.fix",
+      "destination": "assets/scripts/site/org/el/elm-lang.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 689,
+      "sha256": "bdd4def1491db30422c1ee0c9a74ed8d452f80562d4585b36fc270384ac0ee0c"
+    },
+    {
+      "upstream_path": "scripts/site/org/mo/mozilla.org/entry.fix",
+      "destination": "assets/scripts/site/org/mo/mozilla.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 175,
+      "sha256": "950f4494190309da844564b87d3a8b3bb84bcbd0a9c649fd66aad95ff1e0a2ea"
+    },
+    {
+      "upstream_path": "scripts/site/org/pd/pdfsam.org/entry.fix",
+      "destination": "assets/scripts/site/org/pd/pdfsam.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 217,
+      "sha256": "7676d37578ef9f97d3e3bf2ef13fa7de1576c646d0b43f3c10f63f8a1a5f9c31"
+    },
+    {
+      "upstream_path": "scripts/site/org/py/python.org/entry.fix",
+      "destination": "assets/scripts/site/org/py/python.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 144,
+      "sha256": "52fa32fd3f9b64e472c6cf7a8be4c77a94f855f1c23911c069b19e9366e1ec19"
+    },
+    {
+      "upstream_path": "scripts/site/org/sl/slashdot.org/entry.fix",
+      "destination": "assets/scripts/site/org/sl/slashdot.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 3859,
+      "sha256": "aa3970bbe8a06476eb6fe90f127e0ea4a6bad68a5a85fc7a8aa09ba2c9a4cddc"
+    },
+    {
+      "upstream_path": "scripts/site/org/sq/sqlite.org/entry.fix",
+      "destination": "assets/scripts/site/org/sq/sqlite.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 861,
+      "sha256": "2bd11c9c5500b2e19997d5951b66db8919ec3256753e39e88f4ed70aa9bc222f"
+    },
+    {
+      "upstream_path": "scripts/site/org/wi/wikipedia.org/entry.fix",
+      "destination": "assets/scripts/site/org/wi/wikipedia.org/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 177,
+      "sha256": "510d0ebab883552cc0da429d0af9a2a4718ddc2d987bfd1ac25d00d5f9f7a340"
+    },
+    {
+      "upstream_path": "scripts/site/pa/go/google.com.pa/entry.fix",
+      "destination": "assets/scripts/site/pa/go/google.com.pa/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/pe/go/google.com.pe/entry.fix",
+      "destination": "assets/scripts/site/pe/go/google.com.pe/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/pe/we/webnode.pe/entry.fix",
+      "destination": "assets/scripts/site/pe/we/webnode.pe/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/pg/go/google.com.pg/entry.fix",
+      "destination": "assets/scripts/site/pg/go/google.com.pg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ph/go/google.com.ph/entry.fix",
+      "destination": "assets/scripts/site/ph/go/google.com.ph/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/pk/go/google.com.pk/entry.fix",
+      "destination": "assets/scripts/site/pk/go/google.com.pk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/pl/go/google.pl/entry.fix",
+      "destination": "assets/scripts/site/pl/go/google.pl/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/pn/go/google.pn/entry.fix",
+      "destination": "assets/scripts/site/pn/go/google.pn/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/pr/go/google.com.pr/entry.fix",
+      "destination": "assets/scripts/site/pr/go/google.com.pr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ps/go/google.ps/entry.fix",
+      "destination": "assets/scripts/site/ps/go/google.ps/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/pt/go/google.pt/entry.fix",
+      "destination": "assets/scripts/site/pt/go/google.pt/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/pt/we/webnode.pt/entry.fix",
+      "destination": "assets/scripts/site/pt/we/webnode.pt/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/pub/ep/epiphany.pub/entry.fix",
+      "destination": "assets/scripts/site/pub/ep/epiphany.pub/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 162,
+      "sha256": "9a0fcefb3feba1aceb2e6447473dd238bb82e682998534ea33bd92fe5ebee92b"
+    },
+    {
+      "upstream_path": "scripts/site/py/go/google.com.py/entry.fix",
+      "destination": "assets/scripts/site/py/go/google.com.py/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/py/we/webnode.com.py/entry.fix",
+      "destination": "assets/scripts/site/py/we/webnode.com.py/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/qa/go/google.com.qa/entry.fix",
+      "destination": "assets/scripts/site/qa/go/google.com.qa/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ro/go/google.ro/entry.fix",
+      "destination": "assets/scripts/site/ro/go/google.ro/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ro/we/webnode.ro/entry.fix",
+      "destination": "assets/scripts/site/ro/we/webnode.ro/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/rs/go/google.rs/entry.fix",
+      "destination": "assets/scripts/site/rs/go/google.rs/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ru/go/google.ru/entry.fix",
+      "destination": "assets/scripts/site/ru/go/google.ru/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ru/we/webnode.ru/entry.fix",
+      "destination": "assets/scripts/site/ru/we/webnode.ru/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/rw/go/google.rw/entry.fix",
+      "destination": "assets/scripts/site/rw/go/google.rw/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sa/go/google.com.sa/entry.fix",
+      "destination": "assets/scripts/site/sa/go/google.com.sa/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sb/go/google.com.sb/entry.fix",
+      "destination": "assets/scripts/site/sb/go/google.com.sb/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sc/go/google.sc/entry.fix",
+      "destination": "assets/scripts/site/sc/go/google.sc/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/se/go/google.se/entry.fix",
+      "destination": "assets/scripts/site/se/go/google.se/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/se/we/webnode.se/entry.fix",
+      "destination": "assets/scripts/site/se/we/webnode.se/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/sg/go/google.com.sg/entry.fix",
+      "destination": "assets/scripts/site/sg/go/google.com.sg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sh/go/google.sh/entry.fix",
+      "destination": "assets/scripts/site/sh/go/google.sh/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/si/go/google.si/entry.fix",
+      "destination": "assets/scripts/site/si/go/google.si/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sk/go/google.sk/entry.fix",
+      "destination": "assets/scripts/site/sk/go/google.sk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sk/we/webnode.sk/entry.fix",
+      "destination": "assets/scripts/site/sk/we/webnode.sk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/sl/go/google.com.sl/entry.fix",
+      "destination": "assets/scripts/site/sl/go/google.com.sl/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sm/go/google.sm/entry.fix",
+      "destination": "assets/scripts/site/sm/go/google.sm/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sn/go/google.sn/entry.fix",
+      "destination": "assets/scripts/site/sn/go/google.sn/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/so/go/google.so/entry.fix",
+      "destination": "assets/scripts/site/so/go/google.so/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sr/go/google.sr/entry.fix",
+      "destination": "assets/scripts/site/sr/go/google.sr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/st/go/google.st/entry.fix",
+      "destination": "assets/scripts/site/st/go/google.st/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/sv/go/google.com.sv/entry.fix",
+      "destination": "assets/scripts/site/sv/go/google.com.sv/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/td/go/google.td/entry.fix",
+      "destination": "assets/scripts/site/td/go/google.td/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tg/go/google.tg/entry.fix",
+      "destination": "assets/scripts/site/tg/go/google.tg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/th/go/google.co.th/entry.fix",
+      "destination": "assets/scripts/site/th/go/google.co.th/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tj/go/google.com.tj/entry.fix",
+      "destination": "assets/scripts/site/tj/go/google.com.tj/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tk/go/google.tk/entry.fix",
+      "destination": "assets/scripts/site/tk/go/google.tk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tl/go/google.tl/entry.fix",
+      "destination": "assets/scripts/site/tl/go/google.tl/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tm/go/google.tm/entry.fix",
+      "destination": "assets/scripts/site/tm/go/google.tm/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tn/go/google.tn/entry.fix",
+      "destination": "assets/scripts/site/tn/go/google.tn/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/to/de/dev.to/entry.fix",
+      "destination": "assets/scripts/site/to/de/dev.to/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 234,
+      "sha256": "062fdbc6cdafce502435d9ae13ccdd29b2039a228bc7820d9888972b6e522103"
+    },
+    {
+      "upstream_path": "scripts/site/to/go/google.to/entry.fix",
+      "destination": "assets/scripts/site/to/go/google.to/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tr/go/google.com.tr/entry.fix",
+      "destination": "assets/scripts/site/tr/go/google.com.tr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tr/we/webnode.com.tr/entry.fix",
+      "destination": "assets/scripts/site/tr/we/webnode.com.tr/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/tt/go/google.tt/entry.fix",
+      "destination": "assets/scripts/site/tt/go/google.tt/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tw/go/google.com.tw/entry.fix",
+      "destination": "assets/scripts/site/tw/go/google.com.tw/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/tw/we/webnode.tw/entry.fix",
+      "destination": "assets/scripts/site/tw/we/webnode.tw/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/tz/go/google.co.tz/entry.fix",
+      "destination": "assets/scripts/site/tz/go/google.co.tz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ua/go/google.com.ua/entry.fix",
+      "destination": "assets/scripts/site/ua/go/google.com.ua/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ua/we/webnode.com.ua/entry.fix",
+      "destination": "assets/scripts/site/ua/we/webnode.com.ua/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/ug/go/google.co.ug/entry.fix",
+      "destination": "assets/scripts/site/ug/go/google.co.ug/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/uk/go/google.co.uk/entry.fix",
+      "destination": "assets/scripts/site/uk/go/google.co.uk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/uk/me/metro.co.uk/entry.fix",
+      "destination": "assets/scripts/site/uk/me/metro.co.uk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 349,
+      "sha256": "200de50078b199b010ccae3d50e9440407e7bab7092a3ec4d9faa66f1530fa2d"
+    },
+    {
+      "upstream_path": "scripts/site/uk/wi/wired.co.uk/entry.fix",
+      "destination": "assets/scripts/site/uk/wi/wired.co.uk/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 546,
+      "sha256": "e1f48305edef1ec8e7eb366463d8ea7ff404a37416399c16a7b4d94483834f26"
+    },
+    {
+      "upstream_path": "scripts/site/us/go/google.us/entry.fix",
+      "destination": "assets/scripts/site/us/go/google.us/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/uy/go/google.com.uy/entry.fix",
+      "destination": "assets/scripts/site/uy/go/google.com.uy/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/uy/we/webnode.com.uy/entry.fix",
+      "destination": "assets/scripts/site/uy/we/webnode.com.uy/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/uz/go/google.co.uz/entry.fix",
+      "destination": "assets/scripts/site/uz/go/google.co.uz/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/vc/go/google.com.vc/entry.fix",
+      "destination": "assets/scripts/site/vc/go/google.com.vc/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ve/go/google.co.ve/entry.fix",
+      "destination": "assets/scripts/site/ve/go/google.co.ve/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ve/we/webnode.com.ve/entry.fix",
+      "destination": "assets/scripts/site/ve/we/webnode.com.ve/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/vg/go/google.vg/entry.fix",
+      "destination": "assets/scripts/site/vg/go/google.vg/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/vi/go/google.co.vi/entry.fix",
+      "destination": "assets/scripts/site/vi/go/google.co.vi/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/vn/go/google.com.vn/entry.fix",
+      "destination": "assets/scripts/site/vn/go/google.com.vn/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/vn/we/webnode.vn/entry.fix",
+      "destination": "assets/scripts/site/vn/we/webnode.vn/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "41300a62ca7671d166a8f6a556c6586438c651e7995306aa7426a2ea93d14922"
+    },
+    {
+      "upstream_path": "scripts/site/vu/go/google.vu/entry.fix",
+      "destination": "assets/scripts/site/vu/go/google.vu/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/ws/go/google.ws/entry.fix",
+      "destination": "assets/scripts/site/ws/go/google.ws/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/za/go/google.co.za/entry.fix",
+      "destination": "assets/scripts/site/za/go/google.co.za/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/zm/go/google.co.zm/entry.fix",
+      "destination": "assets/scripts/site/zm/go/google.co.zm/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/site/zw/go/google.co.zw/entry.fix",
+      "destination": "assets/scripts/site/zw/go/google.co.zw/entry.fix",
+      "kind": "fix-scripts",
+      "bytes": 35,
+      "sha256": "32516f32dbd8517023f9b9af114fb639ec915f983ddf69f45a0a3c181e901162"
+    },
+    {
+      "upstream_path": "scripts/util/archive.fix",
+      "destination": "assets/scripts/util/archive.fix",
+      "kind": "fix-scripts",
+      "bytes": 367,
+      "sha256": "8f692d7c686c4120d3b3ab9bd8d8764d2c22242e34ec1bb6ee461f9f35ba6259"
+    },
+    {
+      "upstream_path": "scripts/util/comment_tracker.fix",
+      "destination": "assets/scripts/util/comment_tracker.fix",
+      "kind": "fix-scripts",
+      "bytes": 2571,
+      "sha256": "350cdeb2accb9ee2a9f7a161b2699405e32c732eb38b9b51b5ff5f43b9376cc8"
+    },
+    {
+      "upstream_path": "scripts/util/common.fix",
+      "destination": "assets/scripts/util/common.fix",
+      "kind": "fix-scripts",
+      "bytes": 20299,
+      "sha256": "94542f998eb883c58b57f61a3de33d4418f27407c86f9b4a04200e3cbd38e849"
+    },
+    {
+      "upstream_path": "scripts/util/crypto.fix",
+      "destination": "assets/scripts/util/crypto.fix",
+      "kind": "fix-scripts",
+      "bytes": 5926,
+      "sha256": "3fc97b514cd935435abdef3c1baf2ac7933c58b684c85a8fe0854a6146691ad6"
+    },
+    {
+      "upstream_path": "scripts/util/double.fix",
+      "destination": "assets/scripts/util/double.fix",
+      "kind": "fix-scripts",
+      "bytes": 32148,
+      "sha256": "74468267112ebaaf48b484c6451c54c1655817632b27d0f757f7e6d5f70afe97"
+    },
+    {
+      "upstream_path": "scripts/util/extract.fix",
+      "destination": "assets/scripts/util/extract.fix",
+      "kind": "fix-scripts",
+      "bytes": 319,
+      "sha256": "303a6e799397d56f462f96c6afe1f88be9f1a443fdda872abd70cd0e956bc482"
+    },
+    {
+      "upstream_path": "scripts/util/json.fix",
+      "destination": "assets/scripts/util/json.fix",
+      "kind": "fix-scripts",
+      "bytes": 24830,
+      "sha256": "134ba5669f1a3fc5680c605816a3d43bbf57d3c0c4db211f3eb73171714b476a"
+    },
+    {
+      "upstream_path": "scripts/util/long.fix",
+      "destination": "assets/scripts/util/long.fix",
+      "kind": "fix-scripts",
+      "bytes": 18575,
+      "sha256": "fa5f8f29eb7118d107352941f60af64e13cbf901533265a7474c51410771d234"
+    },
+    {
+      "upstream_path": "scripts/util/string.fix",
+      "destination": "assets/scripts/util/string.fix",
+      "kind": "fix-scripts",
+      "bytes": 25245,
+      "sha256": "f7e277558f4bd2007cde8c91f7f5e3287d65b64037b96214c016267675670842"
+    },
+    {
+      "upstream_path": "scripts/util/template.fix",
+      "destination": "assets/scripts/util/template.fix",
+      "kind": "fix-scripts",
+      "bytes": 10511,
+      "sha256": "2f24179a5fdb1d095e5ec507a569787cd7d4355bc5a11cfacb4de0df0250c430"
+    },
+    {
+      "upstream_path": "scripts/util/time_literals.fix",
+      "destination": "assets/scripts/util/time_literals.fix",
+      "kind": "fix-scripts",
+      "bytes": 8109,
+      "sha256": "3804924dd62119925c0bb3096f975a64672d62a831c5cbc621a7cfe48d1a13c0"
+    },
+    {
+      "upstream_path": "ChangeLog.txt",
+      "destination": "assets/upstream/fixbrowser-0.4/ChangeLog.txt",
+      "kind": "distribution-document",
+      "bytes": 2878,
+      "sha256": "de74fb5cf246b142799c0548cdb6fdf787d42f47925cd1c07fc78b5b4c559974"
+    },
+    {
+      "upstream_path": "LICENSE.txt",
+      "destination": "assets/upstream/fixbrowser-0.4/LICENSE.txt",
+      "kind": "distribution-document",
+      "bytes": 1221,
+      "sha256": "ad750f6592f6675c5e5a69bb7b2d741ebb4cf1198253e5b9048b8afbfb3a831e"
+    },
+    {
+      "upstream_path": "README.txt",
+      "destination": "assets/upstream/fixbrowser-0.4/README.txt",
+      "kind": "distribution-document",
+      "bytes": 597,
+      "sha256": "3e20ffc6712651c09b527973c7b632362179cc92bd02ec86493f50bb544246b2"
+    },
+    {
+      "upstream_path": "browser/about.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/about.fix",
+      "kind": "support-module",
+      "bytes": 4212,
+      "sha256": "9a78d416547193b9a8f1b944595865c2a638d31057a569813f32ded6907b4bae"
+    },
+    {
+      "upstream_path": "browser/css/css.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/css/css.fix",
+      "kind": "support-module",
+      "bytes": 4012,
+      "sha256": "f25b9764ef625c0d41274efd62b69327accdadfb1c07f3669b9c19f569fecf97"
+    },
+    {
+      "upstream_path": "browser/css/media_query.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/css/media_query.fix",
+      "kind": "support-module",
+      "bytes": 9824,
+      "sha256": "abf89511a4d8a7d07c127988fc611870c7baa30bebfe94724e04fe4164a25dc7"
+    },
+    {
+      "upstream_path": "browser/css/parser.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/css/parser.fix",
+      "kind": "support-module",
+      "bytes": 44483,
+      "sha256": "5270b19f698f3796900e89d30d0c2bcb928ad07f07f0f615898ead2a198db8f6"
+    },
+    {
+      "upstream_path": "browser/css/property.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/css/property.fix",
+      "kind": "support-module",
+      "bytes": 72096,
+      "sha256": "05b836b964b95055347036635c06f3a0f85e372c6331c8053c89d56434711380"
+    },
+    {
+      "upstream_path": "browser/css/selector.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/css/selector.fix",
+      "kind": "support-module",
+      "bytes": 19541,
+      "sha256": "c43878d162bc7a245de4c40bd7dccad5d238bc50af16163e13730c6bd15b49a7"
+    },
+    {
+      "upstream_path": "browser/css/stylesheet.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/css/stylesheet.fix",
+      "kind": "support-module",
+      "bytes": 3612,
+      "sha256": "2d6cca1f28ffa127d1472eb59911e13e7057d7b16eb33493e49c4a06aa17822b"
+    },
+    {
+      "upstream_path": "browser/css/value.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/css/value.fix",
+      "kind": "support-module",
+      "bytes": 23507,
+      "sha256": "d2f3fcce9f3ce41ffa5c36b394861562a71ea1d66935cad644f8bb87c33fca8a"
+    },
+    {
+      "upstream_path": "browser/html/char_refs.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/html/char_refs.fix",
+      "kind": "support-module",
+      "bytes": 96598,
+      "sha256": "23a3cad84583b23eab83a591e86508a70c8b13b7c8503faa06d875e5981c4de7"
+    },
+    {
+      "upstream_path": "browser/html/element.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/html/element.fix",
+      "kind": "support-module",
+      "bytes": 12411,
+      "sha256": "84403ff8f29c967596c25c46b93edae07d2a406356f26ae1c304729ee446f146"
+    },
+    {
+      "upstream_path": "browser/html/element_multiquery.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/html/element_multiquery.fix",
+      "kind": "support-module",
+      "bytes": 1561,
+      "sha256": "4782327c2e398bcfa60e878e0b5a3b94b1fd6642e928578a6b0489adcfcc0454"
+    },
+    {
+      "upstream_path": "browser/html/element_query.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/html/element_query.fix",
+      "kind": "support-module",
+      "bytes": 13890,
+      "sha256": "7988843ba823f16f63f9204cce194c2f224ce5e2d840ea749936900c45e6234b"
+    },
+    {
+      "upstream_path": "browser/html/html.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/html/html.fix",
+      "kind": "support-module",
+      "bytes": 149612,
+      "sha256": "4692e9e7d82a0eba7be5a23eaa05270e1ec9abccdc91a6f0c646683f8efaec4b"
+    },
+    {
+      "upstream_path": "browser/main.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/main.fix",
+      "kind": "support-module",
+      "bytes": 9787,
+      "sha256": "860f7eb9b2529ae17c464de19167ce169037df6d7631793a2624098478665349"
+    },
+    {
+      "upstream_path": "browser/richtext/default.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/richtext/default.fix",
+      "kind": "support-module",
+      "bytes": 26731,
+      "sha256": "8aedae5b4fe1620ba828312680786bd2d45c98b19a99be237b39fd2c83a7da3c"
+    },
+    {
+      "upstream_path": "browser/richtext/model.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/richtext/model.fix",
+      "kind": "support-module",
+      "bytes": 2771,
+      "sha256": "3f09e9e2e0c1bb59ce56ac074542c67439fd162066795530d93c520745963551"
+    },
+    {
+      "upstream_path": "browser/richtext/view.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/richtext/view.fix",
+      "kind": "support-module",
+      "bytes": 62170,
+      "sha256": "00805c655ccbead813040ccbdb46bcf31a76e2b7af5cc5c0309527cee419c3b3"
+    },
+    {
+      "upstream_path": "browser/script/element_funcs.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/script/element_funcs.fix",
+      "kind": "support-module",
+      "bytes": 12065,
+      "sha256": "5cbff08ca860e7bd7971ed569cad141ffade4dc18ee8e1ed7b8fee37e46d0bfa"
+    },
+    {
+      "upstream_path": "browser/script/gateopener.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/script/gateopener.fix",
+      "kind": "support-module",
+      "bytes": 7971,
+      "sha256": "5a8fdf738c632264d918d030d88693135b4035e7cf9233ec7588f52d2a9e85df"
+    },
+    {
+      "upstream_path": "browser/script/handle_types.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/script/handle_types.fix",
+      "kind": "support-module",
+      "bytes": 1097,
+      "sha256": "35bffdfd235ea8ebdfd1e1fb2d18d0302cdcc21a949b4e7f7394932b92c09d8b"
+    },
+    {
+      "upstream_path": "browser/script/http_funcs.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/script/http_funcs.fix",
+      "kind": "support-module",
+      "bytes": 5467,
+      "sha256": "0583e277d34e2d4a71d89362d4ef85fd96880993ca589facd7e0c7750df7a4b0"
+    },
+    {
+      "upstream_path": "browser/script/request.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/script/request.fix",
+      "kind": "support-module",
+      "bytes": 5190,
+      "sha256": "ed246f06fd52873356cb0dc42bd046722bf19aadb1db98fff2a983fb3e7fbd66"
+    },
+    {
+      "upstream_path": "browser/script/request_funcs.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/script/request_funcs.fix",
+      "kind": "support-module",
+      "bytes": 5483,
+      "sha256": "9a6ce85e324f4b39487dd64db62e165feb9f9e62c3756471329b56ded63af864"
+    },
+    {
+      "upstream_path": "browser/script/script.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/script/script.fix",
+      "kind": "support-module",
+      "bytes": 9704,
+      "sha256": "19b122b945917b40cbb807a44b5a6c4732c54bf5fc892c678271f499c39be8cc"
+    },
+    {
+      "upstream_path": "browser/script/url_funcs.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/script/url_funcs.fix",
+      "kind": "support-module",
+      "bytes": 4940,
+      "sha256": "e8dd2564a1c031e4d2cabd20dabab8c83e04ee308d7e1372a3a69f74090c455c"
+    },
+    {
+      "upstream_path": "browser/script/util_funcs.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/script/util_funcs.fix",
+      "kind": "support-module",
+      "bytes": 10710,
+      "sha256": "3a5dfe909c3eda6d36caba7d50f2be3b236d37afad1814282d1fae573ab11a93"
+    },
+    {
+      "upstream_path": "browser/view/cache.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/cache.fix",
+      "kind": "support-module",
+      "bytes": 4467,
+      "sha256": "0e06d894e1e9c4c7451ba381fbfaf800057f2f87ba92247888eeb796ad2633b4"
+    },
+    {
+      "upstream_path": "browser/view/content/background.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/content/background.fix",
+      "kind": "support-module",
+      "bytes": 8530,
+      "sha256": "d8bbcbf9700e61596e99af93c3fa8ea99330ea1fe4ddbb90b632009d383f8be9"
+    },
+    {
+      "upstream_path": "browser/view/content/content.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/content/content.fix",
+      "kind": "support-module",
+      "bytes": 25267,
+      "sha256": "25945a73f68dbd91ec776a1cc1d88a913499cd86ed00154bbf5f6de12f30fa76"
+    },
+    {
+      "upstream_path": "browser/view/content/content_data.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/content/content_data.fix",
+      "kind": "support-module",
+      "bytes": 9660,
+      "sha256": "2f7d908f5bc9b56130e7d27d9877fe32f8af4de36256e4598eabe9bdb6368067"
+    },
+    {
+      "upstream_path": "browser/view/content/image.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/content/image.fix",
+      "kind": "support-module",
+      "bytes": 5177,
+      "sha256": "b23b26c4ded413c245104c62e2dbe3e9b0f01491c5d46c30f04c8fe1fe521035"
+    },
+    {
+      "upstream_path": "browser/view/content/mirror.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/content/mirror.fix",
+      "kind": "support-module",
+      "bytes": 4519,
+      "sha256": "154c30e30c841e8e3aaf55c82e5e4470f1ac0c3bd9404caeeb91f693f999a9f5"
+    },
+    {
+      "upstream_path": "browser/view/content/nested_box.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/content/nested_box.fix",
+      "kind": "support-module",
+      "bytes": 6461,
+      "sha256": "369659525ca454d07d697d92c31abb825223ce7cd41d10174d7641bcefe87e68"
+    },
+    {
+      "upstream_path": "browser/view/content/subview.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/content/subview.fix",
+      "kind": "support-module",
+      "bytes": 5340,
+      "sha256": "d9c78a3f1a0e0e769f963707e195721bfccef8bddbbafead2b14680c7d817b8f"
+    },
+    {
+      "upstream_path": "browser/view/content/table.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/content/table.fix",
+      "kind": "support-module",
+      "bytes": 10373,
+      "sha256": "6b02fbbda4eec87e7564841d24de8eb3db0d46d4de694a21b668b99dce81cfb0"
+    },
+    {
+      "upstream_path": "browser/view/content/text.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/content/text.fix",
+      "kind": "support-module",
+      "bytes": 6147,
+      "sha256": "a8ac08bc51ce2f88437e23e4a837f5424f769c0493309a82410f77b3ee10e520"
+    },
+    {
+      "upstream_path": "browser/view/dialog.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/dialog.fix",
+      "kind": "support-module",
+      "bytes": 9551,
+      "sha256": "107580481291eb627126548ad8dcae79838b35fc1ef4503562f763e9a98ec2e7"
+    },
+    {
+      "upstream_path": "browser/view/image.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/image.fix",
+      "kind": "support-module",
+      "bytes": 7709,
+      "sha256": "2f7c736f1b7c88c9a49601dbbc6270b06e32ce19360c1f840bfbc60923975318"
+    },
+    {
+      "upstream_path": "browser/view/mainbar.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/mainbar.fix",
+      "kind": "support-module",
+      "bytes": 4454,
+      "sha256": "ad6ac16a6e690d38591b0a0ea91e4f516a3989aceaa73b8dd5e73d53c0857e0d"
+    },
+    {
+      "upstream_path": "browser/view/model.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/model.fix",
+      "kind": "support-module",
+      "bytes": 23652,
+      "sha256": "0afaa6047ceb7f14c6d126b3a9440bb45562ccc1f279a53c4ba4980f7575190f"
+    },
+    {
+      "upstream_path": "browser/view/scroller.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/scroller.fix",
+      "kind": "support-module",
+      "bytes": 6045,
+      "sha256": "c2c368a6e4ac762fc2ec87f452f5b04152035dd781dacb29216a3f526ff002c8"
+    },
+    {
+      "upstream_path": "browser/view/tabbar.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/tabbar.fix",
+      "kind": "support-module",
+      "bytes": 13955,
+      "sha256": "b7ee8ff1bfae84cd66d03993146c74f744f8ff92b34a1d2e765b5ee88abafe5b"
+    },
+    {
+      "upstream_path": "browser/view/tooltip.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/tooltip.fix",
+      "kind": "support-module",
+      "bytes": 4419,
+      "sha256": "808e513006d5744c99db7f1f0df4f8f525abd8a294dd144d2abc3fa284a840d0"
+    },
+    {
+      "upstream_path": "browser/view/view.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/view/view.fix",
+      "kind": "support-module",
+      "bytes": 11806,
+      "sha256": "56223e48e48e99820046cbb6470d91f6d6c63f97dfb9ce3cd12da97a8f65ec87"
+    },
+    {
+      "upstream_path": "browser/worker/cache_comm.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/worker/cache_comm.fix",
+      "kind": "support-module",
+      "bytes": 1015,
+      "sha256": "010a0e53dbab3b72747cc028ff368666e92598698a644dc19941ecd1ce45c9c3"
+    },
+    {
+      "upstream_path": "browser/worker/cache_task.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/worker/cache_task.fix",
+      "kind": "support-module",
+      "bytes": 3473,
+      "sha256": "725d1b2357e3b4fc4f77c4e2eead151c4611734734988a317d163b302f39902c"
+    },
+    {
+      "upstream_path": "browser/worker/css.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/worker/css.fix",
+      "kind": "support-module",
+      "bytes": 22153,
+      "sha256": "8989805514ab4f4f7e6d50ea64f235192cf6fad909a747cd8d0704509fd063d8"
+    },
+    {
+      "upstream_path": "browser/worker/fetch_comm.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/worker/fetch_comm.fix",
+      "kind": "support-module",
+      "bytes": 1066,
+      "sha256": "1128428e8914562884d33995ce34029dde37c74866ee013ade6880e7145e3291"
+    },
+    {
+      "upstream_path": "browser/worker/fetch_task.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/worker/fetch_task.fix",
+      "kind": "support-module",
+      "bytes": 6549,
+      "sha256": "0ebcf53d6ef365698cc5561fa68b108a5e913e4c32f076823033e3c57982d9d4"
+    },
+    {
+      "upstream_path": "browser/worker/html.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/worker/html.fix",
+      "kind": "support-module",
+      "bytes": 29822,
+      "sha256": "4efd10de9ce7d6c2fc652b705bff287caf43941a2b82c94be9c4860f7b665075"
+    },
+    {
+      "upstream_path": "browser/worker/init_task.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/worker/init_task.fix",
+      "kind": "support-module",
+      "bytes": 1135,
+      "sha256": "695beb183cd6d4968d96b5bff4126ed9fbd685b6e35686e38590a806a4fb66bd"
+    },
+    {
+      "upstream_path": "browser/worker/result.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/worker/result.fix",
+      "kind": "support-module",
+      "bytes": 1061,
+      "sha256": "bcd6c748df4204165374dd93fbce81bb65b5248247eb58ef9ca0de6cc6eec76d"
+    },
+    {
+      "upstream_path": "browser/worker/worker.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/browser/worker/worker.fix",
+      "kind": "support-module",
+      "bytes": 13452,
+      "sha256": "bfcec69a732fdc455434d092530a05d97cd31ed30c086e18ee34bb4a1868e34a"
+    },
+    {
+      "upstream_path": "classes.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/classes.fix",
+      "kind": "support-module",
+      "bytes": 278978,
+      "sha256": "7dbbec566c8edd097623c693972e3b0c00ab975b0eaf6805d3d1528d8a6704d9"
+    },
+    {
+      "upstream_path": "gateopener/classes.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/classes.fix",
+      "kind": "support-module",
+      "bytes": 278978,
+      "sha256": "7dbbec566c8edd097623c693972e3b0c00ab975b0eaf6805d3d1528d8a6704d9"
+    },
+    {
+      "upstream_path": "gateopener/gateopener/client_task.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/gateopener/client_task.fix",
+      "kind": "support-module",
+      "bytes": 3666,
+      "sha256": "a765c05afa2e61c4b89fb15380e535c7c43e5893dfa208174a60f9e427d36fea"
+    },
+    {
+      "upstream_path": "gateopener/gateopener/handler.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/gateopener/handler.fix",
+      "kind": "support-module",
+      "bytes": 18702,
+      "sha256": "3ae0d3f6b0fb367ff7cedc6a252fef8c3c5dc93a5c3fa02e68776f0bdb16179a"
+    },
+    {
+      "upstream_path": "gateopener/gateopener/handler_types.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/gateopener/handler_types.fix",
+      "kind": "support-module",
+      "bytes": 5716,
+      "sha256": "d15582d7526dcae598e9c8f469a60cc168d9ab43de9e4be43f925b74818689d9"
+    },
+    {
+      "upstream_path": "gateopener/gateopener/image_analyze.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/gateopener/image_analyze.fix",
+      "kind": "support-module",
+      "bytes": 4415,
+      "sha256": "3c12f985d6f3402f7bc3c9b360d4da9682e138b233262f443a148617d0a4e27c"
+    },
+    {
+      "upstream_path": "gateopener/gateopener/main.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/gateopener/main.fix",
+      "kind": "support-module",
+      "bytes": 1833,
+      "sha256": "ce5545068c3c181f8da32e596e9ceb298b571198e1e63337d6c1abbf44ec2f5c"
+    },
+    {
+      "upstream_path": "gateopener/gateopener/mouse_task.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/gateopener/mouse_task.fix",
+      "kind": "support-module",
+      "bytes": 3141,
+      "sha256": "efd2f8ffeb062591f56176cc97282c65433adb46b423370efb4fa96fd3597f84"
+    },
+    {
+      "upstream_path": "gateopener/image/font.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/image/font.fix",
+      "kind": "support-module",
+      "bytes": 39749,
+      "sha256": "ac67e1ef3078e44db9a4ef2093d6bbdee9f294f1f55de07c84a6f3194c368948"
+    },
+    {
+      "upstream_path": "gateopener/image/image.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/image/image.fix",
+      "kind": "support-module",
+      "bytes": 33858,
+      "sha256": "19dc300309bbdc5957d10c0d931006322edeeb8ee430b8b1740dd8d82b96a87f"
+    },
+    {
+      "upstream_path": "gateopener/image/rect.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/image/rect.fix",
+      "kind": "support-module",
+      "bytes": 4241,
+      "sha256": "6992f1e5b2e4d7959109f8297856b015b3712c0d0bae52716d6934a7df8975f4"
+    },
+    {
+      "upstream_path": "gateopener/image/shaders.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/image/shaders.fix",
+      "kind": "support-module",
+      "bytes": 13867,
+      "sha256": "4b53ce775250c8a472180b27327a0dc633c91d812b18cde6cf901ff000eac81b"
+    },
+    {
+      "upstream_path": "gateopener/image/svg.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/image/svg.fix",
+      "kind": "support-module",
+      "bytes": 21379,
+      "sha256": "501285f5f8a6a7c4d1bf3efd30d47e5837bd04ce8b40123ad24114b351a6186c"
+    },
+    {
+      "upstream_path": "gateopener/io/async.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/io/async.fix",
+      "kind": "support-module",
+      "bytes": 1575,
+      "sha256": "740d4b26e980f529f071624be01cf9708419d555fcd046a5b160b082e95baec0"
+    },
+    {
+      "upstream_path": "gateopener/io/crypto/sha256.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/io/crypto/sha256.fix",
+      "kind": "support-module",
+      "bytes": 5903,
+      "sha256": "3eecf65f350cbe9907fdf5b119f68f1982c1521c6b1f8dd5266bdb7c282a0f67"
+    },
+    {
+      "upstream_path": "gateopener/io/file.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/io/file.fix",
+      "kind": "support-module",
+      "bytes": 13967,
+      "sha256": "5a3b5810ff396ff945349e70011c4723ab3447ea50e2f7ca2f2af809c7b24d6b"
+    },
+    {
+      "upstream_path": "gateopener/io/process.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/io/process.fix",
+      "kind": "support-module",
+      "bytes": 5713,
+      "sha256": "eb3d69a9825e76f4be1eabd2a9d0dd0e1af52aab07d95948aa91ba757d10007c"
+    },
+    {
+      "upstream_path": "gateopener/io/stream.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/io/stream.fix",
+      "kind": "support-module",
+      "bytes": 40691,
+      "sha256": "97ad9e03a4afc4de0f60fcefb53978f366f8791bdb30c690278ea6f92ee068f3"
+    },
+    {
+      "upstream_path": "gateopener/io/tcp.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/io/tcp.fix",
+      "kind": "support-module",
+      "bytes": 4436,
+      "sha256": "ee66c7463e1a2bb4cbb796c35bc9fa4d4628c5aef90e5a4a80c14fdf241c8f3b"
+    },
+    {
+      "upstream_path": "gateopener/io/time.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/io/time.fix",
+      "kind": "support-module",
+      "bytes": 1420,
+      "sha256": "f14cf128427d18bee0856ec0354d159012a3222e5b45a48ecfde1cde2737f953"
+    },
+    {
+      "upstream_path": "gateopener/io/websocket.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/io/websocket.fix",
+      "kind": "support-module",
+      "bytes": 10413,
+      "sha256": "6f59657f2930ac15d41643b88546efffc4eb7885e7b33e4e20722fe188207cb3"
+    },
+    {
+      "upstream_path": "gateopener/macros.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/macros.fix",
+      "kind": "support-module",
+      "bytes": 26101,
+      "sha256": "db40034dcc331994b77f3129ffb3e63916a5a30af7e718afa9e63d903b913012"
+    },
+    {
+      "upstream_path": "gateopener/object.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/object.fix",
+      "kind": "support-module",
+      "bytes": 5098,
+      "sha256": "d8eadb412395dfb9231f55c3c85a3e11cf43e431ef1d58d45d20a5dc7c521d83"
+    },
+    {
+      "upstream_path": "gateopener/optional.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/optional.fix",
+      "kind": "support-module",
+      "bytes": 5383,
+      "sha256": "611bf360180e66680fb2f6d87559d96de0de321c0188a58016335135c501c84f"
+    },
+    {
+      "upstream_path": "gateopener/string_switch.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/string_switch.fix",
+      "kind": "support-module",
+      "bytes": 11553,
+      "sha256": "0121a8e1da770950ba426304b8bcb839819fff84a8896ba911464755d0a070ca"
+    },
+    {
+      "upstream_path": "gateopener/task/atomic.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/task/atomic.fix",
+      "kind": "support-module",
+      "bytes": 1783,
+      "sha256": "a37097e6b803a5cd80c478da7ad56aab6edb3ac5697216ec7b6bee719380d51a"
+    },
+    {
+      "upstream_path": "gateopener/task/barrier.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/task/barrier.fix",
+      "kind": "support-module",
+      "bytes": 1123,
+      "sha256": "2fe268a82ad0e51b21f4bd62e9a8d589b5fb2a6ef81d54467ab942b96e3a96a5"
+    },
+    {
+      "upstream_path": "gateopener/task/channel.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/task/channel.fix",
+      "kind": "support-module",
+      "bytes": 9662,
+      "sha256": "1eb217332be00c574eed8afbaedb8a8f3e17b4841bd0010baff5287b9ff93368"
+    },
+    {
+      "upstream_path": "gateopener/task/global.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/task/global.fix",
+      "kind": "support-module",
+      "bytes": 1193,
+      "sha256": "15cc5c3156fd573bae0b2bc8486aa30c52dcdd7ba1cfa1556350696cea2dd48e"
+    },
+    {
+      "upstream_path": "gateopener/task/heap.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/task/heap.fix",
+      "kind": "support-module",
+      "bytes": 7180,
+      "sha256": "88096f805520501acf0cb0fc2f5cbc4eca5367984daec86cc709e341ed5ef66b"
+    },
+    {
+      "upstream_path": "gateopener/task/lock.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/task/lock.fix",
+      "kind": "support-module",
+      "bytes": 1639,
+      "sha256": "fe47c4fcccdc6407cbd72ea6ea97782ed54536a681ee448ffbd69bae3fa17ba4"
+    },
+    {
+      "upstream_path": "gateopener/task/task.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/task/task.fix",
+      "kind": "support-module",
+      "bytes": 3420,
+      "sha256": "d682a15b2c6fa261a30fa43c86083359c08d7294ac694828e026b3aec0bd0554"
+    },
+    {
+      "upstream_path": "gateopener/util/base64.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/util/base64.fix",
+      "kind": "support-module",
+      "bytes": 5669,
+      "sha256": "3455899a2ffd5916cbce04b9887308c5ffa263568a5b08f39c19760c7b0ea365"
+    },
+    {
+      "upstream_path": "gateopener/util/double.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/util/double.fix",
+      "kind": "support-module",
+      "bytes": 32148,
+      "sha256": "74468267112ebaaf48b484c6451c54c1655817632b27d0f757f7e6d5f70afe97"
+    },
+    {
+      "upstream_path": "gateopener/util/json.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/util/json.fix",
+      "kind": "support-module",
+      "bytes": 24830,
+      "sha256": "134ba5669f1a3fc5680c605816a3d43bbf57d3c0c4db211f3eb73171714b476a"
+    },
+    {
+      "upstream_path": "gateopener/util/long.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/util/long.fix",
+      "kind": "support-module",
+      "bytes": 18575,
+      "sha256": "fa5f8f29eb7118d107352941f60af64e13cbf901533265a7474c51410771d234"
+    },
+    {
+      "upstream_path": "gateopener/util/random.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/util/random.fix",
+      "kind": "support-module",
+      "bytes": 1613,
+      "sha256": "e236dbc1e24d4559acedeb2a0acc43fffbe80b9d0fb8f1f5b962f0c84848097c"
+    },
+    {
+      "upstream_path": "gateopener/util/string.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gateopener/util/string.fix",
+      "kind": "support-module",
+      "bytes": 25245,
+      "sha256": "f7e277558f4bd2007cde8c91f7f5e3287d65b64037b96214c016267675670842"
+    },
+    {
+      "upstream_path": "gui/code_editor/font.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/code_editor/font.fix",
+      "kind": "support-module",
+      "bytes": 9797,
+      "sha256": "c5e76963b2f589268f0ddbc1ffaee266d355a64e01b45e0fb164e8114c26120e"
+    },
+    {
+      "upstream_path": "gui/code_editor/popup.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/code_editor/popup.fix",
+      "kind": "support-module",
+      "bytes": 2862,
+      "sha256": "89274dbcaeb13199feb7bae5f86db218dabc92267253c5037aff2f6a3faaffef"
+    },
+    {
+      "upstream_path": "gui/code_editor/storage.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/code_editor/storage.fix",
+      "kind": "support-module",
+      "bytes": 19824,
+      "sha256": "a6019fbd26d40ffddaab492b26d69e146db161244393d530dfb1cbc5dfee4c57"
+    },
+    {
+      "upstream_path": "gui/code_editor/syntax.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/code_editor/syntax.fix",
+      "kind": "support-module",
+      "bytes": 4038,
+      "sha256": "ccd462efe9740efa486dd027f6877d334e31de52728cd9f88f370f8c4c7cd43f"
+    },
+    {
+      "upstream_path": "gui/code_editor/syntax/fixscript.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/code_editor/syntax/fixscript.fix",
+      "kind": "support-module",
+      "bytes": 30945,
+      "sha256": "6baae259f87ac72705828fbd7936b7e6c5aae93f3b32afb833ec47faf48fc0ee"
+    },
+    {
+      "upstream_path": "gui/code_editor/view.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/code_editor/view.fix",
+      "kind": "support-module",
+      "bytes": 51075,
+      "sha256": "4cdbb2b8ab4aa45b063edd6bd4881e21e64dc5e19c3c364894ca0c6f95396ad6"
+    },
+    {
+      "upstream_path": "gui/event.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/event.fix",
+      "kind": "support-module",
+      "bytes": 18540,
+      "sha256": "57bde5446046440cf9856287483a56b0e865ebbb2f9a89b27e07160057e56a1f"
+    },
+    {
+      "upstream_path": "gui/font.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/font.fix",
+      "kind": "support-module",
+      "bytes": 2622,
+      "sha256": "10cee0615ae97a6dc6c6f05e87793ef8644679395883824f8b98505c5c4cd756"
+    },
+    {
+      "upstream_path": "gui/layout.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/layout.fix",
+      "kind": "support-module",
+      "bytes": 23630,
+      "sha256": "e7891c49ace0b2b7b134708861be1d7f645412e3d864f8454595311e08954edf"
+    },
+    {
+      "upstream_path": "gui/native/cocoa.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/native/cocoa.fix",
+      "kind": "support-module",
+      "bytes": 4164,
+      "sha256": "e319e0e52600028c0efdd7de51fd1d877ce801371bd919d5655831e883dea95f"
+    },
+    {
+      "upstream_path": "gui/native/common.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/native/common.fix",
+      "kind": "support-module",
+      "bytes": 1996,
+      "sha256": "8184d424168adf874765d4b550c74b1508c4f0721d3b5d425249d59e6ca0f581"
+    },
+    {
+      "upstream_path": "gui/native/gtk.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/native/gtk.fix",
+      "kind": "support-module",
+      "bytes": 1568,
+      "sha256": "add5c4f1c9a8b08bede9a64295fafaba04e0ede6f43967b0eafd689a45cf2d1a"
+    },
+    {
+      "upstream_path": "gui/native/haiku.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/native/haiku.fix",
+      "kind": "support-module",
+      "bytes": 1263,
+      "sha256": "052fcfe80a9b36268b4109e092e492b8712f60cf35da890ec625e8178d91da82"
+    },
+    {
+      "upstream_path": "gui/native/virtual.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/native/virtual.fix",
+      "kind": "support-module",
+      "bytes": 3817,
+      "sha256": "e8901313985d9098857aa23b67a7595a0bbaff4871ead90c1413966a8d22b9ee"
+    },
+    {
+      "upstream_path": "gui/native/web.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/native/web.fix",
+      "kind": "support-module",
+      "bytes": 14245,
+      "sha256": "83f368048acb15ac8b515537a31b967cc262ecb7f646784301577590b0563941"
+    },
+    {
+      "upstream_path": "gui/native/windows.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/native/windows.fix",
+      "kind": "support-module",
+      "bytes": 7998,
+      "sha256": "fa85522f0644ee772fdbad868a4e5da42bc29ebface8e5cf87a27bc79a73e8d9"
+    },
+    {
+      "upstream_path": "gui/pure/button.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/pure/button.fix",
+      "kind": "support-module",
+      "bytes": 7268,
+      "sha256": "75e3452dbdd67140eceb792366a0d12880490a3a443ed524cc4541fbbb67218b"
+    },
+    {
+      "upstream_path": "gui/pure/common.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/pure/common.fix",
+      "kind": "support-module",
+      "bytes": 5403,
+      "sha256": "496543019d84b0321d95896a72d75864c96032c8cea2e49696092b699ea8858f"
+    },
+    {
+      "upstream_path": "gui/pure/divider.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/pure/divider.fix",
+      "kind": "support-module",
+      "bytes": 1813,
+      "sha256": "d9f4c4e4e4e0b4a1acdf07bc69e6b50844c35feff596ba4d8437b987b21fbe72"
+    },
+    {
+      "upstream_path": "gui/pure/list.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/pure/list.fix",
+      "kind": "support-module",
+      "bytes": 2771,
+      "sha256": "b4fb16f8408d9bdef17b6b4f81e7b3a019999acd84de85fd2e37f346b9e428e6"
+    },
+    {
+      "upstream_path": "gui/pure/panel.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/pure/panel.fix",
+      "kind": "support-module",
+      "bytes": 1605,
+      "sha256": "1d8c7f102ea5d1218663b5863ee89c6dcb688df4e9a3e2336b54105205d0c8c1"
+    },
+    {
+      "upstream_path": "gui/pure/scrollbar.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/pure/scrollbar.fix",
+      "kind": "support-module",
+      "bytes": 16481,
+      "sha256": "606d709973abc1e80e56e8efa96a80f88652a2bb1401fd9abea49e4ff1af9fa8"
+    },
+    {
+      "upstream_path": "gui/pure/scrollview.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/pure/scrollview.fix",
+      "kind": "support-module",
+      "bytes": 3016,
+      "sha256": "2a3f9b45a1d652441d05d93f68046bd39fc445bbfdb9967e6ee57b0ee35d018b"
+    },
+    {
+      "upstream_path": "gui/pure/table.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/pure/table.fix",
+      "kind": "support-module",
+      "bytes": 1340,
+      "sha256": "9862fc13b8f8a17a1376a4eb265b59d5663f916467e88efc8db4aea7db69c7d2"
+    },
+    {
+      "upstream_path": "gui/pure/text_field.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/pure/text_field.fix",
+      "kind": "support-module",
+      "bytes": 6379,
+      "sha256": "72dc14a6d06e871fd52dcc899f3da762da67ec7afd18623072c1ac67ca6ece72"
+    },
+    {
+      "upstream_path": "gui/subview.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/subview.fix",
+      "kind": "support-module",
+      "bytes": 24706,
+      "sha256": "ab338c0704fee3d2c29d71f4232abb208b1de351f38cd0e35f149eb45067faea"
+    },
+    {
+      "upstream_path": "gui/subview/button.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/subview/button.fix",
+      "kind": "support-module",
+      "bytes": 4888,
+      "sha256": "e282cb202fa6e542a7790f022b1a7a4363c6509fb5b69fabbf8d8f6aa52e2ae6"
+    },
+    {
+      "upstream_path": "gui/subview/divider.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/subview/divider.fix",
+      "kind": "support-module",
+      "bytes": 5132,
+      "sha256": "a5be95da48aac8da9a3851fa3a9d1e9c61143f1699dd7b4d4cc07f20db5c5d1c"
+    },
+    {
+      "upstream_path": "gui/subview/label.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/subview/label.fix",
+      "kind": "support-module",
+      "bytes": 1461,
+      "sha256": "6f31ef063c424297ff43e92203b21bd0580f050d982e61e012759702556843d8"
+    },
+    {
+      "upstream_path": "gui/subview/list.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/subview/list.fix",
+      "kind": "support-module",
+      "bytes": 11102,
+      "sha256": "c802d0fbe0c2e1f97c03df672b4fa23d9424d6cc903c8449f93dc70306529007"
+    },
+    {
+      "upstream_path": "gui/subview/scrollbar.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/subview/scrollbar.fix",
+      "kind": "support-module",
+      "bytes": 11132,
+      "sha256": "639ad2671ca69247815fd790f771888d01e5e34e6f49a1a435dfd902a258f16d"
+    },
+    {
+      "upstream_path": "gui/subview/scrollview.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/subview/scrollview.fix",
+      "kind": "support-module",
+      "bytes": 10690,
+      "sha256": "79b343e3e14bcd06c872fc46b62724576ebcfbe17a3e284bd95ccc933462e60e"
+    },
+    {
+      "upstream_path": "gui/subview/table.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/subview/table.fix",
+      "kind": "support-module",
+      "bytes": 10651,
+      "sha256": "ee908118a141a3aaec6286dc8458093a9267b085394483073fd3f8960f2c6d3e"
+    },
+    {
+      "upstream_path": "gui/subview/text_field.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/subview/text_field.fix",
+      "kind": "support-module",
+      "bytes": 18985,
+      "sha256": "90cf217caec78634657854ea3bd326093feeaef00a5adca157b0c35643a6a4c4"
+    },
+    {
+      "upstream_path": "gui/view.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/view.fix",
+      "kind": "support-module",
+      "bytes": 19427,
+      "sha256": "0cbae5f77d06ededcfda522e9f68f50694f35a100c85910246b0b16a374f56b4"
+    },
+    {
+      "upstream_path": "gui/virtual/handler.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/virtual/handler.fix",
+      "kind": "support-module",
+      "bytes": 11508,
+      "sha256": "ff8e8880bd7eed3ea5975f1fc15cfd2714358c1cf1eedf75719017d689ef9d7d"
+    },
+    {
+      "upstream_path": "gui/virtual/keyboard.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/virtual/keyboard.fix",
+      "kind": "support-module",
+      "bytes": 22499,
+      "sha256": "c910af2304ac085c9d3647b3c510380d49dda049143a839f4c14f623736aa283"
+    },
+    {
+      "upstream_path": "gui/worker.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/gui/worker.fix",
+      "kind": "support-module",
+      "bytes": 1526,
+      "sha256": "64d00d1654d701c3d759715bc66aea116f399dfc74c781182db6cb7518505367"
+    },
+    {
+      "upstream_path": "image/font.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/image/font.fix",
+      "kind": "support-module",
+      "bytes": 39749,
+      "sha256": "ac67e1ef3078e44db9a4ef2093d6bbdee9f294f1f55de07c84a6f3194c368948"
+    },
+    {
+      "upstream_path": "image/image.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/image/image.fix",
+      "kind": "support-module",
+      "bytes": 33858,
+      "sha256": "19dc300309bbdc5957d10c0d931006322edeeb8ee430b8b1740dd8d82b96a87f"
+    },
+    {
+      "upstream_path": "image/rect.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/image/rect.fix",
+      "kind": "support-module",
+      "bytes": 4241,
+      "sha256": "6992f1e5b2e4d7959109f8297856b015b3712c0d0bae52716d6934a7df8975f4"
+    },
+    {
+      "upstream_path": "image/shaders.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/image/shaders.fix",
+      "kind": "support-module",
+      "bytes": 13867,
+      "sha256": "4b53ce775250c8a472180b27327a0dc633c91d812b18cde6cf901ff000eac81b"
+    },
+    {
+      "upstream_path": "image/svg.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/image/svg.fix",
+      "kind": "support-module",
+      "bytes": 21379,
+      "sha256": "501285f5f8a6a7c4d1bf3efd30d47e5837bd04ce8b40123ad24114b351a6186c"
+    },
+    {
+      "upstream_path": "io/async.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/async.fix",
+      "kind": "support-module",
+      "bytes": 1575,
+      "sha256": "740d4b26e980f529f071624be01cf9708419d555fcd046a5b160b082e95baec0"
+    },
+    {
+      "upstream_path": "io/charset/charset.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/charset/charset.fix",
+      "kind": "support-module",
+      "bytes": 5032,
+      "sha256": "0c485a985c8006f455aec8f380f42808ff6f75ed56cfb8eae30176dbf09aaaf0"
+    },
+    {
+      "upstream_path": "io/checksum.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/checksum.fix",
+      "kind": "support-module",
+      "bytes": 1244,
+      "sha256": "447182082bf6c87673c86b732fb0e94416ffe100a3034cb3a10364ddb5cf5189"
+    },
+    {
+      "upstream_path": "io/crypto/aes.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/crypto/aes.fix",
+      "kind": "support-module",
+      "bytes": 13341,
+      "sha256": "e11964d7067eb58903830205ec379e76c3a92ffe730a417396771bed728db81d"
+    },
+    {
+      "upstream_path": "io/crypto/dh.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/crypto/dh.fix",
+      "kind": "support-module",
+      "bytes": 1760,
+      "sha256": "7eb09706c3290fb9f1049e51fefb7733fbca5acce4b22bddaa61f07d43f65137"
+    },
+    {
+      "upstream_path": "io/crypto/ecdsa.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/crypto/ecdsa.fix",
+      "kind": "support-module",
+      "bytes": 10579,
+      "sha256": "7500762e25ea51d0a44f85a6445a5549378eb7b6fe06d24cdd2c0ca8bae6827d"
+    },
+    {
+      "upstream_path": "io/crypto/hmac.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/crypto/hmac.fix",
+      "kind": "support-module",
+      "bytes": 2983,
+      "sha256": "7d0319f4062f9917c6a66dad334c66346ddcb966fe285a08b7c32aeb36b6f279"
+    },
+    {
+      "upstream_path": "io/crypto/md5.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/crypto/md5.fix",
+      "kind": "support-module",
+      "bytes": 4442,
+      "sha256": "17d0f3cfc96eaec836c42a273ea6ed09f342bd74e12b273c417007f9346c794d"
+    },
+    {
+      "upstream_path": "io/crypto/rsa.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/crypto/rsa.fix",
+      "kind": "support-module",
+      "bytes": 3616,
+      "sha256": "8176bad123ba775306cb2fd1da4ae88094730d3f9936eb86ef2c07cd33dbef85"
+    },
+    {
+      "upstream_path": "io/crypto/sha1.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/crypto/sha1.fix",
+      "kind": "support-module",
+      "bytes": 4670,
+      "sha256": "690be98709d27086d34c0b0e2360a29f0df9c8e7d580da4c50c744549227d3f9"
+    },
+    {
+      "upstream_path": "io/crypto/sha256.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/crypto/sha256.fix",
+      "kind": "support-module",
+      "bytes": 5903,
+      "sha256": "3eecf65f350cbe9907fdf5b119f68f1982c1521c6b1f8dd5266bdb7c282a0f67"
+    },
+    {
+      "upstream_path": "io/crypto/sha512.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/crypto/sha512.fix",
+      "kind": "support-module",
+      "bytes": 8180,
+      "sha256": "c2c3fc186da4f58096a5ccf170ec46c312c553644a699d8b3078e15802db7f5f"
+    },
+    {
+      "upstream_path": "io/file.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/file.fix",
+      "kind": "support-module",
+      "bytes": 13967,
+      "sha256": "5a3b5810ff396ff945349e70011c4723ab3447ea50e2f7ca2f2af809c7b24d6b"
+    },
+    {
+      "upstream_path": "io/gzip.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/gzip.fix",
+      "kind": "support-module",
+      "bytes": 5695,
+      "sha256": "51758bb0d7bceed38772d92401c4dce35e77dbde2ff327b2d1160b4dbd36622a"
+    },
+    {
+      "upstream_path": "io/http/date.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/http/date.fix",
+      "kind": "support-module",
+      "bytes": 8099,
+      "sha256": "e3219705b85a36c83cae0f1639b3b1016cb47c094baeebfb410f03bca611e12c"
+    },
+    {
+      "upstream_path": "io/http/debug_cache.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/http/debug_cache.fix",
+      "kind": "support-module",
+      "bytes": 3440,
+      "sha256": "cbfa77eebb54d17e01408755f5eb39788f002fd8c50d352b1299f569ea0a0459"
+    },
+    {
+      "upstream_path": "io/http/http.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/http/http.fix",
+      "kind": "support-module",
+      "bytes": 15854,
+      "sha256": "7bc7d6ab0362b33a4ace8655177b898b7fa16101d15ddc4a6006be3a04412836"
+    },
+    {
+      "upstream_path": "io/http/path.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/http/path.fix",
+      "kind": "support-module",
+      "bytes": 6263,
+      "sha256": "b4072417295cfc7e6fef2fbeba777b59649610efc2adf89c63bae0157d3a893f"
+    },
+    {
+      "upstream_path": "io/http/percent.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/http/percent.fix",
+      "kind": "support-module",
+      "bytes": 3482,
+      "sha256": "57e999e88ea9eacce045ce4b8c0d7c1c89158260f211f2c561beed0c462a97d8"
+    },
+    {
+      "upstream_path": "io/http/request.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/http/request.fix",
+      "kind": "support-module",
+      "bytes": 2424,
+      "sha256": "74cf114cb8e9c3eb49359b4ab6d226acf68bffacb8f0d61cd443d52795c0e452"
+    },
+    {
+      "upstream_path": "io/http/url.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/http/url.fix",
+      "kind": "support-module",
+      "bytes": 10898,
+      "sha256": "7e23ccb549a4adf0e1c8d2e5bf0ade8121e189024f40a6126c2ac0eec3e536da"
+    },
+    {
+      "upstream_path": "io/http/util.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/http/util.fix",
+      "kind": "support-module",
+      "bytes": 6445,
+      "sha256": "67468326fae0b35da59745f87c7f9781698375a70cfa61a90e698e760985fad9"
+    },
+    {
+      "upstream_path": "io/stream.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/stream.fix",
+      "kind": "support-module",
+      "bytes": 40691,
+      "sha256": "97ad9e03a4afc4de0f60fcefb53978f366f8791bdb30c690278ea6f92ee068f3"
+    },
+    {
+      "upstream_path": "io/tcp.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/tcp.fix",
+      "kind": "support-module",
+      "bytes": 4436,
+      "sha256": "ee66c7463e1a2bb4cbb796c35bc9fa4d4628c5aef90e5a4a80c14fdf241c8f3b"
+    },
+    {
+      "upstream_path": "io/time.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/time.fix",
+      "kind": "support-module",
+      "bytes": 1420,
+      "sha256": "f14cf128427d18bee0856ec0354d159012a3222e5b45a48ecfde1cde2737f953"
+    },
+    {
+      "upstream_path": "io/tls/cert.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/tls/cert.fix",
+      "kind": "support-module",
+      "bytes": 26256,
+      "sha256": "41cdc254e72de1d9b178ca0aacb5a9c823609a702724f92ef3f9debdbabae54f"
+    },
+    {
+      "upstream_path": "io/tls/handshake.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/tls/handshake.fix",
+      "kind": "support-module",
+      "bytes": 17363,
+      "sha256": "9cf11b500f1460a0196eb7244bf0b403a353ff3187d3460e3d907f92150f253d"
+    },
+    {
+      "upstream_path": "io/tls/prf.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/tls/prf.fix",
+      "kind": "support-module",
+      "bytes": 2727,
+      "sha256": "5eea6afee96a6b8dc09b6baa7ab72ba9490ffbb41e8604502d16cabe20aee02e"
+    },
+    {
+      "upstream_path": "io/tls/record.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/tls/record.fix",
+      "kind": "support-module",
+      "bytes": 11281,
+      "sha256": "1708f1a56a7f5d2223a761e929dc3e99bb172c43166766a8fc38f2a4001d8df4"
+    },
+    {
+      "upstream_path": "io/tls/root_certs.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/tls/root_certs.fix",
+      "kind": "support-module",
+      "bytes": 3086,
+      "sha256": "b3ab5f08a9dcf8dcdc13e6674e8cbaaadc35274683378dc9856b97985e4fe4a4"
+    },
+    {
+      "upstream_path": "io/tls/tls.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/tls/tls.fix",
+      "kind": "support-module",
+      "bytes": 26606,
+      "sha256": "b3b1b3bfee0c74cb4b86f8dbdb2442d522a49669fb95df570996dc0137302300"
+    },
+    {
+      "upstream_path": "io/tls/util.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/io/tls/util.fix",
+      "kind": "support-module",
+      "bytes": 2629,
+      "sha256": "d1c8ae0592e98f65885e6ee2168b291bf2b3bd868db35118cf7ca2fb1746b17c"
+    },
+    {
+      "upstream_path": "macros.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/macros.fix",
+      "kind": "support-module",
+      "bytes": 26101,
+      "sha256": "db40034dcc331994b77f3129ffb3e63916a5a30af7e718afa9e63d903b913012"
+    },
+    {
+      "upstream_path": "math/bigint.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/math/bigint.fix",
+      "kind": "support-module",
+      "bytes": 24235,
+      "sha256": "413b3608f8fd43d7017e32619dc35c9b74cfc9db8dfa018355d0a45ad681a422"
+    },
+    {
+      "upstream_path": "math/unsigned.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/math/unsigned.fix",
+      "kind": "support-module",
+      "bytes": 2014,
+      "sha256": "68dfe2b86c9baef64dc0dc3fdc8f3b7d42e6b60a6035b1017aa55408a4fd7536"
+    },
+    {
+      "upstream_path": "object.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/object.fix",
+      "kind": "support-module",
+      "bytes": 5098,
+      "sha256": "d8eadb412395dfb9231f55c3c85a3e11cf43e431ef1d58d45d20a5dc7c521d83"
+    },
+    {
+      "upstream_path": "optional.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/optional.fix",
+      "kind": "support-module",
+      "bytes": 5383,
+      "sha256": "611bf360180e66680fb2f6d87559d96de0de321c0188a58016335135c501c84f"
+    },
+    {
+      "upstream_path": "proxy/css/whitelist.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/proxy/css/whitelist.fix",
+      "kind": "support-module",
+      "bytes": 10325,
+      "sha256": "9498d33f3c998bcc69d5393549348913435b7c6d1821b4989bd462b9267b20fe"
+    },
+    {
+      "upstream_path": "proxy/handler.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/proxy/handler.fix",
+      "kind": "support-module",
+      "bytes": 3218,
+      "sha256": "0a84a09b1378b5226e72415bae7ebd2dffd37a95ad191ac1b921fffd8c46e398"
+    },
+    {
+      "upstream_path": "proxy/handler_error.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/proxy/handler_error.fix",
+      "kind": "support-module",
+      "bytes": 1499,
+      "sha256": "c680d7e435f05cbfb50a2784c5aecd9b4ebf0b1d83f90dad68801e2c44185cd7"
+    },
+    {
+      "upstream_path": "proxy/handler_outside.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/proxy/handler_outside.fix",
+      "kind": "support-module",
+      "bytes": 2518,
+      "sha256": "509051697a4b34a8366d6f8a8753876e835f87aadffd8b81d0592d2a5191535a"
+    },
+    {
+      "upstream_path": "proxy/handler_proxy.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/proxy/handler_proxy.fix",
+      "kind": "support-module",
+      "bytes": 19552,
+      "sha256": "46aacf384fd76e656f93c005a29f5b26a3288e094193757f8279fecbe986e431"
+    },
+    {
+      "upstream_path": "proxy/html/whitelist.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/proxy/html/whitelist.fix",
+      "kind": "support-module",
+      "bytes": 25938,
+      "sha256": "3a5f6c3795697ba2c8106b0c86745e9caa2830ee21489508b4abf1ac24c8ecc6"
+    },
+    {
+      "upstream_path": "proxy/main.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/proxy/main.fix",
+      "kind": "support-module",
+      "bytes": 2522,
+      "sha256": "0a7abb2f3d9f6cbce9c2bbc08164b00c0ccbcb907ca329e0f0721130b645a776"
+    },
+    {
+      "upstream_path": "proxy/session.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/proxy/session.fix",
+      "kind": "support-module",
+      "bytes": 4158,
+      "sha256": "89317af7a7bfe9c6d155126f10ec0419b9a46fd759463b3188d8069da8993aa1"
+    },
+    {
+      "upstream_path": "proxy/util.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/proxy/util.fix",
+      "kind": "support-module",
+      "bytes": 1309,
+      "sha256": "e7f3a58b19821394df2f0f1344c6bc9f5a31edfcf615fb19b7db1d78e5368c21"
+    },
+    {
+      "upstream_path": "res/DejaVuSans.ttf.gz",
+      "destination": "assets/upstream/fixbrowser-0.4/res/DejaVuSans.ttf.gz",
+      "kind": "support-resource",
+      "bytes": 378962,
+      "sha256": "306679c6c6ce4091f8980dfb45a1d3e4f46a8added7c3e29d9cd7fe8488201e3"
+    },
+    {
+      "upstream_path": "res/hpunbg1.png",
+      "destination": "assets/upstream/fixbrowser-0.4/res/hpunbg1.png",
+      "kind": "support-resource",
+      "bytes": 148759,
+      "sha256": "aa1771ba7e988f7f8d597b1ea4200c456c67fcfb07f8574328772b9fd365b479"
+    },
+    {
+      "upstream_path": "res_proxy/main.tpl",
+      "destination": "assets/upstream/fixbrowser-0.4/res_proxy/main.tpl",
+      "kind": "support-resource",
+      "bytes": 1054,
+      "sha256": "563f0380a1076cc40364ae44a90add12d88b5adc2a10fed08856601113e55cc0"
+    },
+    {
+      "upstream_path": "res_proxy/outside_link.tpl",
+      "destination": "assets/upstream/fixbrowser-0.4/res_proxy/outside_link.tpl",
+      "kind": "support-resource",
+      "bytes": 450,
+      "sha256": "a50678d4eb82a8f1c1b4b0e99258a39e8b904a5ff90a49ea08463ffced8d11f2"
+    },
+    {
+      "upstream_path": "res_proxy/polyfill_iframe.js",
+      "destination": "assets/upstream/fixbrowser-0.4/res_proxy/polyfill_iframe.js",
+      "kind": "support-resource",
+      "bytes": 1294,
+      "sha256": "c1318b172c9714550d5b8a46de730e961f451f6dff216ba05ffac5744af3fb9e"
+    },
+    {
+      "upstream_path": "res_proxy/tls_error.tpl",
+      "destination": "assets/upstream/fixbrowser-0.4/res_proxy/tls_error.tpl",
+      "kind": "support-resource",
+      "bytes": 2455,
+      "sha256": "2d991048aba7423b1c087a21ea0297aaabeb2b022936dd269e857a1ab0eba4a2"
+    },
+    {
+      "upstream_path": "string_switch.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/string_switch.fix",
+      "kind": "support-module",
+      "bytes": 11553,
+      "sha256": "0121a8e1da770950ba426304b8bcb839819fff84a8896ba911464755d0a070ca"
+    },
+    {
+      "upstream_path": "task/atomic.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/task/atomic.fix",
+      "kind": "support-module",
+      "bytes": 1783,
+      "sha256": "a37097e6b803a5cd80c478da7ad56aab6edb3ac5697216ec7b6bee719380d51a"
+    },
+    {
+      "upstream_path": "task/barrier.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/task/barrier.fix",
+      "kind": "support-module",
+      "bytes": 1123,
+      "sha256": "2fe268a82ad0e51b21f4bd62e9a8d589b5fb2a6ef81d54467ab942b96e3a96a5"
+    },
+    {
+      "upstream_path": "task/channel.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/task/channel.fix",
+      "kind": "support-module",
+      "bytes": 9662,
+      "sha256": "1eb217332be00c574eed8afbaedb8a8f3e17b4841bd0010baff5287b9ff93368"
+    },
+    {
+      "upstream_path": "task/global.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/task/global.fix",
+      "kind": "support-module",
+      "bytes": 1193,
+      "sha256": "15cc5c3156fd573bae0b2bc8486aa30c52dcdd7ba1cfa1556350696cea2dd48e"
+    },
+    {
+      "upstream_path": "task/heap.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/task/heap.fix",
+      "kind": "support-module",
+      "bytes": 7180,
+      "sha256": "88096f805520501acf0cb0fc2f5cbc4eca5367984daec86cc709e341ed5ef66b"
+    },
+    {
+      "upstream_path": "task/lock.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/task/lock.fix",
+      "kind": "support-module",
+      "bytes": 1639,
+      "sha256": "fe47c4fcccdc6407cbd72ea6ea97782ed54536a681ee448ffbd69bae3fa17ba4"
+    },
+    {
+      "upstream_path": "task/task.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/task/task.fix",
+      "kind": "support-module",
+      "bytes": 3420,
+      "sha256": "d682a15b2c6fa261a30fa43c86083359c08d7294ac694828e026b3aec0bd0554"
+    },
+    {
+      "upstream_path": "tests/html/html_test.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/tests/html/html_test.fix",
+      "kind": "support-module",
+      "bytes": 1068,
+      "sha256": "8c1459ed955d62974dcefe0157294a41f32ab9cff36be0067c08a7135fb979bd"
+    },
+    {
+      "upstream_path": "tests/html/tree_construction.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/tests/html/tree_construction.fix",
+      "kind": "support-module",
+      "bytes": 4971,
+      "sha256": "6bb67e739379f36462cb40bdd20c6d7604dd55a71723e6b2686a00d82abe3757"
+    },
+    {
+      "upstream_path": "unpack.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/unpack.fix",
+      "kind": "support-module",
+      "bytes": 11026,
+      "sha256": "2ac9ce8149e14440fe5c3c4e236ab0c228b2ff28d55dac4beb253923d26c8a1d"
+    },
+    {
+      "upstream_path": "util/array.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/array.fix",
+      "kind": "support-module",
+      "bytes": 1934,
+      "sha256": "53e651bc30bf2689710ce1e9be05a7e338e13a317eab0cffedd9db13ab2ba6d4"
+    },
+    {
+      "upstream_path": "util/base64.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/base64.fix",
+      "kind": "support-module",
+      "bytes": 4095,
+      "sha256": "561ff9caf91734c411e397774a918510c27a655274e52bea89dd251724b019dd"
+    },
+    {
+      "upstream_path": "util/date.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/date.fix",
+      "kind": "support-module",
+      "bytes": 8184,
+      "sha256": "beec2c10a78e9efb373233536caf300d31f57ebfa978a74fda190e0278574dfb"
+    },
+    {
+      "upstream_path": "util/double.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/double.fix",
+      "kind": "support-module",
+      "bytes": 32148,
+      "sha256": "74468267112ebaaf48b484c6451c54c1655817632b27d0f757f7e6d5f70afe97"
+    },
+    {
+      "upstream_path": "util/html.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/html.fix",
+      "kind": "support-module",
+      "bytes": 1489,
+      "sha256": "b77dc8bb2907d9b5267060134b685fffa40e780da022430f4abd27cdca479a68"
+    },
+    {
+      "upstream_path": "util/json.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/json.fix",
+      "kind": "support-module",
+      "bytes": 24830,
+      "sha256": "134ba5669f1a3fc5680c605816a3d43bbf57d3c0c4db211f3eb73171714b476a"
+    },
+    {
+      "upstream_path": "util/long.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/long.fix",
+      "kind": "support-module",
+      "bytes": 18575,
+      "sha256": "fa5f8f29eb7118d107352941f60af64e13cbf901533265a7474c51410771d234"
+    },
+    {
+      "upstream_path": "util/memory_cache.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/memory_cache.fix",
+      "kind": "support-module",
+      "bytes": 1408,
+      "sha256": "9c639c5060ca315b76933f19c94d7057fe40f7e7fdd9056e21abca61916ba391"
+    },
+    {
+      "upstream_path": "util/prefix_tree.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/prefix_tree.fix",
+      "kind": "support-module",
+      "bytes": 1375,
+      "sha256": "d84d80222cff84ea395440250851a58ffd6f6474e31ab9404fc226930fadf90e"
+    },
+    {
+      "upstream_path": "util/string.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/string.fix",
+      "kind": "support-module",
+      "bytes": 25245,
+      "sha256": "f7e277558f4bd2007cde8c91f7f5e3287d65b64037b96214c016267675670842"
+    },
+    {
+      "upstream_path": "util/template.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/template.fix",
+      "kind": "support-module",
+      "bytes": 10511,
+      "sha256": "2f24179a5fdb1d095e5ec507a569787cd7d4355bc5a11cfacb4de0df0250c430"
+    },
+    {
+      "upstream_path": "util/time_literals.fix",
+      "destination": "assets/upstream/fixbrowser-0.4/util/time_literals.fix",
+      "kind": "support-module",
+      "bytes": 8109,
+      "sha256": "3804924dd62119925c0bb3096f975a64672d62a831c5cbc621a7cfe48d1a13c0"
+    }
+  ]
+}

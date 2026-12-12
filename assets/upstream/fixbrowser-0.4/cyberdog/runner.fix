@@ -1,0 +1,275 @@
+/*
+ * CyberDog adapter for the unmodified FixBrowser/FixProxy 0.4 script host.
+ * The interpreter, class preprocessor, dispatch, DOM and host functions are
+ * upstream implementations. This module only transports request state through
+ * JSON to and from CyberDog's Rust browsing pipeline.
+ */
+
+import "browser/script/script";
+import "browser/script/request";
+import "browser/script/handle_types";
+import "browser/script/element_funcs";
+import "browser/script/request_funcs";
+import "browser/script/http_funcs";
+import "browser/script/url_funcs";
+import "browser/script/util_funcs";
+import "browser/html/html";
+import "browser/html/element";
+import "io/http/url";
+import "io/charset/charset";
+import "util/json";
+import "util/string";
+
+function @message(e)
+{
+    for (var depth=0; depth<16; depth++) {
+        if (is_string(e)) return e;
+        if (!is_array(e) || length(e) == 0) return "FixScript handler failed";
+        e = e[0];
+    }
+    return "FixScript handler failed";
+}
+
+function @canonical_header(name)
+{
+    var s = {""};
+    var first = true;
+    for (var i=0; i<length(name); i++) {
+        var c = name[i];
+        if (first && c >= 'a' && c <= 'z') { c = c-'a'+'A'; }
+        else if (!first && c >= 'A' && c <= 'Z') { c = c-'A'+'a'; }
+        s[] = c;
+        first = c == '-';
+    }
+    return s;
+}
+
+function @headers(input)
+{
+    var result = {};
+    if (is_hash(input)) {
+        for (var i=0; i<length(input); i++) {
+            var (name, values) = hash_entry(input, i);
+            if (is_string(values)) values = [values];
+            result{canonical_header(name)} = values;
+        }
+    }
+    else if (is_array(input)) {
+        for (var i=0; i<length(input); i++) {
+            var pair = input[i];
+            var name = canonical_header(pair[0]);
+            var values = hash_get(result, name, null);
+            if (!values) { values = []; result{name} = values; }
+            values[] = pair[1];
+        }
+    }
+    return result;
+}
+
+function @make_request(input)
+{
+    var req = request_create(url_create(input{"url"}));
+    req->REQ_headers = headers(hash_get(input, "headers", null));
+    return req;
+}
+
+function @state(req, errors)
+{
+    var send_headers = [];
+    if (req->REQ_send_headers) {
+        var flat = req->REQ_send_headers;
+        for (var i=0; i<length(flat); i+=2) {
+            send_headers[] = [flat[i], flat[i+1]];
+        }
+    }
+    var same_domains = [];
+    if (req->REQ_same_domains) {
+        var pairs = req->REQ_same_domains;
+        for (var i=0; i<length(pairs); i+=2) same_domains[] = pairs[i];
+    }
+    var same_domain_urls = [];
+    if (req->REQ_same_domain_urls) same_domain_urls = hash_keys(req->REQ_same_domain_urls);
+    var output = {
+        "headers": send_headers,
+        "same_domains": same_domains,
+        "same_domain_urls": same_domain_urls,
+        "errors": errors
+    };
+    if (req->REQ_redirect) output{"redirect"} = req->REQ_redirect;
+    if (req->REQ_content_replacement_data) {
+        var bytes = req->REQ_content_replacement_data;
+        output{"replacement_bytes"} = bytes;
+        var (text, decode_error) = string_from_utf8(bytes);
+        if (!decode_error) output{"replacement"} = text;
+        if (req->REQ_content_replacement_type) output{"content_type"} = req->REQ_content_replacement_type;
+    }
+    return output;
+}
+
+function @is_network(req)
+{
+    var scheme = request_get_scheme(req);
+    return scheme == "http" || scheme == "https";
+}
+
+// The upstream serializer targets FixBrowser's own processed document format
+// and escapes ordinary text without looking at its parent. HTML sent back to
+// Servo must retain literal text inside HTML raw-text elements: entities are
+// not decoded by the browser inside CSS, JavaScript, or these legacy elements.
+// Keep RCDATA elements (title and textarea) and normal text escaped as usual.
+function @serialize_document(document)
+{
+    var stack = [document];
+    while (length(stack) > 0) {
+        var elem = stack[length(stack)-1];
+        array_set_length(stack, length(stack)-1);
+        var type = element_get_type(elem);
+        var raw = type == "style" || type == "script" || type == "xmp" ||
+            type == "iframe" || type == "noembed" || type == "noframes" ||
+            type == "plaintext";
+        for (var child = element_get_first_child(elem); child; child = element_get_next(child)) {
+            if (raw && element_is_type(child, "#text")) element_set_text_noescape(child);
+            stack[] = child;
+        }
+    }
+    return element_to_html(document);
+}
+
+function request(source)
+{
+    var input = json_parse_string(source);
+    var req = make_request(input);
+    var errors = [];
+    if (is_network(req)) {
+        var (value, e) = script_run_handle_request(req);
+        if (e) errors[] = message(e);
+    }
+    var output = state(req, errors);
+    script_collect_heap();
+    return json_to_string(output);
+}
+
+function document(source)
+{
+    var input = json_parse_string(source);
+    var req = make_request(input);
+    var html = input{"html"};
+    var document = html_parse(string_to_utf8(html), charset_get("UTF-8"));
+    var errors = [];
+    if (is_network(req)) {
+        var (value, e) = script_run_adjust_document(req, document);
+        if (e) errors[] = message(e);
+    }
+    document = request_get_document_replacement(req, document);
+    var output = state(req, errors);
+    output{"html"} = serialize_document(document);
+    script_collect_heap();
+    return json_to_string(output);
+}
+
+function redirect(source)
+{
+    var input = json_parse_string(source);
+    var req = make_request(input);
+    var errors = [];
+    if (is_network(req)) {
+        var (value, e) = script_run_handle_redirect(req, input{"new_url"});
+        if (e) errors[] = message(e);
+    }
+    var output = state(req, errors);
+    script_collect_heap();
+    return json_to_string(output);
+}
+
+function @test_heap()
+{
+    var heap = script_create_heap();
+    register_element_funcs(heap);
+    register_request_funcs(heap);
+    register_http_funcs(heap);
+    register_url_funcs(heap);
+    register_util_funcs(heap);
+    return heap;
+}
+
+// The caller supplies every module in the imported bundle. Looking for an
+// empty function name forces upstream compilation without executing a handler.
+function check(source)
+{
+    var input = json_parse_string(source);
+    var modules = input{"modules"};
+    var heap = test_heap();
+    var checked = [];
+    var errors = [];
+    // The upstream optional loader treats an absent module as an absent function.
+    // Check a required exported symbol so a wrong mount cannot report success.
+    var (dispatch_present, dispatch_error) = script_has_function(heap, "dispatch", "dispatch_adjust_document#2");
+    if (dispatch_error) { errors[] = {"module": "dispatch", "message": message(dispatch_error)}; }
+    else if (!dispatch_present) { errors[] = {"module": "dispatch", "message": "required upstream dispatcher is missing"}; }
+    for (var i=0; i<length(modules); i++) {
+        var name = modules[i];
+        // An absent optional module and an existing module with no matching
+        // function both produce false. Verify this exact source exists through
+        // the same profile/bundle resolver before counting its compilation.
+        var (source_text, source_error) = script_run(heap, "util/common", "resource_get_string#1", [{name, ".fix"}]);
+        if (source_error) {
+            errors[] = {"module": name, "message": message(source_error)};
+            continue;
+        }
+        var (present, e) = script_has_function(heap, name, "");
+        if (e) { errors[] = {"module": name, "message": message(e)}; }
+        else { checked[] = name; }
+    }
+    script_collect_heap(heap);
+    return json_to_string({"checked": checked, "errors": errors});
+}
+
+// Explicit fixture entrypoint for shared community conformance tests. It uses
+// the same upstream host registrations and handles as automatic dispatch.
+function execute(source)
+{
+    var input = json_parse_string(source);
+    var heap = test_heap();
+    var req = make_request(input);
+    var phase = hash_get(input, "hook", hash_get(input, "phase", "document"));
+    var name = input{"module"};
+    var function_name;
+    var args = [request_to_handle(req)];
+    var document;
+    if (phase == "request" || phase == "handle_request" || phase == "handle_request#1") {
+        req->REQ_allowed_actions = REQUEST_ACTION_REDIRECT | REQUEST_ACTION_SET_HEADERS | REQUEST_ACTION_CONTENT_REPLACE;
+        function_name = "handle_request#1";
+    }
+    else if (phase == "redirect" || phase == "handle_redirect" || phase == "handle_redirect#2") {
+        req->REQ_allowed_actions = REQUEST_ACTION_REDIRECT | REQUEST_ACTION_CONTENT_REPLACE;
+        function_name = "handle_redirect#2";
+        args[] = input{"new_url"};
+    }
+    else {
+        req->REQ_allowed_actions = REQUEST_ACTION_REDIRECT | REQUEST_ACTION_DOCUMENT_REPLACE;
+        function_name = "adjust_document#2";
+        document = html_parse(string_to_utf8(hash_get(input, "html", "")), charset_get("UTF-8"));
+        args[] = script_create_handle(HANDLE_TYPE_ELEMENT, document);
+    }
+    var errors = [];
+    var (present, compile_error) = script_has_function(heap, name, function_name);
+    if (compile_error) { errors[] = message(compile_error); }
+    else if (!present) { errors[] = {"missing entrypoint ", name, ":", function_name}; }
+    else {
+        var (value, e) = script_run(heap, name, function_name, args);
+        if (e) errors[] = message(e);
+    }
+    req->REQ_allowed_actions = 0;
+    var output = state(req, errors);
+    if (document) {
+        document = request_get_document_replacement(req, document);
+        output{"html"} = serialize_document(document);
+    }
+    script_collect_heap(heap);
+    return json_to_string(output);
+}
+
+function test(source)
+{
+    return execute(source);
+}

@@ -32,6 +32,8 @@ pub struct DomHost {
     slots: Vec<NodeId>,
     pub redirect: Option<Url>,
     pub replacement: Option<String>,
+    pub replacement_type: Option<String>,
+    response_headers: Vec<(String, String)>,
     pub headers: Vec<(String, String)>,
     pub same_domains: Vec<String>,
     pub touched: bool,
@@ -55,6 +57,8 @@ impl DomHost {
             slots: Vec::new(),
             redirect: None,
             replacement: None,
+            replacement_type: None,
+            response_headers: Vec::new(),
             headers: Vec::new(),
             same_domains: Vec::new(),
             touched: false,
@@ -70,7 +74,104 @@ impl DomHost {
     }
 
     pub fn serialize(&self) -> String {
-        self.html.html()
+        // Match Html::parse_document's scripting flag. scraper's html() uses
+        // scripting_enabled=false, which escapes raw noscript markup before
+        // the upstream parser can recover the page's fallback pictures.
+        let mut bytes = Vec::new();
+        html5ever::serialize(
+            &mut bytes,
+            &self.html,
+            html5ever::serialize::SerializeOpts {
+                scripting_enabled: true,
+                traversal_scope: html5ever::serialize::TraversalScope::IncludeNode,
+                ..Default::default()
+            },
+        )
+        .expect("serializing a DOM into memory");
+        String::from_utf8(bytes).expect("HTML serialization produces UTF-8")
+    }
+
+    pub(crate) fn policy(&self) -> &Policy {
+        &self.policy
+    }
+    pub(crate) fn stop_flag(&self) -> &Arc<AtomicBool> {
+        &self.stop
+    }
+    pub(crate) fn allows_upstream_network(&self) -> bool {
+        self.loader.allows_upstream_network()
+    }
+    pub(crate) fn response_headers(&self) -> &[(String, String)] {
+        &self.response_headers
+    }
+    pub(crate) fn set_response_headers(&mut self, headers: &[(String, String)]) {
+        self.response_headers = headers.to_vec();
+    }
+
+    pub(crate) fn apply_upstream_state(&mut self, state: &serde_json::Value) -> Result<(), String> {
+        if let Some(html) = state["html"].as_str() {
+            if html.len() > crate::net::NAV_LIMIT {
+                return Err("rewritten document exceeds the size limit".into());
+            }
+            if html != self.serialize() {
+                self.html = Html::parse_document(html);
+                self.slots.clear();
+                self.touched = true;
+            }
+        }
+        if let Some(redirect) = state["redirect"].as_str() {
+            self.set_redirect(redirect)
+                .map_err(|error| error.to_string())?;
+        }
+        let replacement = state["replacement"]
+            .as_str()
+            .map(str::to_owned)
+            .or_else(|| {
+                let bytes: Option<Vec<u8>> = state["replacement_bytes"]
+                    .as_array()?
+                    .iter()
+                    .map(|value| value.as_u64().and_then(|n| u8::try_from(n).ok()))
+                    .collect();
+                bytes.map(|bytes| {
+                    crate::net::decode_body(
+                        &bytes,
+                        state["content_type"]
+                            .as_str()
+                            .unwrap_or("text/html; charset=UTF-8"),
+                    )
+                })
+            });
+        if let Some(replacement) = replacement {
+            if replacement.len() > crate::net::NAV_LIMIT {
+                return Err("script replacement exceeds the size limit".into());
+            }
+            self.replacement = Some(replacement);
+            self.replacement_type = state["content_type"].as_str().map(str::to_owned);
+            self.actions |= ACTION_CONTENT_REPLACE;
+            self.touched = true;
+        }
+        for pair in state["headers"].as_array().into_iter().flatten() {
+            let Some(name) = pair[0].as_str() else {
+                return Err("invalid header name".into());
+            };
+            let Some(value) = pair[1].as_str() else {
+                return Err("invalid header value".into());
+            };
+            self.headers
+                .retain(|(existing, _)| !existing.eq_ignore_ascii_case(name));
+            self.headers.push((name.to_owned(), value.to_owned()));
+            self.actions |= ACTION_SET_HEADERS;
+        }
+        for domain in state["same_domains"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(serde_json::Value::as_str)
+        {
+            if !self.same_domains.iter().any(|existing| existing == domain) {
+                self.same_domains.push(domain.to_owned());
+            }
+        }
+        Ok(())
     }
 
     pub fn document_title(&self) -> String {
@@ -373,7 +474,7 @@ impl DomHost {
         };
         let fetched = self
             .loader
-            .load(&request)
+            .load_with_policy(&request, &self.policy)
             .map_err(|err: Error| err.to_string())?;
         if !fetched.textual {
             return Err("http_get response is not text".into());

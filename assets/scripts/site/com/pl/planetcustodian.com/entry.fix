@@ -1,0 +1,19 @@
+use "classes";
+
+import "util/common";
+import "util/string";
+
+function adjust_document(request: Request, document: Element)
+{
+	if (request.get_domain() == "www.planetcustodian.com") {
+		rewrite_links(document, rewrite#3, null);
+	}
+}
+
+function @rewrite(elem: Element, value: String, data): String
+{
+	if (value.starts_with("http://www.planetcustodian.com/")) {
+		value = value.substring(5);
+	}
+	return value;
+}

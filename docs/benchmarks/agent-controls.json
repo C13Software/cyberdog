@@ -1,0 +1,87 @@
+{
+  "scope": "Local HTTP form fixture; optimized Apple Silicon release; two screenshots per mode, not a website-wide benchmark",
+  "runs": {
+    "headless": {
+      "binary": "target/release/cyberdog",
+      "binary_sha256": "13d40865456ce5dddfba20466f6cff42cbff6c8555fbbc4539d03c8de73246f2",
+      "checks": [
+        "live snapshot and screenshot {'width': 2334, 'height': 1376, 'device_pixel_ratio': 2, 'scroll_x': 0, 'scroll_y': 0, 'document_width': 1167, 'document_height': 2085, 'image_width': 2334, 'image_height': 1376}",
+        "native typing in renderer mode",
+        "text, temporal, numeric, select, checkbox, radio, contenteditable",
+        "disabled, readonly, hidden, disabled option, submit guard, stale snapshot",
+        "focus and native Tab key",
+        "native file attachment without submission",
+        "agent cursor, scrolling, find",
+        "JS-enabled custom click, shadow DOM, same-origin frame, screenshot-coordinate navigation; zero submissions"
+      ],
+      "timings_ms": {
+        "/observe?screenshot=true": {
+          "count": 2,
+          "median": 90.73,
+          "max": 101.55
+        },
+        "/forms/fill": {
+          "count": 1,
+          "median": 766.66,
+          "max": 766.66
+        },
+        "/observe": {
+          "count": 50,
+          "median": 33.43,
+          "max": 50.53
+        },
+        "/actions": {
+          "count": 36,
+          "median": 33.02,
+          "max": 84.06
+        },
+        "/javascript": {
+          "count": 1,
+          "median": 1.08,
+          "max": 1.08
+        }
+      }
+    },
+    "visible": {
+      "binary": "target/bundle-agent/CyberDog.app/Contents/MacOS/cyberdog",
+      "binary_sha256": "89d74bab57476dbe196fd7fffb257d9cf0590042b28fb07363e0493ce0ecfbbb",
+      "checks": [
+        "live snapshot and screenshot {'width': 2334, 'height': 1376, 'device_pixel_ratio': 2, 'scroll_x': 0, 'scroll_y': 0, 'document_width': 1167, 'document_height': 2085, 'image_width': 2334, 'image_height': 1376}",
+        "native typing in renderer mode",
+        "text, temporal, numeric, select, checkbox, radio, contenteditable",
+        "disabled, readonly, hidden, disabled option, submit guard, stale snapshot",
+        "focus and native Tab key",
+        "native file attachment without submission",
+        "agent cursor, scrolling, find",
+        "JS-enabled custom click, shadow DOM, same-origin frame, screenshot-coordinate navigation; zero submissions"
+      ],
+      "timings_ms": {
+        "/observe?screenshot=true": {
+          "count": 2,
+          "median": 104.36,
+          "max": 126.62
+        },
+        "/forms/fill": {
+          "count": 1,
+          "median": 732.34,
+          "max": 732.34
+        },
+        "/observe": {
+          "count": 50,
+          "median": 33.31,
+          "max": 81.52
+        },
+        "/actions": {
+          "count": 36,
+          "median": 32.99,
+          "max": 100.17
+        },
+        "/javascript": {
+          "count": 1,
+          "median": 1.02,
+          "max": 1.02
+        }
+      }
+    }
+  }
+}

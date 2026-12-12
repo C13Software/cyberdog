@@ -1,0 +1,8 @@
+{
+  "frames": 240,
+  "document_payload_bytes": 3711886,
+  "median_ms": 8.964791,
+  "p95_ms": 9.194792,
+  "max_ms": 9.346791999999999,
+  "scope": "egui browser chrome CPU time; excludes Servo rendering and compositor"
+}

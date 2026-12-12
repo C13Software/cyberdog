@@ -1,0 +1,9 @@
+use "classes";
+
+import "util/common";
+
+function is_same_domain(src: String, dest: String): Boolean
+{
+	if (domain_ends_with(dest, "fsdn.com")) return true;
+	return false;
+}

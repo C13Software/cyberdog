@@ -11,6 +11,7 @@ crate-type = ["rlib"]
 
 [dependencies]
 fixscript = { path = "../fixscript" }
+cyberdog-upstream-runtime = { path = "../upstream-runtime" }
 cyberdog-blocklist = { path = "../blocklist" }
 serde.workspace = true
 serde_json.workspace = true
