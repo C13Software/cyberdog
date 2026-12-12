@@ -71,15 +71,18 @@ and `vendor/servo-net` together after reviewing and testing them.
   CMake, Rustup and Python 3.12+.
   Run from an x64 developer command prompt so `VCToolsRedistDir` identifies
   Microsoft's redistributable runtime files. The ZIP includes those DLLs.
+  Run `python tools/bootstrap_windows.py` before building to install Servo's
+  checksum-pinned MozTools 4.0 bundle under `target/dependencies`.
 - **Linux x64:** Ubuntu 24.04, Rustup, Python 3.12+, Clang, CMake, pkg-config,
   and the fontconfig, FreeType, EGL/OpenGL, X11, xkbcommon, Wayland, GTK 3,
   libxdo, OpenSSL and udev development packages listed in the workflow.
   The portable archive uses system libraries; it is not an AppImage or a
   statically linked build for every distribution.
 
-Servo's first build is large and can take substantial time. SpiderMonkey uses
-its upstream prebuilt library when available; a source fallback may need
-additional upstream build dependencies.
+Servo's first build is large and can take substantial time. The current feature
+configuration builds SpiderMonkey from source, using MozTools on Windows.
+The workflow tests and builds in the release profile to reuse compiled
+dependencies and limit disk usage.
 
 ## Licenses and signing
 

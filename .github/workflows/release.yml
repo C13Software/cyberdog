@@ -127,9 +127,12 @@ jobs:
         with:
           workspaces: cyberdog -> target
           cache-on-failure: true
+      - name: Windows SpiderMonkey tools
+        if: runner.os == 'Windows'
+        run: python tools/bootstrap_windows.py
       - name: Test portable browser core
         run: |
-          cargo test --workspace --no-default-features --locked
+          cargo test --workspace --no-default-features --release --locked
           python -m unittest discover -s tools -p 'test_cyberdog_mcp.py'
       - name: Build desktop browser
         run: cargo build --release --locked -p cyberdog

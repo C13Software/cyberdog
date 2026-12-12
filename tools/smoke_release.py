@@ -41,16 +41,24 @@ def check_archive(archive, renderer=False):
 def smoke(binary, renderer=False):
     binary = binary.resolve()
     subprocess.run([str(binary), "--version"], check=True, timeout=30)
+    image_requested = threading.Event()
+    image = (Path(__file__).resolve().parents[1] / "assets/images/linux/hicolor/16x16/apps/robot-dog.png").read_bytes()
     class Fixture(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_):
             pass
 
         def do_GET(self):
-            body = (b"<!doctype html><title>CyberDog release check</title>"
-                    b"<h1>Packaged browser works</h1><script>window.untrusted = true;</script>"
-                    b"<p>Local fixture loaded successfully.</p>")
+            if self.path == "/dog.png":
+                image_requested.set()
+                body, content_type = image, "image/png"
+            else:
+                body = (b"<!doctype html><title>CyberDog release check</title>"
+                        b"<h1>Packaged browser works</h1><script>window.untrusted = true;</script>"
+                        b'<img src="/dog.png" width="64" height="64" alt="CyberDog fixture">'
+                        b"<p>Local fixture loaded successfully.</p>")
+                content_type = "text/html; charset=utf-8"
             self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -114,6 +122,7 @@ def smoke(binary, renderer=False):
                         screenshot = api("/screenshot")
                         assert isinstance(screenshot, bytes) and screenshot.startswith(b"\x89PNG\r\n\x1a\n")
                         assert len(screenshot) > 1024
+                        assert image_requested.is_set(), "Renderer did not request the fixture image"
                         break
                     except (urllib.error.HTTPError, AssertionError):
                         if time.monotonic() > deadline:

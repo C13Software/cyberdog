@@ -1,11 +1,15 @@
 """Regression checks for release pinning, patch preservation and source licenses."""
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import tomllib
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+import zipfile
 
+import bootstrap_windows
 import release_support
 from prepare_release import release_version
 from update_servo import dump_manifest, expand_manifest, patch_redirect, resolve_release
@@ -83,6 +87,27 @@ workspace = true
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_windows_bootstrap_verifies_archive_before_installing(self):
+        for valid in (True, False):
+            with self.subTest(valid=valid), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                archive = root / "tools.zip"
+                with zipfile.ZipFile(archive, "w") as bundle:
+                    bundle.writestr("moztools-4.0/msys2/usr/bin/sh.exe", b"test fixture")
+                digest = hashlib.sha256(archive.read_bytes()).hexdigest() if valid else "0" * 64
+                with patch.object(bootstrap_windows, "ROOT", root), \
+                     patch.object(bootstrap_windows, "URL", archive.as_uri()), \
+                     patch.object(bootstrap_windows, "SHA256", digest), \
+                     patch.object(bootstrap_windows, "sys", SimpleNamespace(platform="win32")), \
+                     patch.dict(bootstrap_windows.os.environ, {"GITHUB_ENV": ""}):
+                    if valid:
+                        bootstrap_windows.main()
+                    else:
+                        with self.assertRaisesRegex(ValueError, "checksum"):
+                            bootstrap_windows.main()
+                installed = root / "target/dependencies/moztools/4.0/msys2/usr/bin/sh.exe"
+                self.assertEqual(installed.is_file(), valid)
+
     def test_version_rejects_mismatches_and_unsafe_names(self):
         self.assertEqual(release_version("v0.1.0-preview.1", "0.1.0"), "0.1.0-preview.1")
         for tag in ("v0.2.0", "0.1.0", "v0.1.0/../../secret", "v0.1.0; echo bad"):
