@@ -11,7 +11,7 @@ import zipfile
 
 import bootstrap_windows
 import release_support
-from prepare_release import release_version
+from prepare_release import build_matrix, release_version
 from update_servo import dump_manifest, expand_manifest, patch_redirect, resolve_release
 
 
@@ -87,6 +87,12 @@ workspace = true
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_partial_platform_checks_cannot_publish(self):
+        self.assertEqual(len(build_matrix("all", publish=True)["include"]), 4)
+        self.assertEqual(build_matrix("windows")["include"][0]["target"], "x86_64-pc-windows-msvc")
+        with self.assertRaises(ValueError):
+            build_matrix("windows", publish=True)
+
     def test_windows_bootstrap_verifies_archive_before_installing(self):
         for valid in (True, False):
             with self.subTest(valid=valid), tempfile.TemporaryDirectory() as temporary:

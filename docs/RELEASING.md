@@ -10,7 +10,9 @@ GitHub-hosted runners. No signing credentials are required for preview builds.
    changing the application version. Commit and push the reviewed source.
 2. In GitHub Actions → Release → Run workflow, enter a matching tag, such as
    `v0.1.0-preview.1`. Leave **publish** off to test the workflow, or enable it to
-   publish after every platform passes. A pushed `v*` tag also builds and publishes.
+   publish after every platform passes. Use **platform** to check an individual
+   OS without publishing; publication requires **all**. A pushed `v*` tag also
+   builds and publishes all platforms.
 3. Review the resulting assets and build logs. A failed platform prevents the
    entire release from publishing. A version containing a suffix is marked as a
    prerelease. Existing public releases are never overwritten.

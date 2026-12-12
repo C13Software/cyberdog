@@ -12,6 +12,19 @@ import tomllib
 
 from release_support import ROOT, checksum
 
+PLATFORMS = {
+    "macos-arm64": {"name": "macOS-arm64", "os": "macos-15", "target": "aarch64-apple-darwin"},
+    "macos-intel": {"name": "macOS-x86_64", "os": "macos-15-intel", "target": "x86_64-apple-darwin"},
+    "windows": {"name": "Windows-x86_64", "os": "windows-2022", "target": "x86_64-pc-windows-msvc"},
+    "linux": {"name": "Linux-x86_64", "os": "ubuntu-24.04", "target": "x86_64-unknown-linux-gnu"},
+}
+
+
+def build_matrix(platform, publish=False):
+    if platform != "all" and publish:
+        raise ValueError("Publishing requires all platforms; use publish=false for a single-platform check")
+    return {"include": list(PLATFORMS.values()) if platform == "all" else [PLATFORMS[platform]]}
+
 
 def release_version(tag, package_version):
     match = re.fullmatch(r"v(\d+\.\d+\.\d+)(-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?", tag)
@@ -25,9 +38,11 @@ def main():
     parser.add_argument("--tag", default=os.environ.get("RELEASE_TAG"), required=not os.environ.get("RELEASE_TAG"))
     parser.add_argument("--output-dir", type=Path, default=ROOT / "target/prepared")
     parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--platform", choices=["all", *PLATFORMS], default=os.environ.get("RELEASE_PLATFORM", "all"))
     args = parser.parse_args()
     package = tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]["package"]
     version = release_version(args.tag, package["version"])
+    matrix = build_matrix(args.platform, os.environ.get("PUBLISH_RELEASE", "false").lower() == "true")
     if args.validate_only:
         print(version)
         return
@@ -56,6 +71,7 @@ def main():
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as output_file:
             output_file.write(f"version={version}\ntag={args.tag}\nservo_tag={servo['tag']}\n")
+            output_file.write("matrix=" + json.dumps(matrix, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
