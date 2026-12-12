@@ -21,6 +21,7 @@ fn files(dir: &Path, out: &mut Vec<PathBuf>) {
 fn main() {
     let manifest = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap());
     let output = PathBuf::from(env::var_os("OUT_DIR").unwrap());
+    let target = env::var("CARGO_CFG_TARGET_OS").unwrap();
     let vendor = manifest.join("vendor");
     println!("cargo:rerun-if-changed=vendor");
     println!("cargo:rerun-if-changed=src");
@@ -93,6 +94,9 @@ fn main() {
         .unwrap();
     assert!(status.success(), "charset generation failed");
     let mut common = cc::Build::new();
+    if target == "windows" {
+        common.include(manifest.join("src/windows"));
+    }
     common
         .include(&vendor)
         .include(&output)
@@ -139,7 +143,6 @@ fn main() {
         .warnings(false)
         .file(vendor.join("script.c"))
         .compile("cyberdog_upstream_scripts");
-    let target = env::var("CARGO_CFG_TARGET_OS").unwrap();
     let mut io = cc::Build::new();
     io.include(&vendor)
         .define("FIXSCRIPT_NO_JIT", None)

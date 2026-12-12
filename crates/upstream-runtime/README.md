@@ -15,8 +15,10 @@ are executed by the upstream runtime rather than reimplemented by Rust.
 The small `src/bridge.c` adapter provides rooted loaders, profile paths,
 string-based host callbacks, captured diagnostics, embedded resources, and heap
 lifetimes. Compile-time symbol substitutions adapt the executable-relative
-loader and nested-heap setup without modifying vendored sources. Native TCP
-operations pass through `src/network_guard.c` for domain approval, cancellation,
+loader and nested-heap setup without modifying vendored sources. Builds on
+Windows also provide a narrow `unistd.h` compatibility header for
+`crypto.c`, whose Windows path uses CryptoAPI instead of POSIX file APIs.
+Native TCP operations pass through `src/network_guard.c` for domain approval, cancellation,
 transfer bounds, and bounded connect/read/write waits. DNS resolution and native
 parser calls remain synchronous boundaries. The VM's own time limit bounds
 FixScript loops, including nested script heaps.

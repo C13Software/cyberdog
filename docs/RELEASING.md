@@ -75,6 +75,9 @@ and `vendor/servo-net` together after reviewing and testing them.
   Microsoft's redistributable runtime files. The ZIP includes those DLLs.
   Run `python tools/bootstrap_windows.py` before building to install Servo's
   checksum-pinned MozTools 4.0 bundle under `target/dependencies`.
+  Set `MOZTOOLS_PATH` to that printed installation path, `PYTHON` and `PYTHON3`
+  to your Python executable, and `LD` to `lld-link`. The GitHub workflow sets
+  these environment variables automatically.
   Enable Git's long-path support (`git config --global core.longpaths true`)
   for Servo's test-tree filenames. Keep `CARGO_HOME` on the same drive as the
   checkout for SpiderMonkey's native build. CI uses a short cache path on that drive.

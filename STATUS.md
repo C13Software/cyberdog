@@ -4,6 +4,23 @@ What is in the tree, what was checked, and what is still open.
 
 ## Checked
 
+The release build now resolves the newest stable Servo tag once, freezes its
+revision and lockfile, and builds the same prepared source on Windows x64,
+Linux x64, macOS Apple Silicon and macOS Intel. The current checked-in engine
+is Servo v0.9.0. Packages include checksums, source metadata, the modified MPL
+networking component, Servo's license, and credits and original notices for
+Martin Dvorak's FixBrowser, FixProxy and FixScript work.
+
+Local validation of the Servo v0.9.0 update passed 181 Rust tests (17 opt-in
+checks ignored), nine MCP adapter/catalog tests and 11 release-tooling tests.
+The Apple Silicon release build and extracted package passed startup, API
+authentication, navigation, image loading, a rendered PNG capture, shutdown
+and temporary-profile cleanup outside the source checkout. The GitHub-hosted
+Apple Silicon build also passed packaging, API and renderer checks. Validation
+of the remaining platforms is in progress. The new preview packages use ad-hoc macOS
+signatures and unsigned Windows executables; the signing and notarization
+records below describe earlier local bundles.
+
 Agent activity is now shared across visible, headless and API-only browser
 processes. Settings → Agent activity (also the API button context menu) provides
 live refresh, pause, session/mode/error filters, search, local timestamps,
