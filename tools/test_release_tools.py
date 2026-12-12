@@ -1,7 +1,10 @@
 """Regression checks for release pinning, patch preservation and source licenses."""
 import json
 import hashlib
+import io
 from pathlib import Path
+import subprocess
+import tarfile
 import tempfile
 import tomllib
 from types import SimpleNamespace
@@ -11,6 +14,7 @@ import zipfile
 
 import bootstrap_windows
 import package_release
+import publish_release
 import release_support
 from prepare_release import build_matrix, release_version
 from publish_release import verify_tag
@@ -89,6 +93,68 @@ workspace = true
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_publishing_checks_assets_and_keeps_failed_uploads_as_drafts(self):
+        for failure in ("checksum", "missing", "upload", None):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as temporary:
+                directory = Path(temporary)
+                version = "0.1.0-preview.1"
+                info = {"tag": f"v{version}", "cyberdog_revision": "a" * 40,
+                        "servo": {"tag": "v0.9.0", "release_url": "https://github.com/servo/servo/releases/tag/v0.9.0",
+                                  "revision": "b" * 40, "rust_toolchain": "1.99.1"}}
+                source = directory / f"CyberDog-{version}-source.tar.gz"
+                with tarfile.open(source, "w:gz") as bundle:
+                    payload = json.dumps(info).encode()
+                    member = tarfile.TarInfo("cyberdog/BUILD-INFO.json")
+                    member.size = len(payload)
+                    bundle.addfile(member, io.BytesIO(payload))
+                archives = [source]
+                for suffix in ("macOS-arm64.zip", "macOS-x86_64.zip", "Windows-x86_64.zip", "Linux-x86_64.tar.gz"):
+                    archive = directory / f"CyberDog-{version}-{suffix}"
+                    archive.write_bytes(b"package fixture")
+                    archives.append(archive)
+                for archive in archives:
+                    release_support.checksum(archive)
+                if failure == "checksum":
+                    archives[-1].write_bytes(b"damaged package")
+                elif failure == "missing":
+                    archives[-1].unlink()
+                calls = []
+
+                def github(*arguments):
+                    calls.append(arguments)
+                    if failure == "upload" and arguments[:2] == ("release", "upload"):
+                        raise subprocess.CalledProcessError(1, "gh release upload")
+                    return "https://github.com/example/browser/releases/tag/v0.1.0-preview.1"
+
+                missing = SimpleNamespace(returncode=1, stderr="Not Found (HTTP 404)")
+                with patch("sys.argv", ["publish_release.py", str(directory)]), \
+                     patch.dict(publish_release.os.environ, {"RELEASE_TAG": info["tag"],
+                                "GITHUB_SHA": info["cyberdog_revision"], "GH_REPO": "example/browser"}), \
+                     patch.object(publish_release, "gh", side_effect=github), \
+                     patch.object(publish_release.subprocess, "run", return_value=missing) as lookup:
+                    if failure in ("checksum", "missing"):
+                        expected = ValueError if failure == "checksum" else FileNotFoundError
+                        with self.assertRaises(expected):
+                            publish_release.main()
+                        lookup.assert_not_called()
+                        self.assertEqual(calls, [])
+                    elif failure == "upload":
+                        with self.assertRaises(subprocess.CalledProcessError):
+                            publish_release.main()
+                        self.assertEqual([call[:2] for call in calls], [("release", "create"), ("release", "upload")])
+                    else:
+                        publish_release.main()
+                        self.assertEqual([call[:2] for call in calls],
+                                         [("release", "create"), ("release", "upload"),
+                                          ("release", "edit"), ("release", "view")])
+                        self.assertIn("--draft=false", calls[2])
+                        self.assertIn("--prerelease=true", calls[2])
+                    if failure not in ("checksum", "missing"):
+                        self.assertIn("--draft", calls[0])
+                        uploaded = calls[1][3:-1]
+                        self.assertEqual(len(uploaded), 10)
+                        self.assertIn("Martin Dvorak", (directory / "release-notes.md").read_text())
+
     def test_windows_archive_has_stable_name_runtime_and_dependency_check(self):
         for dependency in ("KERNEL32.dll", "unbundled.dll"):
             with self.subTest(dependency=dependency), tempfile.TemporaryDirectory() as temporary:

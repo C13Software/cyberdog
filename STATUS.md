@@ -12,7 +12,7 @@ networking component, Servo's license, and credits and original notices for
 Martin Dvorak's FixBrowser, FixProxy and FixScript work.
 
 Local validation of the Servo v0.9.0 update passed 181 Rust tests (17 opt-in
-checks ignored), nine MCP adapter/catalog tests and 11 release-tooling tests.
+checks ignored), nine MCP adapter/catalog tests and 12 release-tooling tests.
 The Apple Silicon release build and extracted package passed startup, API
 authentication, navigation, image loading, a rendered PNG capture, shutdown
 and temporary-profile cleanup outside the source checkout. GitHub-hosted Apple
