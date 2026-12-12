@@ -55,6 +55,8 @@ jobs:
         with:
           python-version: '3.13'
       - name: Validate release version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python tools/prepare_release.py --validate-only
       - name: Check release tooling
         run: python -m unittest discover -s tools -p 'test_release_tools.py' -v

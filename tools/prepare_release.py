@@ -11,6 +11,7 @@ import tarfile
 import tomllib
 
 from release_support import ROOT, checksum
+from publish_release import verify_tag
 
 PLATFORMS = {
     "macos-arm64": {"name": "macOS-arm64", "os": "macos-15", "target": "aarch64-apple-darwin"},
@@ -44,6 +45,8 @@ def main():
     version = release_version(args.tag, package["version"])
     matrix = build_matrix(args.platform, os.environ.get("PUBLISH_RELEASE", "false").lower() == "true")
     if args.validate_only:
+        if os.environ.get("GITHUB_REPOSITORY") and os.environ.get("GH_TOKEN"):
+            verify_tag(os.environ["GITHUB_REPOSITORY"], args.tag, os.environ["GITHUB_SHA"])
         print(version)
         return
     servo = json.loads((ROOT / "SERVO.json").read_text())

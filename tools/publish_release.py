@@ -12,6 +12,22 @@ def gh(*args):
     return subprocess.check_output(["gh", *args], text=True)
 
 
+def verify_tag(repository, tag, revision):
+    reference = subprocess.run(["gh", "api", f"repos/{repository}/git/ref/tags/{tag}"],
+                               text=True, capture_output=True)
+    if reference.returncode:
+        if "HTTP 404" in reference.stderr:
+            return  # A new tag will be created at the recorded application commit.
+        raise RuntimeError(reference.stderr)
+    obj = json.loads(reference.stdout)["object"]
+    for _ in range(8):
+        if obj["type"] != "tag":
+            break
+        obj = json.loads(gh("api", f"repos/{repository}/git/tags/{obj['sha']}"))["object"]
+    if obj["type"] != "commit" or obj["sha"] != revision:
+        raise ValueError("The existing release tag points to different source; choose a new tag or build its exact commit")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -33,6 +49,7 @@ def main():
         info = json.load(source.extractfile("cyberdog/BUILD-INFO.json"))
     if info["tag"] != tag or info["cyberdog_revision"] != os.environ["GITHUB_SHA"]:
         raise ValueError("Prepared source does not match this release run")
+    verify_tag(os.environ["GH_REPO"], tag, info["cyberdog_revision"])
     servo = info["servo"]
     notes = args.directory / "release-notes.md"
     notes.write_text(

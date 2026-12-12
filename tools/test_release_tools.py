@@ -12,6 +12,7 @@ import zipfile
 import bootstrap_windows
 import release_support
 from prepare_release import build_matrix, release_version
+from publish_release import verify_tag
 from update_servo import dump_manifest, expand_manifest, patch_redirect, resolve_release
 
 
@@ -87,6 +88,22 @@ workspace = true
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_existing_tag_must_identify_the_built_source(self):
+        reference = SimpleNamespace(returncode=0, stdout=json.dumps({"object": {"type": "commit", "sha": "a" * 40}}))
+        with patch("publish_release.subprocess.run", return_value=reference):
+            verify_tag("example/browser", "v0.1.0", "a" * 40)
+            with self.assertRaisesRegex(ValueError, "different source"):
+                verify_tag("example/browser", "v0.1.0", "b" * 40)
+
+    def test_new_tag_is_allowed_but_network_errors_are_not_ignored(self):
+        for error, allowed in (("Not Found (HTTP 404)", True), ("Server Error (HTTP 500)", False)):
+            with patch("publish_release.subprocess.run", return_value=SimpleNamespace(returncode=1, stderr=error)):
+                if allowed:
+                    verify_tag("example/browser", "v0.1.0", "a" * 40)
+                else:
+                    with self.assertRaises(RuntimeError):
+                        verify_tag("example/browser", "v0.1.0", "a" * 40)
+
     def test_partial_platform_checks_cannot_publish(self):
         self.assertEqual(len(build_matrix("all", publish=True)["include"]), 4)
         self.assertEqual(build_matrix("windows")["include"][0]["target"], "x86_64-pc-windows-msvc")
