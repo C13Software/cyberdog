@@ -25,9 +25,34 @@ CyberDog is in active development. Apple Silicon macOS is the tested desktop
 platform; Windows and Linux still need platform validation. See
 [project status](STATUS.md) for checked behavior and remaining work.
 
+[Downloads](https://github.com/C13Software/cyberdog/releases) ·
 [MCP setup](docs/MCP.md) · [Agent quickstart](docs/AGENT_QUICKSTART.md) ·
 [API reference](docs/AGENT_API.md) · [Contributing](CONTRIBUTING.md) ·
 [MIT license](LICENSE)
+
+## Built with thanks
+
+Huge thanks to the **[Servo](https://servo.org/) team and contributors** for an
+awesome browser engine. Servo makes CyberDog's page rendering possible and is
+licensed under the [Mozilla Public License 2.0](vendor/servo-net/LICENSE).
+
+Special thanks to **Martin Dvorak (jezek2)**, creator of
+**[FixBrowser and FixProxy](https://www.fixbrowser.org/)** and
+**[FixScript](https://www.fixscript.org/)**. CyberDog uses his original page-fix
+scripts and runtime to make supported websites readable with JavaScript off.
+The imported fixes come from FixBrowser 0.4; the scripts are CC0 unless a file
+states otherwise, and the runtime is Zlib-licensed. His work is the foundation
+of CyberDog's page-cleanup features. [Bundle credits and licenses](assets/scripts/UPSTREAM.md).
+
+## Downloads
+
+The [GitHub release workflow](.github/workflows/release.yml) builds portable
+Windows x64 and Linux x64 archives, plus macOS apps for Apple Silicon and Intel.
+Published packages appear on the [Releases page](https://github.com/C13Software/cyberdog/releases)
+with SHA-256 checksums, license notices, and source. Linux builds target Ubuntu
+24.04 or compatible systems; macOS builds require macOS 13 or later.
+Preview builds are unsigned on Windows and ad-hoc signed, without notarization,
+on macOS. Windows and Linux desktop behavior still needs broader testing.
 
 ## How it works
 
@@ -52,8 +77,9 @@ The name honors the 1996 Apple browser.
 
 ## Build
 
-The current build is tested with Rust 1.99.1. The window embeds Servo at rev
-`5f401f869756b5f73b91201ca6d765c88e2ef3be`, which is built with Rust 1.99.
+The Rust toolchain is pinned in [rust-toolchain.toml](rust-toolchain.toml).
+The window embeds Servo at the exact tag and revision recorded in
+[SERVO.json](SERVO.json). Normal Cargo builds use the checked-in pin and lockfile.
 The first build also needs a C11 compiler, `cmake`, and `pkg-config`. It clones Servo and
 compiles it, so that build is long and large. Later builds are ordinary.
 
@@ -71,6 +97,19 @@ cargo build --release --locked
 cargo test --workspace --locked
 ```
 
+Release preparation pulls the **newest published, non-prerelease Servo tag**,
+refreshes the networking patch and lockfile, and uses that same prepared source
+for every platform. To refresh it locally (Python 3.12+):
+
+```sh
+python3 tools/update_servo.py
+```
+
+The updater records Servo's tag, commit, source archive hash, and Rust toolchain.
+An upstream API or redirect-hook change must pass the build and checks before
+it can ship. See [release instructions](docs/RELEASING.md) for native prerequisites,
+reproducing a release, and publishing packages.
+
 For a smaller agent host with no Servo or desktop dependencies:
 
 ```sh
@@ -85,7 +124,7 @@ when switching back to the desktop.
 The binary is `target/release/cyberdog`. `STATUS.md` records what is
 implemented and what is still open.
 
-On an Apple Silicon Mac, `python3 tools/bundle_macos.py` builds an optimized
+On an Apple Silicon or Intel Mac, `python3 tools/bundle_macos.py` builds an optimized
 release and packages `target/bundle/CyberDog.app` with the macOS icon and a
 shareable ZIP. This build targets macOS 13 or later, strips debug symbols and
 disables debug assertions. The packaging command checks for external dylib
@@ -517,19 +556,24 @@ display-server-free Linux operation has not been validated.
 | `assets` | Bundled scripts, upstream resources, blocklist, and application artwork |
 | `vendor/servo-net` | Patched Servo networking component with its original license |
 | `docs` | Agent setup, API reference, compatibility, and performance notes |
-| `tools` | macOS packaging, notarization, benchmarks, and development checks |
+| `tools` | Cross-platform releases, Servo updates, notarization, benchmarks, and development checks |
 
 ## License
 
 CyberDog's original code is licensed under the [MIT License](LICENSE).
 Bundled third-party code and assets retain their own licenses and notices:
 
-- [FixBrowser / FixProxy runtime](crates/upstream-runtime/vendor/LICENSE.txt)
+- Martin Dvorak's [FixBrowser / FixProxy runtime](crates/upstream-runtime/vendor/LICENSE.txt), Zlib,
   and [supporting resources](assets/upstream/fixbrowser-0.4/LICENSE.txt).
 - [Official FixScript bundle](assets/scripts/UPSTREAM.md), CC0 unless a file
   states otherwise.
-- [Vendored Servo networking component](vendor/servo-net/LICENSE), MPL-2.0.
+- [Servo](https://github.com/servo/servo), MPL-2.0, including the
+  [modified networking component](vendor/servo-net/CYBERDOG-PATCH.md).
 - [Blocklist attribution](assets/blocklist/NOTICE).
 
-The macOS packaging tool includes dependency notices and the modified Servo
-component's source with the app.
+Every release package includes Servo's MPL-2.0 license, its exact upstream source
+URL, dependency notices, and the modified networking component's complete source
+in `Sources/servo-net` (inside `CyberDog.app/Contents/Resources` on macOS).
+That component and CyberDog's changes to it remain available under MPL-2.0.
+Other dependencies retain their own licenses; CyberDog's MIT license applies
+to its original code.

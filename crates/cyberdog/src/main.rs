@@ -9,6 +9,7 @@ use cyberdog_core::{default_profile, Browser};
 #[derive(Parser)]
 #[command(
     name = "cyberdog",
+    version,
     about = "CyberDog, a small browser that fixes pages with FixScript"
 )]
 struct Cli {

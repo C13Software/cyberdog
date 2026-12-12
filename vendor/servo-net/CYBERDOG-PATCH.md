@@ -1,18 +1,13 @@
 # CyberDog networking patch
 
-Source: Servo `5f401f869756b5f73b91201ca6d765c88e2ef3be`, `components/net`.
-Upstream source is MPL-2.0; license headers and upstream tests are retained.
+Source: Servo [v0.9.0](https://github.com/servo/servo/releases/tag/v0.9.0), commit `d3c09dcb1e33f1106af961a2bb2e9db953b1edf8`, `components/net`.
 
-The only Rust change is in `request_interceptor.rs`: populate
-`WebResourceRequest.url` with `request.current_url()` instead of `request.url()`.
-The latter returns the first URL in the redirect chain. Policy checks must see
-the current hop before network access, including for main documents and ads.
+Servo is licensed under MPL-2.0. Its license, source headers, and tests are retained.
 
-Cargo workspace metadata and dependencies are expanded in this crate's manifest;
-dependencies on other Servo components use the same pinned Git revision. The
-crate is excluded from CyberDog's workspace test members. No Cargo cache files
-are modified, and ordinary Cargo builds apply the root manifest's patch.
+CyberDog changes `WebResourceRequest.url` from `request.url()` to
+`request.current_url()` so policy checks see each redirect destination
+before network access. This is the only Rust modification.
 
-CyberDog's native `page_activity` regression covers redirects, subframes and
-cross-domain POST refusal. Remove this vendored patch once the pinned Servo
-revision contains the equivalent fix.
+The component's workspace metadata and dependencies are expanded into its
+manifest. All Servo dependencies use the same exact Git revision.
+Regenerate this directory with `python3 tools/update_servo.py`.

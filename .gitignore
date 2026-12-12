@@ -1,4 +1,5 @@
 /target/
+/BUILD-INFO.json
 **/*.rs.bk
 .DS_Store
 *.pdb

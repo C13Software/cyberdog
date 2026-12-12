@@ -1,0 +1,96 @@
+# Building and publishing CyberDog
+
+The [Release workflow](../.github/workflows/release.yml) runs native builds for
+Windows x64, Linux x64, macOS Apple Silicon and macOS Intel. It uses standard
+GitHub-hosted runners. No signing credentials are required for preview builds.
+
+## Publish a release
+
+1. Set `workspace.package.version` in `Cargo.toml` and update `Cargo.lock` when
+   changing the application version. Commit and push the reviewed source.
+2. In GitHub Actions → Release → Run workflow, enter a matching tag, such as
+   `v0.1.0-preview.1`. Leave **publish** off to test the workflow, or enable it to
+   publish after every platform passes. A pushed `v*` tag also builds and publishes.
+3. Review the resulting assets and build logs. A failed platform prevents the
+   entire release from publishing. A version containing a suffix is marked as a
+   prerelease. Existing public releases are never overwritten.
+
+Each run resolves the newest published, non-prerelease Servo release once.
+`tools/update_servo.py` resolves the tag to an exact commit, refreshes the
+vendored networking component, reapplies CyberDog's redirect policy fix, and
+records Servo's Rust toolchain. A change to that hook stops preparation for
+review. Other upstream API incompatibilities stop compilation or tests.
+
+Preparation updates `Cargo.lock` and creates one source archive shared by all
+four builds. `SERVO.json` records the upstream tag/revision/archive hash;
+`BUILD-INFO.json` adds the CyberDog commit and lockfile hash. These files accompany
+every binary package. The workflow does not commit refreshed pins back to main.
+
+The workflow checks core tests, MCP catalog checks, packaged startup outside
+the checkout, authentication, navigation, cleanup and shutdown. macOS and Linux
+also capture a rendered page; Linux uses Xvfb and Mesa software rendering.
+Windows CI checks the API host; interactive graphics and full desktop behavior
+still require testing on real Windows machines.
+
+## Reproduce a published build
+
+Download the release's **`CyberDog-VERSION-source.tar.gz` asset** and verify its
+SHA-256 file. GitHub's automatic source ZIP/tar links contain the tagged checkout,
+which may have an older Servo pin than the prepared release source. Extract the
+prepared archive, install the prerequisites below, and run:
+
+```sh
+cd cyberdog
+cargo build --release --locked -p cyberdog
+python3 tools/package_release.py --version 0.1.0-preview.1
+```
+
+Use the version in `BUILD-INFO.json`. Rustup installs the recorded Rust version.
+Do not run the Servo updater when reproducing a release. Native compilers,
+system libraries and signing timestamps mean these are source-reproducible
+instructions, not a promise of byte-identical archives.
+
+To refresh a development checkout instead:
+
+```sh
+python3 tools/update_servo.py                 # newest stable release
+python3 tools/update_servo.py --tag v0.9.0   # a particular published release
+cargo test --workspace --locked
+cargo build --release --locked -p cyberdog
+```
+
+Commit the changed manifests, `Cargo.lock`, `rust-toolchain.toml`, `SERVO.json`,
+and `vendor/servo-net` together after reviewing and testing them.
+
+## Native prerequisites
+
+- **macOS 13+:** Xcode command-line tools, Rustup, Python 3.12+, CMake and
+  pkg-config. Build on the processor architecture you intend to distribute.
+- **Windows x64:** Visual Studio 2022 C++ build tools and Windows SDK, LLVM
+  (set `LIBCLANG_PATH` to its `bin` directory and `CC`/`CXX` to `clang-cl`),
+  CMake, Rustup and Python 3.12+.
+  Run from an x64 developer command prompt so `VCToolsRedistDir` identifies
+  Microsoft's redistributable runtime files. The ZIP includes those DLLs.
+- **Linux x64:** Ubuntu 24.04, Rustup, Python 3.12+, Clang, CMake, pkg-config,
+  and the fontconfig, FreeType, EGL/OpenGL, X11, xkbcommon, Wayland, GTK 3,
+  libxdo, OpenSSL and udev development packages listed in the workflow.
+  The portable archive uses system libraries; it is not an AppImage or a
+  statically linked build for every distribution.
+
+Servo's first build is large and can take substantial time. SpiderMonkey uses
+its upstream prebuilt library when available; a source fallback may need
+additional upstream build dependencies.
+
+## Licenses and signing
+
+All packages carry CyberDog's MIT license, Servo's MPL-2.0 license, a dependency
+inventory and notices, credits for Martin Dvorak's FixBrowser/FixProxy scripts
+and runtime, and the complete modified `servo-net` source. The recorded Servo
+revision links to the unchanged upstream source. Third-party code keeps its
+original license.
+
+The current macOS workflow ad-hoc signs and verifies each app. Windows binaries
+are unsigned. These previews may trigger operating-system download warnings.
+For Developer ID signing and notarization, use `tools/bundle_macos.py` and the
+notarization instructions in the [README](../README.md#build). Signing identities
+and credentials must stay outside the repository.

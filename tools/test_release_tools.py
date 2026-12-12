@@ -1,0 +1,104 @@
+"""Regression checks for release pinning, patch preservation and source licenses."""
+import json
+from pathlib import Path
+import tempfile
+import tomllib
+import unittest
+from unittest.mock import patch
+
+import release_support
+from prepare_release import release_version
+from update_servo import dump_manifest, expand_manifest, patch_redirect, resolve_release
+
+
+class ServoUpdateTests(unittest.TestCase):
+    def test_redirect_patch_is_exact_and_refuses_changed_hooks(self):
+        source = "before\n            url: request.url(),\nafter\n"
+        updated, changed = patch_redirect(source)
+        self.assertTrue(changed)
+        self.assertIn("url: request.current_url(),", updated)
+        self.assertEqual(patch_redirect(updated), (updated, False))
+        for invalid in ("url: unknown(),", source + source):
+            with self.assertRaises(ValueError):
+                patch_redirect(invalid)
+
+    def test_annotated_tag_resolves_to_immutable_commit(self):
+        commit = "c" * 40
+        responses = [dict(draft=False, prerelease=False, tag_name="v1.2.3", html_url="release", published_at="now"),
+                     {"object": {"type": "tag", "sha": "a" * 40}},
+                     {"object": {"type": "commit", "sha": commit}}]
+        with patch("update_servo.github_json", side_effect=responses):
+            result = resolve_release()
+        self.assertEqual(result["revision"], commit)
+        self.assertEqual(result["tag"], "v1.2.3")
+
+    def test_prerelease_is_rejected(self):
+        with patch("update_servo.github_json", return_value={"draft": False, "prerelease": True}):
+            with self.assertRaises(ValueError):
+                resolve_release("v2-preview")
+
+    def test_workspace_expansion_preserves_features_aliases_and_targets(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "components/net").mkdir(parents=True)
+            (root / "components/base").mkdir()
+            (root / "Cargo.toml").write_text('''
+[workspace.package]
+version = "1.2.3"
+license = "MPL-2.0"
+[workspace.dependencies]
+base_alias = { path = "components/base", features = ["one"] }
+external = "2"
+''')
+            (root / "components/base/Cargo.toml").write_text('''
+[package]
+name = "servo-base"
+version.workspace = true
+''')
+            (root / "components/net/Cargo.toml").write_text('''
+[package]
+name = "servo-net"
+version.workspace = true
+license.workspace = true
+[dependencies]
+base_alias = { workspace = true, features = ["two", "one"] }
+[target.'cfg(windows)'.dependencies]
+external = { workspace = true, optional = true }
+[dev-dependencies]
+servo-net = { path = "." }
+[lints]
+workspace = true
+''')
+            manifest = expand_manifest(root, "b" * 40)
+            self.assertEqual(manifest["package"]["license"], "MPL-2.0")
+            base = manifest["dependencies"]["base_alias"]
+            self.assertEqual(base["features"], ["one", "two"])
+            self.assertEqual(base["package"], "servo-base")
+            self.assertEqual(base["version"], "=1.2.3")
+            self.assertNotIn("path", base)
+            self.assertEqual(manifest["dev-dependencies"]["servo-net"]["path"], ".")
+            self.assertEqual(manifest["target"]["cfg(windows)"]["dependencies"]["external"],
+                             {"version": "2", "optional": True})
+            self.assertEqual(tomllib.loads(dump_manifest(manifest)), manifest)
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_version_rejects_mismatches_and_unsafe_names(self):
+        self.assertEqual(release_version("v0.1.0-preview.1", "0.1.0"), "0.1.0-preview.1")
+        for tag in ("v0.2.0", "0.1.0", "v0.1.0/../../secret", "v0.1.0; echo bad"):
+            with self.assertRaises(ValueError):
+                release_version(tag, "0.1.0")
+
+    def test_distributions_include_modified_mpl_source_and_credits(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            destination = Path(temporary) / "package"
+            release_support.copy_notices(destination, {"packages": []})
+            self.assertIn("Mozilla Public License", (destination / "ThirdPartyNotices/Servo-MPL-2.0.txt").read_text())
+            self.assertIn("request.current_url()", (destination / "Sources/servo-net/request_interceptor.rs").read_text())
+            self.assertIn("Martin Dvorak", (destination / "ThirdPartyNotices/FixBrowser.txt").read_text())
+            self.assertEqual(json.loads((destination / "SERVO.json").read_text())["revision"],
+                             json.loads((release_support.ROOT / "SERVO.json").read_text())["revision"])
+
+
+if __name__ == "__main__":
+    unittest.main()

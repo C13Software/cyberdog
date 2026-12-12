@@ -29,8 +29,8 @@ scraper = { version = "0.29", default-features = false, optional = true }
 rustls = { version = "0.23", default-features = false, features = ["std", "aws_lc_rs", "tls12"], optional = true }
 # Pinned so the embed API matches the window code. `bundled` ships Servo's
 # resources. Multiprocess is left off: a content process would re-exec this binary.
-servo = { git = "https://github.com/servo/servo", rev = "5f401f869756b5f73b91201ca6d765c88e2ef3be", default-features = false, features = ["bundled"], optional = true }
-servo-base = { git = "https://github.com/servo/servo", rev = "5f401f869756b5f73b91201ca6d765c88e2ef3be", optional = true }
+servo = { git = "https://github.com/servo/servo", rev = "d3c09dcb1e33f1106af961a2bb2e9db953b1edf8", default-features = false, features = ["bundled", "harfrust"], optional = true }
+servo-base = { git = "https://github.com/servo/servo", rev = "d3c09dcb1e33f1106af961a2bb2e9db953b1edf8", optional = true }
 url = { workspace = true }
 winit = { version = "0.30.13", optional = true }
 

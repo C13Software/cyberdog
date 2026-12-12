@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Build an Apple Silicon release app and a ZIP suitable for private testing."""
+"""Build a native macOS release app and a distributable ZIP."""
 import argparse
-import hashlib
-import json
 import os
 from pathlib import Path
 import platform
@@ -10,6 +8,7 @@ import plistlib
 import shutil
 import subprocess
 import sys
+from release_support import cargo_metadata, checksum, copy_notices
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,24 +25,24 @@ def main():
                         help="Developer ID Application identity name or SHA-1; otherwise ad-hoc sign")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "target/bundle",
                         help="Destination for the app and ZIP (default: target/bundle)")
+    parser.add_argument("--release-version", help="Archive version, including any preview suffix")
     args = parser.parse_args()
-    if sys.platform != "darwin" or platform.machine() != "arm64":
-        parser.error("Run this packaging command on an Apple Silicon Mac")
+    if sys.platform != "darwin" or platform.machine() not in ("arm64", "x86_64"):
+        parser.error("Run this packaging command on an Apple Silicon or Intel Mac")
     if not args.skip_build:
         env = dict(os.environ, MACOSX_DEPLOYMENT_TARGET="13.0")
         run("cargo", "build", "-p", "cyberdog", "--release", "--locked", env=env)
     binary = ROOT / "target/release/cyberdog"
     arch = run("lipo", "-archs", str(binary), capture_output=True, text=True).stdout.strip()
-    if arch != "arm64":
-        raise RuntimeError(f"Expected arm64 executable, found {arch}")
+    if arch != platform.machine():
+        raise RuntimeError(f"Expected {platform.machine()} executable, found {arch}")
     linked = run("otool", "-L", str(binary), capture_output=True, text=True).stdout
     for line in linked.splitlines()[1:]:
         dependency = line.strip().split(" (", 1)[0]
         if not dependency.startswith(("/usr/lib/", "/System/Library/")):
             raise RuntimeError(f"Non-system dependency must be bundled first: {dependency}")
-    metadata = json.loads(run("cargo", "metadata", "--locked", "--offline",
-                              "--filter-platform", "aarch64-apple-darwin",
-                              "--format-version", "1", capture_output=True, text=True).stdout)
+    target = ("aarch64" if arch == "arm64" else "x86_64") + "-apple-darwin"
+    metadata = cargo_metadata(target)
     package = next(p for p in metadata["packages"] if p["name"] == "cyberdog")
     version = package["version"]
     output = args.output_dir.resolve()
@@ -70,49 +69,16 @@ def main():
         "CFBundleShortVersionString": version,
         "CFBundleVersion": version,
         "LSMinimumSystemVersion": "13.0",
-        "LSArchitecturePriority": ["arm64"],
+        "LSArchitecturePriority": [arch],
         "NSHighResolutionCapable": True,
         "NSSupportsAutomaticGraphicsSwitching": True,
         "NSHumanReadableCopyright": "Copyright © 2026 CyberDog contributors",
     }))
     (contents / "PkgInfo").write_bytes(b"APPL????")
-    shutil.copy2(ROOT / "LICENSE", resources / "LICENSE.txt")
-    for name in ("MCP.md", "AGENT_API.md", "AGENT_QUICKSTART.md", "AGENT_COMMANDS.md", "agent-commands.json", "ACTIVITY.md"):
-        shutil.copy2(ROOT / "docs" / name, resources / name)
-    notices = resources / "ThirdPartyNotices"
-    notices.mkdir()
-    inventory = []
-    for dependency in sorted(metadata["packages"], key=lambda p: (p["name"], p["version"])):
-        source = Path(dependency["manifest_path"]).parent
-        entry = {k: dependency.get(k) for k in ("name", "version", "license", "repository")}
-        inventory.append(entry)
-        candidates = set()
-        for pattern in ("LICENSE*", "LICENCE*", "COPYING*", "NOTICE*"):
-            candidates.update(source.glob(pattern))
-        if dependency.get("license_file"):
-            candidates.add(source / dependency["license_file"])
-        # Workspace packages often keep their license at the workspace root.
-        if not candidates:
-            for parent in list(source.parents)[:4]:
-                candidates.update(parent.glob("LICENSE*"))
-                if candidates:
-                    break
-        for candidate in candidates:
-            if candidate.is_file():
-                dest = notices / f"{dependency['name']}-{dependency['version']}"
-                dest.mkdir(exist_ok=True)
-                shutil.copy2(candidate, dest / candidate.name)
-    (notices / "dependencies.json").write_text(json.dumps(inventory, indent=2) + "\n")
-    # Supply the modified MPL component's source alongside its license.
-    shutil.copytree(ROOT / "vendor/servo-net", resources / "Sources/servo-net")
-    for relative in ("assets/blocklist/NOTICE", "assets/scripts/license.txt",
-                     "assets/scripts/license-cc0.txt", "assets/scripts/UPSTREAM.md",
-                     "assets/upstream/fixbrowser-0.4/LICENSE.txt",
-                     "crates/upstream-runtime/vendor/LICENSE.txt"):
-        shutil.copy2(ROOT / relative, notices / relative.replace("/", "-"))
+    copy_notices(resources, metadata)
     (resources / "Testing.txt").write_text(
-        f"CyberDog {version} — Apple Silicon test build\n\n"
-        "Requires an M-series Mac running macOS 13 or later.\n"
+        f"CyberDog {version} — macOS {arch}\n\n"
+        "Requires macOS 13 or later and the matching processor architecture.\n"
         "Optimized release build; debug symbols and debug assertions disabled.\n"
         + ("The app is Developer ID signed; Apple notarization is a separate step.\n"
            if args.sign_identity else
@@ -131,11 +97,10 @@ def main():
     else:
         run("codesign", "--force", "--sign", "-", str(app))
     run("codesign", "--verify", "--deep", "--strict", "--verbose=2", str(app))
-    archive = output / f"CyberDog-{version}-macOS-arm64.zip"
+    archive = output / f"CyberDog-{args.release_version or version}-macOS-{arch}.zip"
     archive.unlink(missing_ok=True)
     run("ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", str(app), str(archive))
-    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    archive.with_suffix(".zip.sha256").write_text(f"{digest}  {archive.name}\n")
+    digest = checksum(archive)
     print(f"App: {app}\nShare: {archive}\nSHA-256: {digest}")
 
 

@@ -69,12 +69,20 @@ fn main() {
     } else {
         "gencharsets"
     });
-    let status = Command::new(compiler.path())
-        .arg(vendor.join("gencharsets.c"))
-        .arg("-o")
-        .arg(&generator)
-        .status()
-        .expect("compile charset generator");
+    // Preserve the host compiler's environment and driver arguments. MSVC's
+    // output flags differ from GCC/Clang, and this generator runs on the host.
+    let mut generator_command = compiler.to_command();
+    generator_command
+        .current_dir(&output)
+        .arg(vendor.join("gencharsets.c"));
+    if compiler.is_like_msvc() {
+        generator_command
+            .arg(format!("/Fe{}", generator.display()))
+            .arg(format!("/Fo{}", output.join("gencharsets.obj").display()));
+    } else {
+        generator_command.arg("-o").arg(&generator);
+    }
+    let status = generator_command.status().expect("compile charset generator");
     assert!(status.success(), "charset generator compilation failed");
     let status = Command::new(&generator)
         .current_dir(&vendor)

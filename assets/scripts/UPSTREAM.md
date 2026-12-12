@@ -1,5 +1,10 @@
 # Official FixBrowser / FixProxy scripts
 
+Created by **Martin Dvorak (jezek2)**, author of
+[FixBrowser / FixProxy](https://www.fixbrowser.org/) and
+[FixScript](https://www.fixscript.org/). Thank you for the original page fixes,
+language, and runtime that power CyberDog's page-cleanup features.
+
 This directory includes the complete script bundle from the user-supplied
 FixBrowser 0.4 source distribution: 385 `.fix` files, 12 stylesheets, 10
 templates, and two license files. Original paths and contents are preserved.

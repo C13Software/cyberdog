@@ -32,7 +32,7 @@ impl RequestInterceptor {
         let is_for_main_frame = matches!(request.destination, Destination::Document);
         let web_resource_request = WebResourceRequest {
             method: request.method.clone(),
-            // Policy must see the destination of this hop, not the original URL.
+            // CyberDog policy checks the current redirect destination.
             url: request.current_url(),
             headers: request.headers.clone(),
             destination: request.destination,

@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/servo/servo",
+  "tag": "v0.9.0",
+  "revision": "d3c09dcb1e33f1106af961a2bb2e9db953b1edf8",
+  "release_url": "https://github.com/servo/servo/releases/tag/v0.9.0",
+  "published_at": "2026-12-11T09:38:23Z",
+  "source_archive_sha256": "6c7655d7721b4ab8717c7c8eee6d055ddcf78784cd98b455b0b9cde2c22ca458",
+  "rust_toolchain": "1.99.1",
+  "version": "0.9.0",
+  "redirect_patch_applied": true
+}
