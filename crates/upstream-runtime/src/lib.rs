@@ -295,6 +295,31 @@ function run(value: String): String { return Greeting::make(value); }
             .unwrap_err()
             .contains("native callback panicked"));
     }
+    #[cfg(windows)]
+    #[test]
+    fn windows_io_errors_preserve_unicode_and_failed_process_cleanup() {
+        let root = temp("windows-io-errors");
+        std::fs::write(
+            root.join("fixture.fix"),
+            "function directory(input) { return path_get_files(input); }\n\
+             function process(input) { return process_create([input], 0, 0, 0); }",
+        )
+        .unwrap();
+        let mut runtime = Runtime::new(&root, &root, &root.join("profile")).unwrap();
+        let missing = root.join("missing-\u{00e9}").join("child");
+        let error = runtime
+            .run_json("fixture", "directory#1", missing.to_str().unwrap())
+            .unwrap_err();
+        assert!(error.contains("missing-\u{00e9}"), "{error}");
+        for _ in 0..3 {
+            let error = runtime
+                .run_json("fixture", "process#1", root.join("absent.exe").to_str().unwrap())
+                .unwrap_err();
+            assert!(error.contains("can't start process"), "{error}");
+        }
+        drop(runtime);
+        std::fs::remove_dir_all(root).unwrap();
+    }
     #[test]
     fn callbacks_remain_alive_until_an_outstanding_task_heap_finishes() {
         use std::sync::{

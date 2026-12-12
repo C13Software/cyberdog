@@ -18,6 +18,9 @@ lifetimes. Compile-time symbol substitutions adapt the executable-relative
 loader and nested-heap setup without modifying vendored sources. Builds on
 Windows also provide a narrow `unistd.h` compatibility header for
 `crypto.c`, whose Windows path uses CryptoAPI instead of POSIX file APIs.
+A Windows-only FixIO wrapper maps wide error formatting to MSVC's CRT and gives
+the process-handle sentinel its proper Windows type. These adaptations live
+under `src/windows/`; the upstream files and their attribution remain intact.
 Native TCP operations pass through `src/network_guard.c` for domain approval, cancellation,
 transfer bounds, and bounded connect/read/write waits. DNS resolution and native
 parser calls remain synchronous boundaries. The VM's own time limit bounds

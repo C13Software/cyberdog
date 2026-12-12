@@ -146,10 +146,12 @@ fn main() {
     let mut io = cc::Build::new();
     io.include(&vendor)
         .define("FIXSCRIPT_NO_JIT", None)
-        .warnings(false)
-        .file(vendor.join("fixio.c"));
-    if target != "windows" {
-        io.define("connect", Some("cyberdog_guarded_connect"));
+        .warnings(false);
+    if target == "windows" {
+        io.file(manifest.join("src/windows/fixio.c"));
+    } else {
+        io.file(vendor.join("fixio.c"))
+            .define("connect", Some("cyberdog_guarded_connect"));
     }
     io.compile("cyberdog_upstream_io");
     if target == "windows" {
