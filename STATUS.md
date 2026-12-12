@@ -11,18 +11,24 @@ is Servo v0.9.0. Packages include checksums, source metadata, the modified MPL
 networking component, Servo's license, and credits and original notices for
 Martin Dvorak's FixBrowser, FixProxy and FixScript work.
 
+[CyberDog v0.1.0-preview.1](https://github.com/C13Software/cyberdog/releases/tag/v0.1.0-preview.1)
+is published with all four platform packages, the prepared source archive and
+SHA-256 checksums.
+
 Local validation of the Servo v0.9.0 update passed 181 Rust tests (17 opt-in
 checks ignored), nine MCP adapter/catalog tests and 12 release-tooling tests.
 The Apple Silicon release build and extracted package passed startup, API
 authentication, navigation, image loading, a rendered PNG capture, shutdown
-and temporary-profile cleanup outside the source checkout. GitHub-hosted Apple
-Silicon, Intel macOS and Linux builds also passed packaging, API and renderer
-checks. Windows passed the native page-fix runtime, portable core and MCP tests,
-and the complete desktop build. Package validation is still in progress after
-fixing ZIP handling of dependency files dated before 1980.
-The new preview packages use ad-hoc macOS
-signatures and unsigned Windows executables; the signing and notarization
-records below describe earlier local bundles.
+and temporary-profile cleanup outside the source checkout. The
+[release checks](https://github.com/C13Software/cyberdog/actions/runs/48998495804)
+passed native desktop builds, portable core and MCP tests, packaging, and
+extracted-package startup, authentication, navigation, shutdown and cleanup on
+all four platforms. Both macOS architectures and Linux also passed image
+loading and renderer screenshot checks. Windows passed its native page-fix
+runtime checks; its interactive graphics still need testing on real machines.
+The preview packages use ad-hoc macOS signatures and unsigned Windows
+executables; the signing and notarization records below describe earlier local
+bundles.
 
 Agent activity is now shared across visible, headless and API-only browser
 processes. Settings → Agent activity (also the API button context menu) provides
@@ -50,7 +56,7 @@ forms were submitted. The visible fixture re-observes after startup snapshot
 invalidation without weakening browser guards. Light/dark panel renders were
 reviewed and minimum-window scrolling/filtering regressions passed.
 
-The latest optimized Apple Silicon app is `target/bundle-activity/CyberDog.app`,
+The earlier Apple Silicon build for agent activity is `target/bundle-activity/CyberDog.app`,
 with a ZIP alongside it. It is ad-hoc signed for local iteration, not notarized.
 Existing browsers and older bundles were left alone. Both the visible monitor
 and headless host must use a build with logging to share activity.
