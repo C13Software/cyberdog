@@ -151,7 +151,7 @@ jobs:
           set -o pipefail
           mkdir -p target/ci-logs
           if [ "$RUNNER_OS" = "Windows" ]; then
-            cargo build -p cyberdog-upstream-runtime --release --locked 2>&1 | tee target/ci-logs/runtime.log
+            cargo test -p cyberdog-upstream-runtime --lib --release --locked 2>&1 | tee target/ci-logs/runtime.log
           fi
           cargo test --workspace --no-default-features --release --locked 2>&1 | tee target/ci-logs/core.log
           python -m unittest discover -s tools -p 'test_cyberdog_mcp.py' 2>&1 | tee target/ci-logs/mcp.log

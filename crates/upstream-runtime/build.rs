@@ -155,7 +155,7 @@ fn main() {
     }
     io.compile("cyberdog_upstream_io");
     if target == "windows" {
-        for lib in ["ws2_32", "advapi32", "userenv"] {
+        for lib in ["ws2_32", "mswsock", "advapi32", "userenv", "winmm", "user32"] {
             println!("cargo:rustc-link-lib={lib}");
         }
     } else {
