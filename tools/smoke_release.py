@@ -62,6 +62,7 @@ def smoke(binary, renderer=False):
         process = subprocess.Popen(
             [str(binary), "--headless" if renderer else "--api-only", "--temporary-profile", "--port", "0"],
             cwd=temporary, env=dict(os.environ, CYBERDOG_TOKEN=token,
+                                   TMPDIR=temporary, TMP=temporary, TEMP=temporary,
                                    CYBERDOG_ACTIVITY_DIR=str(Path(temporary) / "activity")),
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
         lines = queue.Queue()
@@ -120,6 +121,7 @@ def smoke(binary, renderer=False):
                         time.sleep(0.25)
             api("/shutdown", {})
             assert process.wait(timeout=30) == 0
+            assert not list(Path(temporary).glob(f"cyberdog-session-{process.pid}-*")), "Temporary profile was not removed"
             print("Packaged startup, authentication, navigation, cleanup and shutdown passed"
                   + ("; renderer screenshot passed" if renderer else ""))
         except BaseException:
