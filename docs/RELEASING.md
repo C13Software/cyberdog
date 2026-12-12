@@ -77,7 +77,7 @@ and `vendor/servo-net` together after reviewing and testing them.
   checksum-pinned MozTools 4.0 bundle under `target/dependencies`.
   Enable Git's long-path support (`git config --global core.longpaths true`)
   for Servo's test-tree filenames. CI also uses a short Cargo cache path.
-- **Linux x64:** Ubuntu 24.04, Rustup, Python 3.12+, Clang, CMake, pkg-config,
+- **Linux x64:** Ubuntu 24.04, Rustup, Python 3.12+, Clang, LLVM tools, CMake, pkg-config,
   and the fontconfig, FreeType, EGL/OpenGL, X11, xkbcommon, Wayland, GTK 3,
   libxdo, OpenSSL and udev development packages listed in the workflow.
   The portable archive uses system libraries; it is not an AppImage or a
