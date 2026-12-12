@@ -64,12 +64,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/update_servo.py --skip-lock
-      - name: Install Servo's Rust toolchain and refresh the lockfile
+      - name: Install Servo's Rust toolchain and update changed dependencies
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
         run: |
           rustup show
-          cargo update --workspace
+          if git diff --quiet -- Cargo.toml crates/cyberdog/Cargo.toml vendor/servo-net/Cargo.toml; then
+            echo 'Servo dependency declarations are unchanged; keeping the committed lockfile.'
+          else
+            cargo update --workspace
+          fi
       - name: Freeze prepared source
         id: source
         run: python tools/prepare_release.py

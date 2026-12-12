@@ -15,9 +15,9 @@ Local validation of the Servo v0.9.0 update passed 181 Rust tests (17 opt-in
 checks ignored), nine MCP adapter/catalog tests and 11 release-tooling tests.
 The Apple Silicon release build and extracted package passed startup, API
 authentication, navigation, image loading, a rendered PNG capture, shutdown
-and temporary-profile cleanup outside the source checkout. The GitHub-hosted
-Apple Silicon build also passed packaging, API and renderer checks. Validation
-of the remaining platforms is in progress. The new preview packages use ad-hoc macOS
+and temporary-profile cleanup outside the source checkout. GitHub-hosted Apple
+Silicon, Intel macOS and Linux builds also passed packaging, API and renderer
+checks. Windows validation is in progress. The new preview packages use ad-hoc macOS
 signatures and unsigned Windows executables; the signing and notarization
 records below describe earlier local bundles.
 

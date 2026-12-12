@@ -23,8 +23,10 @@ vendored networking component, reapplies CyberDog's redirect policy fix, and
 records Servo's Rust toolchain. A change to that hook stops preparation for
 review. Other upstream API incompatibilities stop compilation or tests.
 
-Preparation updates `Cargo.lock` and creates one source archive shared by all
-four builds. `SERVO.json` records the upstream tag/revision/archive hash;
+Preparation updates `Cargo.lock` when Servo's dependency declarations change;
+otherwise it keeps the committed lockfile. Every native build enforces `--locked`.
+Preparation creates one source archive shared by all four builds.
+`SERVO.json` records the upstream tag/revision/archive hash;
 `BUILD-INFO.json` adds the CyberDog commit and lockfile hash. These files accompany
 every binary package. The workflow does not commit refreshed pins back to main.
 
