@@ -49,9 +49,9 @@ def main():
             shutil.copy2(dll, folder / dll.name)
         imports = subprocess.check_output(["dumpbin", "/DEPENDENTS", str(folder / executable)],
                                           text=True, errors="replace")
-        system = Path(os.environ["SystemRoot"]) / "System32"
+        system_directory = Path(os.environ["SystemRoot"]) / "System32"
         for name in re.findall(r"^\s+([\w.-]+\.dll)\s*$", imports, re.MULTILINE | re.IGNORECASE):
-            if (not (folder / name).is_file() and not (system / name).is_file()
+            if (not (folder / name).is_file() and not (system_directory / name).is_file()
                     and not name.lower().startswith(("api-ms-", "ext-ms-"))):
                 raise RuntimeError(f"Non-system dependency must be bundled first: {name}")
         (folder / "ThirdPartyNotices/Windows-imports.txt").write_text(imports, encoding="utf-8")

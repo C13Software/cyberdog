@@ -76,7 +76,8 @@ and `vendor/servo-net` together after reviewing and testing them.
   Run `python tools/bootstrap_windows.py` before building to install Servo's
   checksum-pinned MozTools 4.0 bundle under `target/dependencies`.
   Enable Git's long-path support (`git config --global core.longpaths true`)
-  for Servo's test-tree filenames. CI also uses a short Cargo cache path.
+  for Servo's test-tree filenames. Keep `CARGO_HOME` on the same drive as the
+  checkout for SpiderMonkey's native build. CI uses a short cache path on that drive.
 - **Linux x64:** Ubuntu 24.04, Rustup, Python 3.12+, Clang, LLVM tools, CMake, pkg-config,
   and the fontconfig, FreeType, EGL/OpenGL, X11, xkbcommon, Wayland, GTK 3,
   libxdo, OpenSSL and udev development packages listed in the workflow.
