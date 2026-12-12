@@ -1,5 +1,36 @@
 # CyberDog
 
+**A calmer web. A browser you and your agents can share.**
+
+Get to the page you came for. CyberDog cuts through clutter, blocks known ads
+and trackers, and gives you control over when website JavaScript runs. When you
+want a hand, an agent can read, navigate, and fill forms in the same browser
+session you're using.
+
+![CyberDog on macOS displaying Wikipedia, with its tabs, navigation toolbar, and page status visible.](docs/images/cyberdog-browser.jpg)
+
+*CyberDog on macOS, displaying [Wikipedia's Shiba Inu article](https://en.wikipedia.org/wiki/Shiba_Inu?useskin=vector)
+with images loaded and JavaScript enabled for the tab.*
+
+- **More page, less noise.** Built-in page fixes make supported sites easier to
+  read, with ad and tracker domain blocking along the way.
+- **JavaScript on your terms.** Keep pages script-free, switch it on for a tab,
+  or save exceptions for sites that need it.
+- **Ready for your agent.** Built-in MCP and a local API support reading,
+  navigation, forms, and screenshots—in your visible session or a headless one.
+- **You stay in control.** See agent requests in an activity log, protect API
+  access with a key, and interrupt live agent input by taking over.
+
+CyberDog is in active development. Apple Silicon macOS is the tested desktop
+platform; Windows and Linux still need platform validation. See
+[project status](STATUS.md) for checked behavior and remaining work.
+
+[MCP setup](docs/MCP.md) · [Agent quickstart](docs/AGENT_QUICKSTART.md) ·
+[API reference](docs/AGENT_API.md) · [Contributing](CONTRIBUTING.md) ·
+[MIT license](LICENSE)
+
+## How it works
+
 CyberDog is a small cross-platform browser. A Rust core fetches pages, blocks
 tracker and ad domains, and runs the original FixBrowser / FixProxy 0.4
 FixScript environment to make pages readable. Pages are script-free by default,
@@ -18,14 +49,6 @@ UI polish and repeatable startup, memory, API and scrolling benchmarks are part
 of the project’s completion criteria.
 
 The name honors the 1996 Apple browser.
-
-CyberDog is in active development. Apple Silicon macOS is the tested desktop
-platform; Windows and Linux still need platform validation. See
-[project status](STATUS.md) for checked behavior and remaining work.
-
-[MCP setup](docs/MCP.md) · [Agent quickstart](docs/AGENT_QUICKSTART.md) ·
-[API reference](docs/AGENT_API.md) · [Contributing](CONTRIBUTING.md) ·
-[MIT license](LICENSE)
 
 ## Build
 
