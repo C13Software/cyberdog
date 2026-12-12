@@ -146,13 +146,20 @@ jobs:
       - name: Windows SpiderMonkey tools
         if: runner.os == 'Windows'
         run: python tools/bootstrap_windows.py
-      - name: Test portable browser core
+      - name: Check Windows page-fix runtime
+        if: runner.os == 'Windows'
         run: |
           set -o pipefail
           mkdir -p target/ci-logs
-          if [ "$RUNNER_OS" = "Windows" ]; then
-            cargo test -p cyberdog-upstream-runtime --lib --release --locked 2>&1 | tee target/ci-logs/runtime.log
-          fi
+          cargo test -p cyberdog-upstream-runtime --lib --release --locked 2>&1 | tee target/ci-logs/runtime.log
+      - name: Build portable core tests
+        run: |
+          set -o pipefail
+          mkdir -p target/ci-logs
+          cargo test --workspace --no-default-features --release --locked --no-run 2>&1 | tee target/ci-logs/core-build.log
+      - name: Run portable core and MCP tests
+        run: |
+          set -o pipefail
           cargo test --workspace --no-default-features --release --locked 2>&1 | tee target/ci-logs/core.log
           python -m unittest discover -s tools -p 'test_cyberdog_mcp.py' 2>&1 | tee target/ci-logs/mcp.log
       - name: Build desktop browser
